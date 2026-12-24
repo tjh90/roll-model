@@ -123,36 +123,37 @@ run with scripted faces.
 
 ### Implementation for User Story 2
 
-- [ ] T022 [P] [US2] Create the `RollMode` enum in `src/RollModel.Core/RollMode.cs`, following
+- [X] T022 [P] [US2] Create the `RollMode` enum in `src/RollModel.Core/RollMode.cs`, following
   data-model.md `RollRequest.Mode`
-- [ ] T023 [P] [US2] Create the `Keep` record and `KeepWhich` enum in `src/RollModel.Core/Keep.cs`,
+- [X] T023 [P] [US2] Create the `Keep` record and `KeepWhich` enum in `src/RollModel.Core/Keep.cs`,
   following data-model.md `Keep.Which` and `Keep.Count`
-- [ ] T024 [P] [US2] Create the `Reroll` record in `src/RollModel.Core/Reroll.cs`, following
+- [X] T024 [P] [US2] Create the `Reroll` record in `src/RollModel.Core/Reroll.cs`, following
   data-model.md `Reroll.Value` and `Reroll.Limit`
-- [ ] T025 [US2] Add data-model.md `RollRequest.Mode`, `RollRequest.Keep`, `RollRequest.Reroll`,
+- [X] T025 [US2] Add data-model.md `RollRequest.Mode`, `RollRequest.Keep`, `RollRequest.Reroll`,
   `RollRequest.Minimum`, `RollRequest.Add`, and `RollRequest.Subtract` to
   `src/RollModel.Core/RollRequest.cs` (depends on T022 to T024)
-- [ ] T026 [US2] Implement whole-request validation in `src/RollModel.Core/RollValidator.cs`, in the
+- [X] T026 [US2] Implement whole-request validation in `src/RollModel.Core/RollValidator.cs`, in the
   order and with the messages in contracts/core-api.md, enforcing data-model.md `RollRequest.Mode`,
   `Keep.Count`, `Reroll.Value`, `Reroll.Limit`, `RollRequest.Minimum`, `RollRequest.Add`, and
   `RollRequest.Subtract` (depends on T025)
-- [ ] T027 [US2] Extend `src/RollModel.Core/DiceRoller.cs` to follow all six steps of "Rolling one
+- [X] T027 [US2] Extend `src/RollModel.Core/DiceRoller.cs` to follow all six steps of "Rolling one
   repetition" in plan.md, using random values in the order in contracts/core-api.md (depends on
   T026)
-- [ ] T028 [P] [US2] Extend `src/RollModel.Cli/TextOutput.cs` with rerolled, raised, and dropped
+- [X] T028 [P] [US2] Extend `src/RollModel.Cli/TextOutput.cs` with rerolled, raised, and dropped
   dice, and with added and subtracted dice, following contracts/cli.md
-- [ ] T029 [US2] Add `--advantage`, `--disadvantage`, `--keep-highest`, `--keep-lowest`, `--reroll`,
-  `--reroll-limit`, `--min`, `--add`, and `--subtract` to `src/RollModel.Cli/CliApp.cs`, including
-  repeated flags and the "Conflicting options" table in contracts/cli.md (depends on T027 and T028)
+- [X] T029 [US2] Add `--advantage`, `--disadvantage`, `--keep-highest`, `--keep-lowest`, `--reroll`,
+  `--reroll-limit`, `--min`, `--add`, and `--subtract` to `src/RollModel.Cli/DiceCommand.cs`,
+  including repeated flags and the "Conflicting options" table in contracts/cli.md (depends on T027
+  and T028)
 
 ### Tests for User Story 2
 
-- [ ] T030 [P] [US2] Test the rules in `tests/RollModel.Tests/Core/RollRuleTests.cs`: every User
+- [X] T030 [P] [US2] Test the rules in `tests/RollModel.Tests/Core/RollRuleTests.cs`: every User
   Story 2 acceptance scenario, every related edge case in spec.md, reroll order and cap, tied dice,
   and bonus dice staying unaffected
-- [ ] T031 [P] [US2] Test validation in `tests/RollModel.Tests/Core/ValidationTests.cs`: both ends
+- [X] T031 [P] [US2] Test validation in `tests/RollModel.Tests/Core/ValidationTests.cs`: both ends
   of every limit, every invalid combination the core can receive, exact messages, and no dice rolled
-- [ ] T032 [P] [US2] Test the options in `tests/RollModel.Tests/Cli/RuleOptionTests.cs`: each
+- [X] T032 [P] [US2] Test the options in `tests/RollModel.Tests/Cli/RuleOptionTests.cs`: each
   option's effect, exact text output, repeated and conflicting options, malformed numbers, and flags
   given a value
 
@@ -177,8 +178,8 @@ label once, followed by six separate results.
   T033)
 - [ ] T035 [P] [US3] Add the label line, `Roll X of N` headings, and blank lines to
   `src/RollModel.Cli/TextOutput.cs`, following contracts/cli.md
-- [ ] T036 [US3] Add `--times` and `--label` to `src/RollModel.Cli/CliApp.cs` (depends on T034 and
-  T035)
+- [ ] T036 [US3] Add `--times` and `--label` to `src/RollModel.Cli/DiceCommand.cs` (depends on T034
+  and T035)
 
 ### Tests for User Story 3
 
@@ -203,7 +204,7 @@ one array that parses and matches the fields in contracts/cli.md.
 
 - [ ] T039 [US4] Implement JSON output in `src/RollModel.Cli/JsonOutput.cs`, using a
   source-generated serializer context with camel case names and the format in contracts/cli.md
-- [ ] T040 [US4] Add `--json` to `src/RollModel.Cli/CliApp.cs` (depends on T039)
+- [ ] T040 [US4] Add `--json` to `src/RollModel.Cli/DiceCommand.cs` (depends on T039)
 
 ### Tests for User Story 4
 
@@ -222,7 +223,7 @@ one array that parses and matches the fields in contracts/cli.md.
 - [ ] T042 [P] Add the two fairness tests described in research.md section 5 to
   `tests/RollModel.Tests/Core/FairnessTests.cs`: one with the loose limit for CI, and one explicit
   test at the 99.9% level
-- [ ] T043 Complete the `--help` text in `src/RollModel.Cli/CliApp.cs` as described in
+- [ ] T043 Complete the `--help` text in `src/RollModel.Cli/DiceCommand.cs` as described in
   contracts/cli.md under "Help", and check in `tests/RollModel.Tests/Cli/HelpTests.cs` that it
   includes every option and example
 - [ ] T044 [P] Create `tests/smoke/examples.txt`, with one command per line from the examples table

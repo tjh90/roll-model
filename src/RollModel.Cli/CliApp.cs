@@ -19,34 +19,26 @@ internal static class CliApp
 
     public static int Run(string[] args, DiceRoller roller, TextWriter output, TextWriter error)
     {
-        Argument<string> dice = new("dice")
-        {
-            Description = "Dice to roll, with an optional modifier: 1d20, 2d6+3, or 1d4-1.",
-        };
-        RootCommand command = new("Rolls dice for D&D.") { dice };
-
-        // Errors are handled here because the parser would print help to standard output.
+        DiceCommand command = new();
         ParseResult parsed = command.Parse(args, _parserConfiguration);
-        if (parsed.Errors.Count > 0)
-        {
-            bool isDiceMissing = parsed.GetResult(dice) is not { Tokens.Count: > 0 };
-            error.WriteLine(isDiceMissing
-                ? "No dice were given. Try 'dice 1d20+5', or 'dice --help' for all options."
-                : parsed.Errors[0].Message);
-            return InvalidRequest;
-        }
 
-        // Only help and version have an action.
-        if (parsed.Action is not null)
+        // Only help and version have an action, apart from errors, which are handled here because
+        // the parser would print help to standard output.
+        if (parsed.Errors.Count == 0 && parsed.Action is not null)
         {
             return parsed.Invoke(new InvocationConfiguration { Output = output, Error = error });
+        }
+
+        if (command.FindError(parsed) is { } problem)
+        {
+            error.WriteLine(problem);
+            return InvalidRequest;
         }
 
         string text;
         try
         {
-            RollRequest request = new() { Dice = parsed.GetRequiredValue(dice) };
-            text = TextOutput.Format(roller.Roll(request));
+            text = TextOutput.Format(roller.Roll(command.CreateRequest(parsed)));
         }
         catch (InvalidRollException exception)
         {

@@ -31,6 +31,9 @@ The first problem found, in the order below, becomes the exception's message. Fr
 it unchanged. Messages avoid option names, because the UI will not have them. Text in braces is
 replaced with values from the request.
 
+Each dice string is checked in full before the next: the main dice, then added groups, then
+subtracted groups.
+
 | Problem | Message |
 |---------|---------|
 | Malformed main dice | `'{dice}' is not a valid roll. Use a form such as 1d20, 2d6+3, or 1d4-1.` |

@@ -20,6 +20,23 @@ internal sealed partial record DiceString(int Count, int Sides, int Modifier)
                 $"'{text}' is not a valid roll. Use a form such as 1d20, 2d6+3, or 1d4-1.");
         }
 
+        return Parse(text, match);
+    }
+
+    public static DiceString ParseBonus(string text)
+    {
+        Match match = Pattern().Match(text);
+        if (!match.Success || match.Groups["modifier"].Success)
+        {
+            throw new InvalidRollException(
+                $"'{text}' is not a valid bonus dice group. Use a form such as 1d4, without a modifier.");
+        }
+
+        return Parse(text, match);
+    }
+
+    private static DiceString Parse(string text, Match match)
+    {
         int count = ParseNumber(match.Groups["count"], 1, MaxCount, whenMissing: 1)
             ?? throw new InvalidRollException(
                 $"The number of dice in '{text}' must be from 1 to {MaxCount}.");

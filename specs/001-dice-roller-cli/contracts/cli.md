@@ -41,6 +41,9 @@ core:
 | `--keep-highest` with `--keep-lowest` | `Use either --keep-highest or --keep-lowest, not both.` |
 | `--reroll-limit` without `--reroll` | `--reroll-limit needs --reroll.` |
 
+A repeated option is rejected with `{option} can be given only once.`, and a malformed number with
+`{option} needs a whole number, not '{value}'.`
+
 ## Text output
 
 `dice 1d20+5 --advantage --add 1d4 --label "Goblin attack"`

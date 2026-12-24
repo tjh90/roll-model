@@ -5,4 +5,22 @@ public sealed record RollRequest
 {
     /// <summary>The main dice and modifier, such as <c>2d6+3</c>.</summary>
     public required string Dice { get; init; }
+
+    /// <summary>Advantage or disadvantage, which need a single d20 and exclude a keep rule.</summary>
+    public RollMode Mode { get; init; } = RollMode.Normal;
+
+    /// <summary>Which main dice to keep, or null to keep them all.</summary>
+    public Keep? Keep { get; init; }
+
+    /// <summary>Which main dice to reroll, or null for none.</summary>
+    public Reroll? Reroll { get; init; }
+
+    /// <summary>Main dice below this value count as this value.</summary>
+    public int? Minimum { get; init; }
+
+    /// <summary>Bonus dice to add, such as <c>1d4</c>.</summary>
+    public IReadOnlyList<string> Add { get; init; } = [];
+
+    /// <summary>Bonus dice to subtract, such as <c>1d4</c>.</summary>
+    public IReadOnlyList<string> Subtract { get; init; } = [];
 }
