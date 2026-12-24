@@ -19,7 +19,9 @@ Error messages are plain text, even with `--json`. Messages about the roll itsel
 from the [core](./core-api.md). The CLI words only messages about options: unknown, repeated, or
 conflicting options, and values that are not whole numbers.
 
-Both streams use UTF-8.
+Both streams use UTF-8. PowerShell sessions on Windows may read captured output in an older
+encoding, which garbles accented labels in text output. Running `[Console]::OutputEncoding =
+[Text.Encoding]::UTF8` first fixes that. JSON output is plain ASCII, so it is never affected.
 
 ## Parsing rules
 

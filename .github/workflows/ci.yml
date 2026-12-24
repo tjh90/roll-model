@@ -15,7 +15,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: ubuntu-latest
+            rid: linux-x64
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -26,3 +30,29 @@ jobs:
       - run: dotnet format --no-restore --verify-no-changes
       - run: dotnet build --no-restore -c Release
       - run: dotnet test --no-build -c Release
+
+      - name: Install native build tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+
+      - name: Publish the native executable
+        run: dotnet publish src/RollModel.Cli --no-restore -c Release -r ${{ matrix.rid }} -o publish
+
+      - name: Try the documented examples in Bash
+        shell: bash
+        run: |
+          export PATH="$PWD/publish:$PATH"
+          while IFS= read -r example; do
+            echo "> $example"
+            eval "$example" || exit 1
+          done < tests/smoke/examples.txt
+
+      - name: Try the documented examples in PowerShell
+        shell: pwsh
+        run: |
+          $env:PATH = "$PWD/publish" + [IO.Path]::PathSeparator + $env:PATH
+          foreach ($example in Get-Content tests/smoke/examples.txt) {
+            "> $example"
+            Invoke-Expression $example
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }

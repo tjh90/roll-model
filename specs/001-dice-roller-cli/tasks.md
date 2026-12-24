@@ -220,20 +220,20 @@ one array that parses and matches the fields in contracts/cli.md.
 
 **Purpose**: Complete the documentation, and prove the remaining success criteria
 
-- [ ] T042 [P] Add the two fairness tests described in research.md section 5 to
+- [X] T042 [P] Add the two fairness tests described in research.md section 5 to
   `tests/RollModel.Tests/Core/FairnessTests.cs`: one with the loose limit for CI, and one explicit
   test at the 99.9% level
-- [ ] T043 Complete the `--help` text in `src/RollModel.Cli/DiceCommand.cs` as described in
+- [X] T043 Complete the `--help` text in `src/RollModel.Cli/DiceCommand.cs` as described in
   contracts/cli.md under "Help", and check in `tests/RollModel.Tests/Cli/HelpTests.cs` that it
   includes every option and example
-- [ ] T044 [P] Create `tests/smoke/examples.txt`, with one command per line from the examples table
+- [X] T044 [P] Create `tests/smoke/examples.txt`, with one command per line from the examples table
   in quickstart.md
-- [ ] T045 Extend `.github/workflows/ci.yml` to publish the native executable for each platform,
+- [X] T045 Extend `.github/workflows/ci.yml` to publish the native executable for each platform,
   installing `clang` and `zlib1g-dev` on Ubuntu, and run every line of `tests/smoke/examples.txt` in
   both PowerShell and Bash, failing on any non-zero exit code (depends on T044)
-- [ ] T046 [P] Create `README.md` with the purpose, examples, build and publish steps, and licence,
+- [X] T046 [P] Create `README.md` with the purpose, examples, build and publish steps, and licence,
   linking to quickstart.md for full validation
-- [ ] T047 Run everything in `specs/001-dice-roller-cli/quickstart.md` on Windows, including speed,
+- [X] T047 Run everything in `specs/001-dice-roller-cli/quickstart.md` on Windows, including speed,
   explicit fairness, and help for agents, and fix any failures
 - [ ] T048 Confirm that `.github/workflows/ci.yml` passes on Windows and Linux in a pull request,
   then ask the maintainer to mark its checks as required for `main`

@@ -1,0 +1,9 @@
+dice 1d20+5
+dice 1d20+5 --advantage --add 1d4
+dice 1d20+3 --subtract 1d4
+dice 4d6 --keep-highest 3 --times 6 --label "Ability scores"
+dice 2d6+3 --min 3
+dice 1d20+2 --reroll 1
+dice 3d10+2 --keep-highest 2 --min 2
+dice 8d6 --reroll 2 --reroll-limit 3
+dice 1d20+5 --json
