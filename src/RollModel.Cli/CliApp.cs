@@ -38,7 +38,10 @@ internal static class CliApp
         string text;
         try
         {
-            text = TextOutput.Format(roller.Roll(command.CreateRequest(parsed)));
+            IReadOnlyList<RollResult> results = roller.Roll(command.CreateRequest(parsed));
+            text = command.IsJsonWanted(parsed)
+                ? JsonOutput.Format(results)
+                : TextOutput.Format(results);
         }
         catch (InvalidRollException exception)
         {
