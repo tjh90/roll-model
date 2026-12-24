@@ -40,7 +40,9 @@ should not be left to chance.
 ### IV. Automated Quality Gates
 
 - CI MUST check formatting and run static analysis on all first-party code for every pull request.
-- Formatting violations and static analysis findings MUST fail the build.
+- Formatting MUST be checked with `dotnet format`, and static analysis MUST use the built-in .NET
+  analysers.
+- Compiler warnings, formatting violations, and static analysis findings MUST fail the build.
 - Every CI check MUST be runnable locally with the same configuration.
 - Suppressions MUST be as narrow as possible and MUST state a reason in the code.
 
@@ -65,7 +67,8 @@ Rationale: every line and abstraction has a maintenance cost.
 - Secrets MUST NOT be committed to the repository or written to logs.
 - All external input, including dice expressions, MUST be validated and subject to resource limits
   before evaluation. Input MUST NOT be executed as code.
-- Dependencies MUST be scanned for known vulnerabilities in CI.
+- Dependencies, including indirect ones, MUST be scanned in CI, and known vulnerabilities MUST fail
+  the build.
 - Defaults MUST be the most secure and private option that still meets the specification.
 
 Rationale: rolling dice needs little data and few privileges, so the software should ask for
@@ -73,11 +76,17 @@ neither.
 
 ## Technology & Licensing Constraints
 
-- The language and frameworks are not fixed by this constitution. The first implementation plan
-  MUST select them, record the reasons, and show that they satisfy Principles I and II.
+- First-party code MUST be written in C# and target .NET 11. The project MUST move to a newer .NET
+  release before support for its current one ends.
+- The graphical UI MUST be built with Blazor. JavaScript MUST be used only where Blazor, HTML, and
+  CSS cannot meet a requirement, with the reason recorded in the implementation plan.
+- The core, including its dependencies, MUST be able to run in a browser through WebAssembly.
+- Nullable reference types and warnings as errors MUST be enabled for every project, including
+  tests, through shared repository-level settings.
+- The .NET SDK version MUST be pinned in the repository.
 - New dependencies and toolchains MUST use a currently supported stable release, preferring the
   latest. An older release MUST have a recorded reason.
-- Dependency versions MUST be locked for reproducible builds.
+- Dependency versions MUST be managed in one central file, and lock files MUST be committed.
 - The project is licensed under GPL-3.0. Dependencies that are distributed or linked with it MUST
   have compatible licences.
 
@@ -106,4 +115,4 @@ neither.
 - **Compliance**: Every plan and pull request MUST be checked against this constitution. An
   exception MUST be documented in the plan with its justification and approved by the maintainer.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
+**Version**: 1.1.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
