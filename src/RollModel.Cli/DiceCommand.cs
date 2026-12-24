@@ -8,6 +8,41 @@ namespace RollModel.Cli;
 /// <summary>Defines the command's options, and turns them into a roll request.</summary>
 internal sealed class DiceCommand : RootCommand
 {
+    private const string HelpText =
+        """
+        Rolls dice for D&D.
+
+        Rules apply in this order: reroll, then minimum, then keep. They affect only
+        the main dice, never dice from --add or --subtract. A natural 20 or natural 1
+        is flagged when exactly one d20 is kept.
+
+        Results show each die as [first face, changes]. With --json, the output is an
+        array with one object per repetition, holding label, total, modifier, natural
+        (20, 1, or null), main, added, and subtracted. Errors go to standard error,
+        with a non-zero exit code.
+
+        Examples:
+          Attack:
+            dice 1d20+5
+          Attack with advantage and Bless:
+            dice 1d20+5 --advantage --add 1d4
+          Saving throw under Bane:
+            dice 1d20+3 --subtract 1d4
+          Six ability scores:
+            dice 4d6 --keep-highest 3 --times 6 --label "Ability scores"
+          Damage with Great Weapon Fighting:
+            dice 2d6+3 --min 3
+          Ability check with Halfling Luck:
+            dice 1d20+2 --reroll 1
+          Best two of three dice, counting 1s as 2s:
+            dice 3d10+2 --keep-highest 2 --min 2
+          Fireball, rerolling up to three low dice with Empowered Spell:
+            dice 8d6 --reroll 2 --reroll-limit 3
+          Any roll as JSON:
+            dice 1d20+5 --json
+          For a critical hit, double the number of dice, such as 4d6+3 for 2d6+3.
+        """;
+
     private readonly Argument<string> _dice = new("dice")
     {
         Description = "Dice to roll, with an optional modifier: 1d20, 2d6+3, or 1d4-1.",
@@ -53,7 +88,7 @@ internal sealed class DiceCommand : RootCommand
         Flag("--json", "Print the result as JSON instead of text.");
 
     public DiceCommand()
-        : base("Rolls dice for D&D.")
+        : base(HelpText)
     {
         Add(_dice);
         Add(_advantage);
