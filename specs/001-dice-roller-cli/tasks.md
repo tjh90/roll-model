@@ -54,17 +54,17 @@ on its own.
 
 **No user story work can begin until this phase is complete.**
 
-- [ ] T008 [P] Create the `DieResult` record in `src/RollModel.Core/DieResult.cs`, following
+- [X] T008 [P] Create the `DieResult` record in `src/RollModel.Core/DieResult.cs`, following
   data-model.md `DieResult.Sides`, `DieResult.Original`, `DieResult.Face`, `DieResult.Final`,
   `DieResult.Rerolled`, `DieResult.Raised`, and `DieResult.Dropped`
-- [ ] T009 [P] Create the `Natural` enum in `src/RollModel.Core/Natural.cs`, following data-model.md
+- [X] T009 [P] Create the `Natural` enum in `src/RollModel.Core/Natural.cs`, following data-model.md
   `RollResult.Natural`
-- [ ] T010 Create the `RollResult` record in `src/RollModel.Core/RollResult.cs`, following
+- [X] T010 Create the `RollResult` record in `src/RollModel.Core/RollResult.cs`, following
   data-model.md `RollResult.Label`, `RollResult.Total`, `RollResult.Modifier`, `RollResult.Natural`,
   `RollResult.Main`, `RollResult.Added`, and `RollResult.Subtracted` (depends on T008 and T009)
-- [ ] T011 [P] Create `InvalidRollException` in `src/RollModel.Core/InvalidRollException.cs`, as
+- [X] T011 [P] Create `InvalidRollException` in `src/RollModel.Core/InvalidRollException.cs`, as
   defined in contracts/core-api.md
-- [ ] T012 [P] Create a scripted dice helper in `tests/RollModel.Tests/ScriptedDice.cs` that returns
+- [X] T012 [P] Create a scripted dice helper in `tests/RollModel.Tests/ScriptedDice.cs` that returns
   listed faces in order, checks each face fits the die requested, and fails if faces run out or are
   left over
 
@@ -81,32 +81,32 @@ shown plus the modifier. Run `dice 0d6`, and check for an error with exit code 2
 
 ### Implementation for User Story 1
 
-- [ ] T013 [P] [US1] Create the `RollRequest` record in `src/RollModel.Core/RollRequest.cs` with
+- [X] T013 [P] [US1] Create the `RollRequest` record in `src/RollModel.Core/RollRequest.cs` with
   only data-model.md `RollRequest.Dice`; later stories add the other fields
-- [ ] T014 [P] [US1] Implement dice string parsing in `src/RollModel.Core/DiceString.cs`, following
+- [X] T014 [P] [US1] Implement dice string parsing in `src/RollModel.Core/DiceString.cs`, following
   data-model.md `RollRequest.Dice` and its "Dice strings" rules, with the malformed main dice,
   count, sides, and modifier messages from contracts/core-api.md
-- [ ] T015 [US1] Implement `DiceRoller` in `src/RollModel.Core/DiceRoller.cs` as defined in
+- [X] T015 [US1] Implement `DiceRoller` in `src/RollModel.Core/DiceRoller.cs` as defined in
   contracts/core-api.md: both constructors, secure rolling by default, the total, and data-model.md
   `RollResult.Natural` (depends on T013 and T014)
-- [ ] T016 [P] [US1] Implement text output in `src/RollModel.Cli/TextOutput.cs`, following
+- [X] T016 [P] [US1] Implement text output in `src/RollModel.Cli/TextOutput.cs`, following
   contracts/cli.md for the total, natural flag, main dice, and modifier
-- [ ] T017 [US1] Implement `CliApp.Run(args, roller, output, error)` in
+- [X] T017 [US1] Implement `CliApp.Run(args, roller, output, error)` in
   `src/RollModel.Cli/CliApp.cs`: parse with the fixes in research.md section 1, map to a
   `RollRequest`, and follow the exit code, stream, and parsing rules in contracts/cli.md; write to
   standard output only after every result is ready (depends on T015 and T016)
-- [ ] T018 [US1] Create `src/RollModel.Cli/Program.cs`, which sets UTF-8 output and calls
+- [X] T018 [US1] Create `src/RollModel.Cli/Program.cs`, which sets UTF-8 output and calls
   `CliApp.Run` with the default `DiceRoller` (depends on T017)
 
 ### Tests for User Story 1
 
-- [ ] T019 [P] [US1] Test dice strings in `tests/RollModel.Tests/Core/DiceStringTests.cs`: valid
+- [X] T019 [P] [US1] Test dice strings in `tests/RollModel.Tests/Core/DiceStringTests.cs`: valid
   forms, both ends of every limit, numbers too large to store, spaces, line breaks, and the exact
   messages
-- [ ] T020 [P] [US1] Test basic rolls in `tests/RollModel.Tests/Core/BasicRollTests.cs`: totals,
+- [X] T020 [P] [US1] Test basic rolls in `tests/RollModel.Tests/Core/BasicRollTests.cs`: totals,
   negative totals, modifiers, natural 20 and natural 1, no flag for `2d20` or other dice, no dice
   rolled for an invalid request, and default dice staying within range
-- [ ] T021 [P] [US1] Test the CLI in `tests/RollModel.Tests/Cli/BasicCliTests.cs`: exact text
+- [X] T021 [P] [US1] Test the CLI in `tests/RollModel.Tests/Cli/BasicCliTests.cs`: exact text
   output, help, missing dice, unknown options, extra arguments, and a failing random source,
   checking exit code and both streams each time
 
