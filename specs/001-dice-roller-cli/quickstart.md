@@ -14,7 +14,7 @@ from the repository root, in PowerShell or Bash.
 These are the checks that CI runs:
 
 ```text
-dotnet restore --locked-mode
+dotnet restore
 dotnet format --no-restore --verify-no-changes
 dotnet build --no-restore -c Release
 dotnet test --no-build -c Release
@@ -24,8 +24,7 @@ Expected: every command exits with code 0 and no warnings.
 
 ## Publish
 
-After restoring, use the line for your platform. Leaving out `--no-restore` would change a lock
-file.
+After restoring, use the line for your platform.
 
 ```text
 dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish
