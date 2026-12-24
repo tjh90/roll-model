@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RollModel.Cli/RollModel.Cli.csproj" />
+    <Project Path="src/RollModel.Core/RollModel.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RollModel.Tests/RollModel.Tests.csproj" />
+  </Folder>
+</Solution>
