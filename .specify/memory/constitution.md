@@ -86,7 +86,7 @@ neither.
 - The .NET SDK version MUST be pinned in the repository.
 - New dependencies and toolchains MUST use a currently supported stable release, preferring the
   latest. An older release MUST have a recorded reason.
-- Dependency versions MUST be managed in one central file, and lock files MUST be committed.
+- Dependency versions MUST be managed in one central file.
 - The project is licensed under GPL-3.0. Dependencies that are distributed or linked with it MUST
   have compatible licences.
 
@@ -102,6 +102,9 @@ neither.
   - formatting checks and static analysis;
   - dependency vulnerability scanning.
 - User-visible changes MUST update the relevant documentation in the same pull request.
+- Every release MUST have a [semantic version](https://semver.org/spec/v2.0.0.html) and an entry in
+  `CHANGELOG.md` describing its user-visible changes. The changelog MUST follow
+  [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/).
 
 ## Governance
 
@@ -115,4 +118,4 @@ neither.
 - **Compliance**: Every plan and pull request MUST be checked against this constitution. An
   exception MUST be documented in the plan with its justification and approved by the maintainer.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
+**Version**: 1.2.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
