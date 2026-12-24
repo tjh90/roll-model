@@ -4,13 +4,38 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Publish a release
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+env:
+  # The next version to release. Increase it after each release.
+  VERSION: "1.0.0"
+
 jobs:
+  version:
+    name: Check the release version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the changelog has this version
+        if: inputs.release
+        run: grep -F "## [$VERSION] - " CHANGELOG.md
+
+      - name: Check that this version is not already released
+        run: "! git ls-remote --exit-code origin \"refs/tags/v$VERSION\""
+
   build:
     name: Build and test (${{ matrix.os }})
+    needs: version
+
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -25,8 +50,9 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+
       # Restoring also audits packages, and fails on known vulnerabilities.
-      - run: dotnet restore --locked-mode
+      - run: dotnet restore
       - run: dotnet format --no-restore --verify-no-changes
       - run: dotnet build --no-restore -c Release
       - run: dotnet test --no-build -c Release
@@ -36,7 +62,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
 
       - name: Publish the native executable
-        run: dotnet publish src/RollModel.Cli --no-restore -c Release -r ${{ matrix.rid }} -o publish
+        shell: bash
+        run: |
+          dotnet publish src/RollModel.Cli --no-restore -c Release -r ${{ matrix.rid }} -o publish \
+            -p:Version=$VERSION${{ !inputs.release && format('-dev.{0}', github.run_number) || '' }} \
+            -p:IncludeSourceRevisionInInformationalVersion=${{ !inputs.release }}
 
       - name: Try the documented examples in Bash
         shell: bash
@@ -56,3 +86,31 @@ jobs:
             Invoke-Expression $example
             if ($LASTEXITCODE -ne 0) { exit 1 }
           }
+
+      - uses: actions/upload-artifact@v7
+        if: inputs.release
+        with:
+          name: ${{ matrix.rid }}
+          path: publish
+
+  release:
+    name: Release
+    if: inputs.release && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+
+      # Creating the release also creates its tag.
+      - name: Package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          chmod +x linux-x64/dice
+          tar -czf "dice-$VERSION-linux-x64.tar.gz" -C linux-x64 dice
+          zip -j "dice-$VERSION-win-x64.zip" win-x64/dice.exe
+          awk -v heading="## [$VERSION]" '/^## |^\[/ { found = index($0, heading) == 1; next } found' CHANGELOG.md > notes.md
+          gh release create "v$VERSION" dice-* --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md

@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project
+adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-24
+
+### Added
+
+- Roll dice from the command line on Windows and Linux, such as `dice 1d20+5`.
+- Roll a d20 with `--advantage` or `--disadvantage`.
+- Add or subtract bonus dice, such as Bless or Bane, with `--add` and `--subtract`.
+- Keep only some of the dice with `--keep-highest` or `--keep-lowest`.
+- Reroll low dice once with `--reroll`, and limit how many with `--reroll-limit`.
+- Raise low dice to a minimum with `--min`.
+- Repeat a roll with `--times`, and name it with `--label`.
+- See every die behind a total, and whether a d20 was a natural 20 or natural 1.
+- Get results as JSON with `--json`, for scripts and AI agents.
+
+[Unreleased]: https://github.com/tjh90/roll-model/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/tjh90/roll-model/releases/tag/v1.0.0
