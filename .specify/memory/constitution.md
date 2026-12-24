@@ -1,50 +1,109 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Roll Model Constitution
+
+Roll Model is a dice-rolling tool for tabletop play. It has three components: a shared core, a CLI,
+and a graphical UI.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. One Core, Thin Front Ends
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- All dice logic (parsing, validation, rolling, and result calculation) MUST live in the shared
+  core.
+- The CLI and UI MUST obtain results from the core and MUST NOT reimplement its logic.
+- The core MUST NOT depend on the CLI, the UI, or any presentation framework.
+- Front ends MUST contain only input handling, presentation, and platform integration.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Rationale: the same roll must mean the same thing wherever it is made.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Windows and Linux Parity
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- Every component MUST build, run, and pass its tests on both Windows and Linux.
+- The CLI MUST work from both PowerShell (`pwsh`) and Bash. Documented examples MUST be valid in
+  both shells, or be given separately for each.
+- Developer tooling and scripts MUST be runnable on both platforms.
+- Platform-specific code MUST be isolated and MUST NOT change user-visible roll behaviour.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: parity is cheap to maintain from the start and expensive to retrofit.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Tests Ship with Behaviour
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- Every behaviour change MUST include automated tests in the same pull request.
+- Every bug fix MUST include a regression test that fails without the fix.
+- The core MUST accept a controllable source of randomness, so that tests of roll logic are
+  deterministic.
+- Tests MUST NOT be skipped or weakened to make a build pass.
+- Tests MAY be written before or after the implementation.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: random output hides defects, so correctness must be shown by repeatable tests. Tests
+should not be left to chance.
+
+### IV. Automated Quality Gates
+
+- CI MUST check formatting and run static analysis on all first-party code for every pull request.
+- Formatting violations and static analysis findings MUST fail the build.
+- Every CI check MUST be runnable locally with the same configuration.
+- Suppressions MUST be as narrow as possible and MUST state a reason in the code.
+
+Rationale: machines should settle style and catch common defects, leaving reviewers to assess
+design.
+
+### V. Simplicity and Existing Tooling First
+
+- Code MUST serve a requirement in the current specification. Speculative features, abstractions,
+  and configuration MUST NOT be added.
+- Well-supported, publicly available tooling MUST be preferred to a bespoke solution. A bespoke
+  solution MUST have its justification recorded in the implementation plan.
+- Any complexity beyond the simplest workable design MUST be justified in the implementation plan,
+  including the simpler alternative that was rejected.
+
+Rationale: every line and abstraction has a maintenance cost.
+
+### VI. Privacy and Security by Default
+
+- Personal data MUST NOT be collected, stored, or transmitted unless a specification requires it
+  and states its purpose and retention.
+- Secrets MUST NOT be committed to the repository or written to logs.
+- All external input, including dice expressions, MUST be validated and subject to resource limits
+  before evaluation. Input MUST NOT be executed as code.
+- Dependencies MUST be scanned for known vulnerabilities in CI.
+- Defaults MUST be the most secure and private option that still meets the specification.
+
+Rationale: rolling dice needs little data and few privileges, so the software should ask for
+neither.
+
+## Technology & Licensing Constraints
+
+- The language and frameworks are not fixed by this constitution. The first implementation plan
+  MUST select them, record the reasons, and show that they satisfy Principles I and II.
+- New dependencies and toolchains MUST use a currently supported stable release, preferring the
+  latest. An older release MUST have a recorded reason.
+- Dependency versions MUST be locked for reproducible builds.
+- The project is licensed under GPL-3.0. Dependencies that are distributed or linked with it MUST
+  have compatible licences.
+
+## Development Workflow & Quality Gates
+
+- Features MUST follow the Spec Kit sequence: specification, plan, tasks, then implementation.
+- Each implementation plan MUST include a Constitution Check covering every Core Principle.
+- Commit messages MUST follow the
+  [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) specification.
+- Changes MUST reach `main` through a pull request.
+- A pull request MUST NOT be merged until all of these pass:
+  - build and automated tests on Windows and Linux;
+  - formatting checks and static analysis;
+  - dependency vulnerability scanning.
+- User-visible changes MUST update the relevant documentation in the same pull request.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- **Authority**: This constitution takes precedence over other project practices. Conflicting
+  specifications, plans, or code MUST be changed, or the constitution amended first.
+- **Amendments**: Amendments MUST be made by pull request, state their rationale and effect on
+  existing work, and be approved by the project maintainer. Breaking amendments MUST include a
+  migration plan.
+- **Versioning**: The constitution uses semantic versioning. MAJOR covers incompatible removals or
+  redefinitions, MINOR covers new or materially expanded guidance, and PATCH covers clarifications.
+- **Compliance**: Every plan and pull request MUST be checked against this constitution. An
+  exception MUST be documented in the plan with its justification and approved by the maintainer.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
