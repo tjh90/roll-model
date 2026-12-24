@@ -25,10 +25,27 @@ internal static class TextOutput
             : "";
         text.Append(CultureInfo.InvariantCulture, $"Total: {result.Total}{natural}\n");
         text.Append(CultureInfo.InvariantCulture, $"  Main: {FormatDice(result.Main)}\n");
+        AppendBonus(text, "Added", result.Added);
+        AppendBonus(text, "Subtracted", result.Subtracted);
         text.Append(CultureInfo.InvariantCulture, $"  Modifier: {result.Modifier:+0;-0;+0}\n");
     }
 
+    private static void AppendBonus(StringBuilder text, string name, IReadOnlyList<DieResult> dice)
+    {
+        if (dice.Count > 0)
+        {
+            text.Append(CultureInfo.InvariantCulture, $"  {name}: {FormatDice(dice)}\n");
+        }
+    }
+
     private static string FormatDice(IEnumerable<DieResult> dice) =>
-        string.Join(' ', dice.Select(die =>
-            string.Create(CultureInfo.InvariantCulture, $"d{die.Sides} [{die.Original}]")));
+        string.Join(' ', dice.Select(FormatDie));
+
+    private static string FormatDie(DieResult die)
+    {
+        string rerolled = die.Rerolled ? $", rerolled to {die.Face}" : "";
+        string raised = die.Raised ? $", raised to {die.Final}" : "";
+        string dropped = die.Dropped ? ", dropped" : "";
+        return $"d{die.Sides} [{die.Original}{rerolled}{raised}{dropped}]";
+    }
 }
