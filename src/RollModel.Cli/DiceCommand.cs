@@ -40,6 +40,15 @@ internal sealed class DiceCommand : RootCommand
     private readonly Option<string[]> _subtract =
         BonusDice("--subtract", "Subtract bonus dice, such as 1d4. Can be repeated.");
 
+    private readonly Option<int?> _times =
+        WholeNumber("--times", "Make the whole roll N times.");
+
+    private readonly Option<string> _label = new("--label")
+    {
+        Description = "Print a label with the result.",
+        HelpName = "TEXT",
+    };
+
     public DiceCommand()
         : base("Rolls dice for D&D.")
     {
@@ -53,6 +62,8 @@ internal sealed class DiceCommand : RootCommand
         Add(_minimum);
         Add(_add);
         Add(_subtract);
+        Add(_times);
+        Add(_label);
     }
 
     /// <summary>Describes the first problem with the options, or returns null if there is none.</summary>
@@ -92,6 +103,8 @@ internal sealed class DiceCommand : RootCommand
         Minimum = parsed.GetValue(_minimum),
         Add = parsed.GetValue(_add) ?? [],
         Subtract = parsed.GetValue(_subtract) ?? [],
+        Times = parsed.GetValue(_times) ?? 1,
+        Label = parsed.GetValue(_label),
     };
 
     /// <summary>Finds option pairs that a roll request cannot express, so the core never sees them.</summary>

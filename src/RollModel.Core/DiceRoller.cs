@@ -28,7 +28,13 @@ public sealed class DiceRoller
         ArgumentNullException.ThrowIfNull(request);
         ValidRoll roll = RollValidator.Validate(request);
 
-        return [RollOnce(roll)];
+        RollResult[] results = new RollResult[request.Times];
+        for (int index = 0; index < results.Length; index++)
+        {
+            results[index] = RollOnce(roll);
+        }
+
+        return results;
     }
 
     private RollResult RollOnce(ValidRoll roll)
@@ -42,7 +48,13 @@ public sealed class DiceRoller
             + roll.Main.Modifier;
 
         return new RollResult(
-            Label: null, total, roll.Main.Modifier, FindNatural(main), main, added, subtracted);
+            roll.Request.Label,
+            total,
+            roll.Main.Modifier,
+            FindNatural(main),
+            main,
+            added,
+            subtracted);
     }
 
     private DieResult[] RollMain(ValidRoll roll)

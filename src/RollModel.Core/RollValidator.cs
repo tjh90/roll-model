@@ -5,6 +5,8 @@ internal static class RollValidator
 {
     private const int MaxBonusGroups = 10;
     private const int MaxRerollLimit = 100;
+    private const int MaxTimes = 100;
+    private const int MaxLabelLength = 200;
 
     /// <exception cref="InvalidRollException">The first problem found.</exception>
     public static ValidRoll Validate(RollRequest request)
@@ -24,6 +26,13 @@ internal static class RollValidator
         Require(
             request.Minimum is null || IsBetween(request.Minimum.Value, 1, main.Sides),
             $"The minimum for a d{main.Sides} must be from 1 to {main.Sides}.");
+        Require(
+            IsBetween(request.Times, 1, MaxTimes),
+            $"The number of repetitions must be from 1 to {MaxTimes}.");
+        Require(
+            request.Label is null || IsValidLabel(request.Label),
+            $"The label must be 1 to {MaxLabelLength} characters on one line, without control "
+                + "characters.");
 
         return new ValidRoll(request, main, added, subtracted);
     }
@@ -68,6 +77,13 @@ internal static class RollValidator
             "Only one die can be rerolled with advantage or disadvantage, so the reroll limit must "
                 + "be 1.");
     }
+
+    private static bool IsValidLabel(string label) =>
+        IsBetween(label.Length, 1, MaxLabelLength) && !label.Any(IsControlOrLineBreak);
+
+    // Unicode's own line and paragraph separators do not count as control characters.
+    private static bool IsControlOrLineBreak(char character) =>
+        char.IsControl(character) || character is '\u2028' or '\u2029';
 
     private static bool IsBetween(int value, int min, int max) => value >= min && value <= max;
 

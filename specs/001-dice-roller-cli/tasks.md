@@ -170,23 +170,23 @@ label once, followed by six separate results.
 
 ### Implementation for User Story 3
 
-- [ ] T033 [US3] Add data-model.md `RollRequest.Times` and `RollRequest.Label` to
+- [X] T033 [US3] Add data-model.md `RollRequest.Times` and `RollRequest.Label` to
   `src/RollModel.Core/RollRequest.cs`, and enforce both in `src/RollModel.Core/RollValidator.cs`
   with the messages in contracts/core-api.md
-- [ ] T034 [US3] Return one independent result per repetition from
+- [X] T034 [US3] Return one independent result per repetition from
   `src/RollModel.Core/DiceRoller.cs`, each carrying data-model.md `RollResult.Label` (depends on
   T033)
-- [ ] T035 [P] [US3] Add the label line, `Roll X of N` headings, and blank lines to
+- [X] T035 [P] [US3] Add the label line, `Roll X of N` headings, and blank lines to
   `src/RollModel.Cli/TextOutput.cs`, following contracts/cli.md
-- [ ] T036 [US3] Add `--times` and `--label` to `src/RollModel.Cli/DiceCommand.cs` (depends on T034
+- [X] T036 [US3] Add `--times` and `--label` to `src/RollModel.Cli/DiceCommand.cs` (depends on T034
   and T035)
 
 ### Tests for User Story 3
 
-- [ ] T037 [P] [US3] Test repetition and label rules in `tests/RollModel.Tests/Core/RepeatTests.cs`:
+- [X] T037 [P] [US3] Test repetition and label rules in `tests/RollModel.Tests/Core/RepeatTests.cs`:
   independent dice, separate natural flags, limits, and labels with line breaks or control
   characters
-- [ ] T038 [P] [US3] Test the options in `tests/RollModel.Tests/Cli/RepeatOptionTests.cs`: exact
+- [X] T038 [P] [US3] Test the options in `tests/RollModel.Tests/Cli/RepeatOptionTests.cs`: exact
   text for one and several results, and labels starting with `@` or `--` or containing accents
 
 **Checkpoint**: Stories 1 to 3 work.

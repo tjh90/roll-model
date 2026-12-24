@@ -23,4 +23,10 @@ public sealed record RollRequest
 
     /// <summary>Bonus dice to subtract, such as <c>1d4</c>.</summary>
     public IReadOnlyList<string> Subtract { get; init; } = [];
+
+    /// <summary>How many times to make the whole roll.</summary>
+    public int Times { get; init; } = 1;
+
+    /// <summary>Text that is copied to every result, to tell rolls apart.</summary>
+    public string? Label { get; init; }
 }
