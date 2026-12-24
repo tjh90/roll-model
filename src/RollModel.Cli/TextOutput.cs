@@ -10,9 +10,24 @@ internal static class TextOutput
     public static string Format(IReadOnlyList<RollResult> results)
     {
         StringBuilder text = new();
-        foreach (RollResult result in results)
+
+        // Every result has the same label.
+        if (results[0].Label is { } label)
         {
-            AppendResult(text, result);
+            text.Append(label).Append('\n');
+        }
+
+        for (int index = 0; index < results.Count; index++)
+        {
+            if (results.Count > 1)
+            {
+                string blankLine = index > 0 ? "\n" : "";
+                text.Append(
+                    CultureInfo.InvariantCulture,
+                    $"{blankLine}Roll {index + 1} of {results.Count}\n");
+            }
+
+            AppendResult(text, results[index]);
         }
 
         return text.ToString();
