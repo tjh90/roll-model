@@ -178,8 +178,10 @@ holds the same kinds of information as the readable text.
 
 - **FR-019**: Invalid requests MUST be rejected before any dice are rolled, with a message that
   names the problem and the accepted values or alternative.
-- **FR-020**: Validation and its messages MUST be defined once in the shared rules, so that every
-  front end accepts and rejects the same rolls with the same explanation.
+- **FR-020**: Validation of rolls and its messages MUST be defined once in the shared rules, so that
+  every front end accepts and rejects the same rolls with the same explanation. Conflicts between
+  options that a front end offers separately, but that cannot form a roll at all, MUST be rejected
+  by that front end.
 - **FR-021**: The following limits MUST be enforced:
 
   | Item | Accepted values |
