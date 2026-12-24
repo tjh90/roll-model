@@ -202,13 +202,13 @@ one array that parses and matches the fields in contracts/cli.md.
 
 ### Implementation for User Story 4
 
-- [ ] T039 [US4] Implement JSON output in `src/RollModel.Cli/JsonOutput.cs`, using a
+- [X] T039 [US4] Implement JSON output in `src/RollModel.Cli/JsonOutput.cs`, using a
   source-generated serializer context with camel case names and the format in contracts/cli.md
-- [ ] T040 [US4] Add `--json` to `src/RollModel.Cli/DiceCommand.cs` (depends on T039)
+- [X] T040 [US4] Add `--json` to `src/RollModel.Cli/DiceCommand.cs` (depends on T039)
 
 ### Tests for User Story 4
 
-- [ ] T041 [P] [US4] Test JSON in `tests/RollModel.Tests/Cli/JsonOutputTests.cs`: exact output for
+- [X] T041 [P] [US4] Test JSON in `tests/RollModel.Tests/Cli/JsonOutputTests.cs`: exact output for
   scripted dice, one and several results, both natural values, null fields, accented labels parsing
   back unchanged, and plain text errors with empty standard output
 

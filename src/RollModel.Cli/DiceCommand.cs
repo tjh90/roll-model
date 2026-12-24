@@ -49,6 +49,9 @@ internal sealed class DiceCommand : RootCommand
         HelpName = "TEXT",
     };
 
+    private readonly Option<bool> _json =
+        Flag("--json", "Print the result as JSON instead of text.");
+
     public DiceCommand()
         : base("Rolls dice for D&D.")
     {
@@ -64,6 +67,7 @@ internal sealed class DiceCommand : RootCommand
         Add(_subtract);
         Add(_times);
         Add(_label);
+        Add(_json);
     }
 
     /// <summary>Describes the first problem with the options, or returns null if there is none.</summary>
@@ -86,6 +90,8 @@ internal sealed class DiceCommand : RootCommand
 
         return parsed.Errors.Count > 0 ? parsed.Errors[0].Message : FindConflict(parsed);
     }
+
+    public bool IsJsonWanted(ParseResult parsed) => parsed.GetValue(_json);
 
     /// <summary>Builds the request. The options must have no errors.</summary>
     public RollRequest CreateRequest(ParseResult parsed) => new()
