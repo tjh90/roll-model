@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Fails the build if the core uses an API that browsers do not support. -->
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+</Project>

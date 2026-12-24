@@ -24,25 +24,25 @@ on its own.
 
 **Purpose**: An empty solution that builds under every quality gate
 
-- [ ] T001 Create the shared configuration described in research.md sections 5 to 7: `global.json`
+- [X] T001 Create the shared configuration described in research.md sections 5 to 7: `global.json`
   (SDK 11.0.101, roll-forward `disable`, Microsoft.Testing.Platform runner), `Directory.Build.props`
   (`net11.0`, nullable, implicit usings, warnings as errors, `latest-recommended` analysis, code
   style in build, lock files), and `Directory.Packages.props` (System.CommandLine 3.0.1, xunit.v3
   4.0.4)
-- [ ] T002 [P] Create `.editorconfig` (C# conventions, plus a commented exception allowing
+- [X] T002 [P] Create `.editorconfig` (C# conventions, plus a commented exception allowing
   underscores in test names under `tests/`), `.gitattributes` (LF line endings everywhere), and
   `.gitignore` (.NET build output and `publish/`)
-- [ ] T003 Create `src/RollModel.Core/RollModel.Core.csproj` with `IsAotCompatible` and `browser` as
+- [X] T003 Create `src/RollModel.Core/RollModel.Core.csproj` with `IsAotCompatible` and `browser` as
   a `SupportedPlatform`, and with no package references
-- [ ] T004 Create `src/RollModel.Cli/RollModel.Cli.csproj` with assembly name `dice`, `PublishAot`,
+- [X] T004 Create `src/RollModel.Cli/RollModel.Cli.csproj` with assembly name `dice`, `PublishAot`,
   `InvariantGlobalization`, runtime identifiers `win-x64` and `linux-x64`, internals visible to
   `RollModel.Tests`, and references to the core and System.CommandLine
-- [ ] T005 Create `tests/RollModel.Tests/RollModel.Tests.csproj` with references to both projects
+- [X] T005 Create `tests/RollModel.Tests/RollModel.Tests.csproj` with references to both projects
   and xunit.v3
-- [ ] T006 Create `RollModel.slnx` with all three projects, restore to generate each project's
+- [X] T006 Create `RollModel.slnx` with all three projects, restore to generate each project's
   `packages.lock.json`, and confirm that the build and test commands in quickstart.md run without
   errors or warnings, apart from there being no tests yet
-- [ ] T007 Create `.github/workflows/ci.yml`: on pull requests and pushes to `main`, with read-only
+- [X] T007 Create `.github/workflows/ci.yml`: on pull requests and pushes to `main`, with read-only
   permissions, on `windows-latest` and `ubuntu-latest`, install the SDK from `global.json` and run
   the four build and test commands in quickstart.md
 
