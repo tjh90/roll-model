@@ -1,28 +1,74 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using RollModel.Core;
 
 namespace RollModel.Desktop.ViewModels;
 
-/// <summary>The state of one window.</summary>
+/// <summary>Everything on screen. Each window has one.</summary>
 internal sealed partial class RollSession(DiceRoller roller) : ObservableObject
 {
-    [ObservableProperty]
-    public partial string Count { get; set; } = "1";
+    private const int MaxResults = 100;
+
+    private int _rollCount;
+
+    public RollForm Form { get; } = new();
+
+    /// <summary>Every listed result, newest first.</summary>
+    public IReadOnlyList<DisplayedResult> Results => Latest is null ? [] : [Latest, .. Earlier];
 
     [ObservableProperty]
-    public partial string? Total { get; private set; }
+    public partial DisplayedResult? Latest { get; private set; }
+
+    /// <summary>Every listed result except the latest, newest first.</summary>
+    public ObservableCollection<DisplayedResult> Earlier { get; } = [];
+
+    [ObservableProperty]
+    public partial string? Error { get; private set; }
 
     [RelayCommand]
-    private void Roll()
+    private void Roll() => TryRoll(Form.CreateRequest);
+
+    [RelayCommand]
+    private void RollAgain(DisplayedResult result) => TryRoll(() => result.Request);
+
+    [RelayCommand]
+    private void ClearResults()
+    {
+        Latest = null;
+        Earlier.Clear();
+    }
+
+    private void TryRoll(Func<RollRequest> createRequest)
     {
         try
         {
-            Total = $"Total: {roller.Roll(new RollRequest { Dice = $"{Count}d20" })[0].Total}";
+            RollRequest request = createRequest();
+            Add(request, roller.Roll(request));
+            Error = null;
         }
         catch (InvalidRollException exception)
         {
-            Total = exception.Message;
+            Error = exception.Message;
         }
+        catch (Exception exception)
+        {
+            Error = $"The roll failed unexpectedly: {exception.Message}";
+        }
+    }
+
+    private void Add(RollRequest request, IReadOnlyList<RollResult> results)
+    {
+        if (Latest is not null)
+        {
+            Earlier.Insert(0, Latest);
+        }
+
+        if (Earlier.Count == MaxResults)
+        {
+            Earlier.RemoveAt(MaxResults - 1);
+        }
+
+        Latest = new DisplayedResult(++_rollCount, request, results);
     }
 }

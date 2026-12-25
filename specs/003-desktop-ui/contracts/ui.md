@@ -27,7 +27,7 @@ is either used or reported, never silently replaced.
 |---------|------|------|
 | Standard dice | Large radio buttons, each with an outline of the die: d4, d6, d8, d10, d12, d20, d100, Other | `Die` |
 | Other sides | Number, shown for Other | `Sides` |
-| Count | Number, with buttons to change it by 1 | `Number of dice` |
+| Count | Number, with buttons to change it by 1, down to 1 | `Number of dice` |
 | Modifier | Number, with buttons to change it by 1 | `Modifier` |
 | Advantage | Radio buttons: Normal, Advantage, Disadvantage | `Advantage` |
 | Extra rules | On or off buttons, one for each rule below | `Bonus dice`, `Keep some dice`, `Reroll low dice`, `Minimum value`, `Repeat`, `Label` |
@@ -53,7 +53,8 @@ so a rule in use is never hidden.
 - Focus starts on `Roll`, so Enter or Space rolls as soon as the app opens.
 - Every rule has one sentence of explanation, shown with its controls. For an extra rule, it is also the
   button's tooltip, so that it can be read before turning the rule on.
-- `Your roll` shows the notation, then each rule in use, such as `1d20+5, advantage, add 1d4`.
+- `Your roll` shows the notation, then each rule in use, such as `1d20+5, advantage, add 1d4`. While a number is
+  missing, it shows the message that rolling would give.
 - Removing a bonus dice row moves focus to the next row, or to `Add bonus dice` if there is none. Removing
   the only row turns the rule off and moves focus to its button.
 
@@ -82,7 +83,7 @@ shows:
 
 - the roll, in the same words as `Your roll`;
 - the total, in the largest text, followed by `Natural 20` or `Natural 1` in words if it applies;
-- main, added, and subtracted dice, and the modifier;
+- main, added, and subtracted dice, and the modifier unless it is 0;
 - buttons named `Roll again`, `Copy as text`, and `Copy as JSON`.
 
 The latest result is marked `Latest` in words. `Clear results` appears above the list when it is not

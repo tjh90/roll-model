@@ -1,7 +1,10 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Styling;
 using Avalonia.VisualTree;
 using RollModel.Core;
 using RollModel.Desktop;
@@ -18,10 +21,13 @@ internal static class HeadlessApp
         HeadlessUnitTestSession.StartNew(typeof(HeadlessApp));
 
     /// <summary>Opens a window that uses the given dice, runs a test on it, and closes it.</summary>
-    public static Task Run(DiceRoller roller, Action<MainWindow> test) =>
+    public static Task Run(DiceRoller roller, Action<MainWindow> test, bool isSystemDark = false) =>
         _session.Dispatch(
             () =>
             {
+                // Stands in for the system's setting, which the window inherits through the app.
+                Application.Current!.RequestedThemeVariant =
+                    isSystemDark ? ThemeVariant.Dark : ThemeVariant.Light;
                 MainWindow window = new() { DataContext = new RollSession(roller) };
                 window.Show();
                 try
@@ -35,12 +41,56 @@ internal static class HeadlessApp
             },
             TestContext.Current.CancellationToken);
 
-    /// <summary>Finds a control by the name that screen readers announce.</summary>
+    /// <summary>Finds the only visible control with a name.</summary>
     public static T Find<T>(this MainWindow window, string name)
         where T : Control =>
-        Assert.Single(
-            window.GetVisualDescendants().OfType<T>(),
-            control => ControlAutomationPeer.CreatePeerForElement(control).GetName() == name);
+        Assert.Single(window.FindAll<T>(name));
+
+    /// <summary>Finds every visible control with a name, from top to bottom.</summary>
+    public static IReadOnlyList<T> FindAll<T>(this MainWindow window, string name)
+        where T : Control =>
+        [.. window.Visible<T>().Where(control => GetName(control) == name)];
+
+    public static IEnumerable<T> Visible<T>(this MainWindow window)
+        where T : Control
+    {
+        window.UpdateLayout();
+        return window.GetVisualDescendants().OfType<T>().Where(control => control.IsEffectivelyVisible);
+    }
+
+    /// <summary>Gets the name that screen readers announce.</summary>
+    public static string? GetName(Control control) =>
+        ControlAutomationPeer.CreatePeerForElement(control).GetName();
+
+    /// <summary>Every listed total, newest first.</summary>
+    public static IEnumerable<string?> Totals(this MainWindow window) =>
+        window.Visible<TextBlock>()
+            .Where(text => AutomationProperties.GetAutomationId(text) == "Total")
+            .Select(text => text.Text);
+
+    /// <summary>Presses and releases a key.</summary>
+    public static void Press(this MainWindow window, PhysicalKey key)
+    {
+        window.KeyPressQwerty(key, RawInputModifiers.None);
+        window.KeyReleaseQwerty(key, RawInputModifiers.None);
+    }
+
+    /// <summary>Moves to a control and presses Space, which chooses or presses it.</summary>
+    public static void Choose(this MainWindow window, Control control)
+    {
+        Assert.True(control.Focus());
+        window.Press(PhysicalKey.Space);
+    }
+
+    /// <summary>Replaces the text in a field by typing.</summary>
+    public static void Type(this MainWindow window, string field, string text)
+    {
+        TextBox box = window.Find<TextBox>(field);
+        Assert.True(box.Focus());
+        box.SelectAll();
+        window.Press(PhysicalKey.Delete);
+        window.KeyTextInput(text);
+    }
 
     // The headless session finds this method by its name.
     public static AppBuilder BuildAvaloniaApp() =>

@@ -1,0 +1,141 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="using:RollModel.Core"
+             xmlns:vm="using:RollModel.Desktop.ViewModels"
+             x:Class="RollModel.Desktop.Views.ResultsView"
+             x:DataType="vm:RollSession"
+             AutomationProperties.Name="Results">
+
+  <UserControl.Resources>
+
+    <DataTemplate x:Key="Naturals" x:DataType="vm:DisplayedRepetition">
+      <Panel HorizontalAlignment="Left">
+        <Border Classes="natural20" IsVisible="{Binding IsNatural20}">
+          <TextBlock Text="Natural 20" />
+        </Border>
+        <Border Classes="natural1" IsVisible="{Binding IsNatural1}">
+          <TextBlock Text="Natural 1" />
+        </Border>
+      </Panel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="LatestRepetition" x:DataType="vm:DisplayedRepetition">
+      <WrapPanel ItemSpacing="28" LineSpacing="12">
+        <StackPanel MinWidth="110" Spacing="8">
+          <TextBlock Classes="total" Text="{Binding Total}" AutomationProperties.AutomationId="Total"
+                     AutomationProperties.LiveSetting="Polite" />
+          <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Naturals}" />
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding Groups}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:DiceGroup">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="note" Text="{Binding Name}" />
+                <ItemsControl ItemsSource="{Binding Dice}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel ItemSpacing="8" LineSpacing="8" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="core:DieResult">
+                      <StackPanel Width="68" Spacing="2">
+                        <Border Classes="die">
+                          <TextBlock Text="{Binding Original}" />
+                        </Border>
+                        <TextBlock Classes="note" HorizontalAlignment="Center" Text="{Binding Sides, StringFormat=d{0}}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel Spacing="12" IsVisible="{Binding Modifier, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Classes="note" Text="Modifier" />
+          <TextBlock Classes="modifier" Text="{Binding Modifier}" />
+        </StackPanel>
+      </WrapPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="EarlierRepetition" x:DataType="vm:DisplayedRepetition">
+      <StackPanel Spacing="4">
+        <ItemsControl ItemsSource="{Binding Groups}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:DiceGroup">
+              <TextBlock TextWrapping="Wrap"><Run Classes="muted" Text="{Binding Name, StringFormat={}{0}:}" /> <Run Text="{Binding Line}" /></TextBlock>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock IsVisible="{Binding Modifier, Converter={x:Static ObjectConverters.IsNotNull}}"><Run Classes="muted" Text="Modifier:" /> <Run Text="{Binding Modifier}" /></TextBlock>
+        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Naturals}" />
+      </StackPanel>
+    </DataTemplate>
+
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="28,20" Spacing="20">
+
+      <Grid ColumnDefinitions="*,Auto" MinHeight="32">
+        <TextBlock Classes="heading" Text="Results" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Classes="link" Content="Clear results" Command="{Binding ClearResultsCommand}"
+                IsVisible="{Binding Latest, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </Grid>
+
+      <TextBlock Classes="muted" Text="No rolls yet."
+                 IsVisible="{Binding Latest, Converter={x:Static ObjectConverters.IsNull}}" />
+
+      <ContentControl x:Name="LatestResult" Content="{Binding Latest}"
+                      IsVisible="{Binding Latest, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl.ContentTemplate>
+          <DataTemplate x:DataType="vm:DisplayedResult">
+            <StackPanel Spacing="16">
+              <StackPanel>
+                <TextBlock Classes="muted" Text="{Binding Heading, StringFormat={}{0} &#xB7; Latest}" />
+                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+              </StackPanel>
+              <ItemsControl ItemsSource="{Binding Repetitions}" ItemTemplate="{StaticResource LatestRepetition}" />
+              <Button Content="Roll again"
+                    Command="{Binding $parent[UserControl].((vm:RollSession)DataContext).RollAgainCommand}"
+                    CommandParameter="{Binding}" />
+            </StackPanel>
+          </DataTemplate>
+        </ContentControl.ContentTemplate>
+      </ContentControl>
+
+      <TextBlock Classes="label muted" Text="Earlier rolls" IsVisible="{Binding Earlier.Count}" />
+
+      <ItemsControl ItemsSource="{Binding Earlier}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="20" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:DisplayedResult">
+            <Border BorderThickness="0,1,0,0" Padding="0,14,0,0" BorderBrush="{DynamicResource LineBrush}">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                  <StackPanel>
+                    <TextBlock Classes="muted" Text="{Binding Heading}" />
+                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="1" Classes="earlierTotal" Text="{Binding Repetitions[0].Total}"
+                             AutomationProperties.AutomationId="Total" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Repetitions}" ItemTemplate="{StaticResource EarlierRepetition}" />
+                <Button Content="Roll again"
+                    Command="{Binding $parent[UserControl].((vm:RollSession)DataContext).RollAgainCommand}"
+                    CommandParameter="{Binding}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+    </StackPanel>
+  </ScrollViewer>
+
+</UserControl>

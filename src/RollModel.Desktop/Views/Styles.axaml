@@ -1,0 +1,115 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Text -->
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="AutomationProperties.HeadingLevel" Value="1" />
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+  </Style>
+  <Style Selector="Run.muted">
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.note">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.summary">
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.total">
+    <Setter Property="FontSize" Value="76" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <!-- Trims the empty space that the font leaves above and below digits this large. -->
+    <Setter Property="Margin" Value="0,-16,0,-12" />
+  </Style>
+  <Style Selector="TextBlock.earlierTotal, TextBlock.modifier">
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <!-- Buttons. Radio buttons look like toggle buttons, but still allow only one choice. -->
+  <Style Selector="RadioButton.tile">
+    <Setter Property="Theme" Value="{StaticResource {x:Type ToggleButton}}" />
+    <Setter Property="Height" Value="56" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SystemControlHighlightAccentBrush}" />
+  </Style>
+  <Style Selector="Button.step">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.roll">
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="Padding" Value="36,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="TextBox.number">
+    <Setter Property="Width" Value="64" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="TextAlignment" Value="Center" />
+  </Style>
+
+  <!-- Dice and messages -->
+  <Style Selector="Polygon.outline">
+    <Setter Property="Stroke" Value="{DynamicResource SystemControlHighlightAccentBrush}" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="StrokeJoin" Value="Round" />
+  </Style>
+  <Style Selector="Border.die">
+    <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="0,6" />
+  </Style>
+  <Style Selector="Border.die > TextBlock">
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.natural20, Border.natural1">
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="8,2" />
+  </Style>
+  <Style Selector="Border.natural20">
+    <Setter Property="Background" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource GoldTextBrush}" />
+    <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.natural1, Border.error">
+    <Setter Property="Background" Value="{DynamicResource RedBrush}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource RedTextBrush}" />
+  </Style>
+  <Style Selector="Border.natural1">
+    <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.error">
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+  <Style Selector="Border.error > TextBlock">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+</Styles>

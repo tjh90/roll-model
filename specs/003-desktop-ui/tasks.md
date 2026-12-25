@@ -78,18 +78,18 @@ own.
   which runs a test in a `HeadlessUnitTestSession` with a window whose `DiceRoller` the test supplies. Add
   `tests/RollModel.Tests/Desktop/WindowTests.cs`, with a test that Enter rolls as soon as the window opens.
   Do not use `Avalonia.Headless.XUnit`, for the reason in research.md under "Testing" (depends on T005)
-- [ ] T009 Publish the app into `publish/desktop` in `.github/workflows/ci.yml`, after the CLI, with the
+- [X] T009 Publish the app into `publish/desktop` in `.github/workflows/ci.yml`, after the CLI, with the
   same version properties. If Native AOT fails on Linux, use the fallback in research.md under "Packaging"
   there, and record it in that file and in `specs/003-desktop-ui/plan.md` (depends on T007)
 - [X] T010 [P] Create `tests/RollModel.Desktop.Tests/RollModel.Desktop.Tests.csproj` for Windows and add it to
   `RollModel.slnx`, making sure that the solution still restores and builds on Linux. In
   `PublishedAppTests.cs`, start `publish/desktop/roll-model.exe`, wait for its window, and roll with FlaUI.
   (depends on T005)
-- [ ] T011 [P] Create `tests/smoke/desktop.sh`, which opens `publish/desktop/roll-model` on a virtual display
+- [X] T011 [P] Create `tests/smoke/desktop.sh`, which opens `publish/desktop/roll-model` on a virtual display
   with `xvfb-run`, waits for the window titled `Roll Model`, and presses Enter with `xdotool`. Fail if the app
   exits, writes to standard error, or does not close cleanly. T046 adds a check of the copied roll (depends on
   T005)
-- [ ] T012 Run T010's project on Windows and T011's script on Linux in `.github/workflows/ci.yml`, after the
+- [X] T012 Run T010's project on Windows and T011's script on Linux in `.github/workflows/ci.yml`, after the
   app is published, installing `xvfb`, `xdotool`, and `xclip` on Linux (depends on T009, T010, and T011)
 - [ ] T013 With the maintainer, build and publish the app on a full Ubuntu 26.04 desktop and open it from the
   Files app. Record in research.md under "Packaging" which way of opening it works (depends on T009)
@@ -105,38 +105,39 @@ own.
 **Independent Test**: Open the app, roll 1d20+5 and 8d6 without typing dice notation, and check that each
 total equals the sum of the dice shown plus the modifier.
 
-- [ ] T014 [P] [US1] Create `src/RollModel.Desktop/ViewModels/RollForm.cs` with these fields, each following
-  its definition in data-model.md: data-model.md `RollForm.Count`, data-model.md `RollForm.Sides`, and
+- [X] T014 [P] [US1] Create `src/RollModel.Desktop/ViewModels/RollForm.cs` with these fields, each following
+  its definition in data-model.md: data-model.md `RollForm.Count`, data-model.md `RollForm.Sides`,
+  data-model.md `RollForm.IsOtherDie`, and
   data-model.md `RollForm.Modifier`. Keep the text as typed and work out the number from it. Binding a text
   field straight to a number would silently keep the old value when the text is invalid. Build the
   `RollRequest`, or report the first empty field with the message in contracts/ui.md under "Errors"
-- [ ] T015 [P] [US1] Create `src/RollModel.Desktop/ViewModels/RollDescription.cs`, which describes a
+- [X] T015 [P] [US1] Create `src/RollModel.Desktop/ViewModels/RollDescription.cs`, which describes a
   `RollRequest` in the words that contracts/ui.md gives for `Your roll`. The form and every result use it
-- [ ] T016 [US1] Create `src/RollModel.Desktop/ViewModels/DisplayedResult.cs`, following data-model.md
+- [X] T016 [US1] Create `src/RollModel.Desktop/ViewModels/DisplayedResult.cs`, following data-model.md
   `DisplayedResult.Number`, data-model.md `DisplayedResult.Request`, and data-model.md
   `DisplayedResult.Results` (depends on T015)
-- [ ] T017 [US1] Create `src/RollModel.Desktop/ViewModels/RollSession.cs`, following data-model.md
+- [X] T017 [US1] Create `src/RollModel.Desktop/ViewModels/RollSession.cs`, following data-model.md
   `RollSession.Form`, data-model.md `RollSession.Results`, and data-model.md `RollSession.Error`. Add the
   Roll, Roll again, and Clear results actions from the table in data-model.md under "RollSession". Take the
   `DiceRoller` as a constructor argument (depends on T014 and T016)
-- [ ] T018 [P] [US1] Test the form and descriptions in `tests/RollModel.Tests/Desktop/RollFormTests.cs`,
+- [X] T018 [P] [US1] Test the form and descriptions in `tests/RollModel.Tests/Desktop/RollFormTests.cs`,
   including empty, malformed, and out-of-range numbers, and notation with positive, negative, and zero
   modifiers (depends on T014 and T015)
-- [ ] T019 [P] [US1] Test each action in `tests/RollModel.Tests/Desktop/RollSessionTests.cs` with
+- [X] T019 [P] [US1] Test each action in `tests/RollModel.Tests/Desktop/RollSessionTests.cs` with
   `ScriptedDice`, including the 101st result, numbering after clearing, a failed roll after a good one, and an
   unexpected failure (depends on T017)
-- [ ] T020 [US1] Create `src/RollModel.Desktop/Views/RollFormView.axaml` with the standard dice, other sides,
+- [X] T020 [US1] Create `src/RollModel.Desktop/Views/RollFormView.axaml` with the standard dice, other sides,
   count, modifier, summary, and Roll controls in contracts/ui.md under "Choose a roll". Give each control
   that name. Keep the error, summary, and Roll visible at the bottom while the rest scrolls. Make Enter roll
   from every field (depends on T017)
-- [ ] T021 [US1] Create `src/RollModel.Desktop/Views/ResultsView.axaml`, following contracts/ui.md under
+- [X] T021 [US1] Create `src/RollModel.Desktop/Views/ResultsView.axaml`, following contracts/ui.md under
   "Results" for single rolls. Cover the headings, `Latest`, totals, naturals, modifier, `Roll again`, `Clear
   results`, and the empty message. Show dice as tiles for the latest result and as text for earlier ones
   (depends on T017)
-- [ ] T022 [US1] Replace the temporary content of `src/RollModel.Desktop/Views/MainWindow.axaml` with both
+- [X] T022 [US1] Replace the temporary content of `src/RollModel.Desktop/Views/MainWindow.axaml` with both
   views, arranged as in contracts/ui.md under "Layout", with focus on Roll. Add the `Dark mode` switch, following contracts/ui.md under "Layout". Use
   only theme resources for colours in every view (depends on T020 and T021)
-- [ ] T023 [US1] In `tests/RollModel.Tests/Desktop/BasicRollScreenTests.cs`, test every User Story 1
+- [X] T023 [US1] In `tests/RollModel.Tests/Desktop/BasicRollScreenTests.cs`, test every User Story 1
   acceptance scenario in `specs/003-desktop-ui/spec.md` through the real window, using the keyboard where
   possible. Also test the control names, that the app opens in the system's theme, and that nothing needs
   sideways scrolling in a narrow window (depends on T022)

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using FlaUI.Core;
 using FlaUI.Core.AutomationElements;
@@ -32,11 +33,9 @@ public class PublishedAppTests
             Find(window, "Roll").AsButton().Invoke();
 
             AutomationElement? total = Retry.WhileNull(
-                () => window.FindAllDescendants().FirstOrDefault(
-                    element => element.Name?.StartsWith("Total: ", StringComparison.Ordinal) == true),
-                _timeout).Result;
+                () => window.FindFirstDescendant(find => find.ByAutomationId("Total")), _timeout).Result;
             Assert.NotNull(total);
-            Assert.InRange(int.Parse(total.Name["Total: ".Length..], null), 2, 40);
+            Assert.InRange(int.Parse(total.Name, CultureInfo.InvariantCulture), 2, 40);
 
             window.Close();
             Assert.True(process.WaitForExit(_timeout), "The app did not close.");
