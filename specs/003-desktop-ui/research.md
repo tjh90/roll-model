@@ -102,8 +102,10 @@ The two leading options, each running the real dice core:
 - **Decision**: Native AOT, as for the CLI, with Avalonia's native libraries beside the executable.
 - **Rationale**: On Windows this gives four files using 38 MB, with no trimming warnings, and opens in
   under a second (*tested*). CI already has the tools for it.
-- **Fallback**: Native AOT has not been tried on Linux for this app. If it fails there, use a compressed
-  single-file build, which uses 57 MB in three files and opened on Ubuntu in 1.4 seconds (*tested*).
+- **On Linux**: Native AOT also works there. CI publishes the app, then opens, uses, and closes it on a virtual
+  display.
+- **Alternative considered**: A compressed single-file build uses 57 MB in three files, and opened on Ubuntu in
+  1.4 seconds (*tested*).
 - **System libraries**: The Linux build ran on Ubuntu 26.04 with nothing extra installed (*tested*).
 
 ## 4. State and bindings
@@ -157,7 +159,7 @@ The two leading options, each running the real dice core:
   (*tested*).
 - **FlaUI works** with the published app (*tested*). It cannot report the exit code of an app it starts, so the
   test starts the app itself.
-- **Not yet tried**: `xdotool` with Avalonia.
+- **`xdotool` works** with the published app in CI.
 
 ## 8. Accessibility
 

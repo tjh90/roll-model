@@ -13,6 +13,7 @@ What the user has chosen. A number is empty when its field is blank or does not 
 |-------|------|--------------------|
 | `Count` | whole number or empty | 1 |
 | `Sides` | whole number or empty | 20 |
+| `IsOtherDie` | yes or no: whether the sides are typed | No |
 | `Modifier` | whole number or empty | 0 |
 | `Mode` | Normal, Advantage, or Disadvantage | Normal |
 | `KeepRule` | All, Highest, or Lowest | All |

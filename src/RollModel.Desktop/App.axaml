@@ -6,31 +6,86 @@
 
   <!-- Every colour the app chooses is in this file. To change the accent, edit the two Accent values. -->
 
-  <Application.Styles>
-    <FluentTheme>
-      <FluentTheme.Palettes>
-        <ColorPaletteResources x:Key="Light" Accent="#1f5fbf" />
-        <ColorPaletteResources x:Key="Dark" Accent="#628fd2" />
-      </FluentTheme.Palettes>
-    </FluentTheme>
-  </Application.Styles>
-
   <Application.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
-        <!-- Text on the accent must stay readable, so check these after changing it. -->
         <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="PanelBrush" Color="#ffffff" />
+          <SolidColorBrush x:Key="LineBrush" Color="#cfd0d4" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#585a61" />
+          <SolidColorBrush x:Key="GoldBrush" Color="#fbeecb" />
+          <SolidColorBrush x:Key="GoldTextBrush" Color="#6f4a00" />
+          <SolidColorBrush x:Key="RedBrush" Color="#fae1dc" />
+          <SolidColorBrush x:Key="RedTextBrush" Color="#93291c" />
+
+          <!-- Buttons are outlined rather than filled. -->
+          <SolidColorBrush x:Key="ButtonBackground" Color="#ffffff" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#ffffff" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#cfd0d4" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="{DynamicResource SystemAccentColor}" />
+          <SolidColorBrush x:Key="ToggleButtonBackground" Color="#ffffff" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundPointerOver" Color="#ffffff" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrush" Color="#cfd0d4" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushPointerOver" Color="{DynamicResource SystemAccentColor}" />
+
+          <!-- Text on the accent, and on choices tinted with it. Check it is readable after changing the accent. -->
           <SolidColorBrush x:Key="AccentButtonForeground" Color="#ffffff" />
           <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#ffffff" />
           <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#ffffff" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#1b1c1f" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#1b1c1f" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#1b1c1f" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="{DynamicResource SystemAccentColor}" Opacity="0.13" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="{DynamicResource SystemAccentColor}" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="{DynamicResource SystemAccentColor}" Opacity="0.13" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="{DynamicResource SystemAccentColor}" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="{DynamicResource SystemAccentColor}" Opacity="0.13" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="{DynamicResource SystemAccentColor}" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="PanelBrush" Color="#212225" />
+          <SolidColorBrush x:Key="LineBrush" Color="#4a4c52" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#b0b2b9" />
+          <SolidColorBrush x:Key="GoldBrush" Color="#3f330f" />
+          <SolidColorBrush x:Key="GoldTextBrush" Color="#f4ce68" />
+          <SolidColorBrush x:Key="RedBrush" Color="#47221c" />
+          <SolidColorBrush x:Key="RedTextBrush" Color="#f7a99d" />
+
+          <!-- Buttons are outlined rather than filled. -->
+          <SolidColorBrush x:Key="ButtonBackground" Color="#212225" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#212225" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#4a4c52" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="{DynamicResource SystemAccentColor}" />
+          <SolidColorBrush x:Key="ToggleButtonBackground" Color="#212225" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundPointerOver" Color="#212225" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrush" Color="#4a4c52" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushPointerOver" Color="{DynamicResource SystemAccentColor}" />
+
           <SolidColorBrush x:Key="AccentButtonForeground" Color="#141416" />
           <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#141416" />
           <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#141416" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#f0f0f2" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#f0f0f2" />
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#f0f0f2" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="{DynamicResource SystemAccentColor}" Opacity="0.24" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="{DynamicResource SystemAccentColor}" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="{DynamicResource SystemAccentColor}" Opacity="0.24" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="{DynamicResource SystemAccentColor}" />
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="{DynamicResource SystemAccentColor}" Opacity="0.24" />
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="{DynamicResource SystemAccentColor}" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
   </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#1f5fbf" RegionColor="#f3f3f4" />
+        <ColorPaletteResources x:Key="Dark" Accent="#628fd2" RegionColor="#17181a" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="/Views/Styles.axaml" />
+  </Application.Styles>
 
 </Application>

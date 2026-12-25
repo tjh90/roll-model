@@ -115,7 +115,7 @@ with the Fluent theme:
   means editing that one place. Natural 20, natural 1, and error colours are named there too.
 - The accent is blue: `#1f5fbf` in the light theme and `#628fd2` in the dark theme. Text on the accent, such as
   on the Roll button, is white in the light theme and `#141416` in the dark theme, so that it stays readable.
-- The `Dark mode` switch sets the app's `RequestedThemeVariant`. It is not saved, so the app writes no
+- The `Dark mode` switch sets the window's `RequestedThemeVariant`. It is not saved, so the app writes no
   files.
 
 ### Rolling
@@ -164,8 +164,6 @@ the main test project.
 
 ## Risks
 
-- **Some tools are untested with this app**: Native AOT on Linux, and `xdotool` with Avalonia. Set
-  these up first. Packaging has a tested fallback.
 - **Opening the app on a real Ubuntu desktop is untested**. The prototype ran on Ubuntu under WSL, started
   from a command. The quickstart has a manual check, to be done as early as possible.
 - **An Avalonia update could undo part of the telemetry opt-out** by renaming its build target. The

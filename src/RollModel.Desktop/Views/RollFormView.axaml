@@ -1,0 +1,149 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="using:RollModel.Desktop.Views"
+             xmlns:vm="using:RollModel.Desktop.ViewModels"
+             x:Class="RollModel.Desktop.Views.RollFormView"
+             x:DataType="vm:RollSession"
+             AutomationProperties.Name="Choose a roll">
+
+  <Grid RowDefinitions="*,Auto" Background="{DynamicResource PanelBrush}">
+
+    <ScrollViewer>
+      <StackPanel Margin="24,20" Spacing="20">
+        <TextBlock Classes="heading" Text="Choose a roll" />
+
+        <StackPanel Spacing="12">
+          <UniformGrid Columns="4" ColumnSpacing="8" RowSpacing="8" AutomationProperties.Name="Die">
+            <RadioButton Classes="tile" GroupName="Die" AutomationProperties.Name="d4"
+                         IsChecked="{Binding Form.Die, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter=4}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Viewbox Width="26" Height="26">
+                  <Canvas Width="32" Height="32">
+                    <Polygon Classes="outline" Points="16,3 30,28 2,28" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Text="d4" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Classes="tile" GroupName="Die" AutomationProperties.Name="d6"
+                         IsChecked="{Binding Form.Die, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter=6}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Viewbox Width="26" Height="26">
+                  <Canvas Width="32" Height="32">
+                    <Polygon Classes="outline" Points="4,4 28,4 28,28 4,28" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Text="d6" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Classes="tile" GroupName="Die" AutomationProperties.Name="d8"
+                         IsChecked="{Binding Form.Die, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter=8}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Viewbox Width="26" Height="26">
+                  <Canvas Width="32" Height="32">
+                    <Polygon Classes="outline" Points="16,2 29,16 16,30 3,16" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Text="d8" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Classes="tile" GroupName="Die" AutomationProperties.Name="d10"
+                         IsChecked="{Binding Form.Die, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter=10}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Viewbox Width="26" Height="26">
+                  <Canvas Width="32" Height="32">
+                    <Polygon Classes="outline" Points="16,2 30,20 16,30 2,20" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Text="d10" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Classes="tile" GroupName="Die" AutomationProperties.Name="d12"
+                         IsChecked="{Binding Form.Die, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter=12}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Viewbox Width="26" Height="26">
+                  <Canvas Width="32" Height="32">
+                    <Polygon Classes="outline" Points="16,2 30,12 25,29 7,29 2,12" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Text="d12" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Classes="tile" GroupName="Die" AutomationProperties.Name="d20"
+                         IsChecked="{Binding Form.Die, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter=20}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Viewbox Width="26" Height="26">
+                  <Canvas Width="32" Height="32">
+                    <Polygon Classes="outline" Points="16,1 29,9 29,23 16,31 3,23 3,9" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Text="d20" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Classes="tile" GroupName="Die" AutomationProperties.Name="d100"
+                         IsChecked="{Binding Form.Die, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter=100}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Viewbox Width="26" Height="26">
+                  <Canvas Width="32" Height="32">
+                    <Polygon Classes="outline" Points="11,2 21,2 30,11 30,21 21,30 11,30 2,21 2,11" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Text="d100" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Classes="tile" GroupName="Die" Content="Other"
+                         IsChecked="{Binding Form.Die, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter=Other}" />
+          </UniformGrid>
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Form.IsOtherDie}">
+            <TextBlock x:Name="SidesLabel" Text="Sides" VerticalAlignment="Center" />
+            <TextBox Classes="number" Text="{Binding Form.Sides}"
+                     AutomationProperties.LabeledBy="{Binding #SidesLabel}" />
+          </StackPanel>
+        </StackPanel>
+
+        <WrapPanel ItemSpacing="32" LineSpacing="16">
+            <StackPanel Spacing="6">
+              <TextBlock x:Name="NumberofdiceLabel" Classes="label" Text="Number of dice" />
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Button Classes="step" Content="&#x2212;" AutomationProperties.Name="Decrease number of dice"
+                        Command="{Binding Form.DecreaseCountCommand}" />
+                <TextBox Classes="number" Text="{Binding Form.Count}"
+                         AutomationProperties.LabeledBy="{Binding #NumberofdiceLabel}" />
+                <Button Classes="step" Content="+" AutomationProperties.Name="Increase number of dice"
+                        Command="{Binding Form.IncreaseCountCommand}" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <TextBlock x:Name="ModifierLabel" Classes="label" Text="Modifier" />
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Button Classes="step" Content="&#x2212;" AutomationProperties.Name="Decrease modifier"
+                        Command="{Binding Form.DecreaseModifierCommand}" />
+                <TextBox Classes="number" Text="{Binding Form.Modifier}"
+                         AutomationProperties.LabeledBy="{Binding #ModifierLabel}" />
+                <Button Classes="step" Content="+" AutomationProperties.Name="Increase modifier"
+                        Command="{Binding Form.IncreaseModifierCommand}" />
+              </StackPanel>
+            </StackPanel>
+        </WrapPanel>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Border Grid.Row="1" Padding="24,16" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource LineBrush}">
+      <StackPanel Spacing="12">
+        <Border Classes="error" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Text="{Binding Error}" AutomationProperties.LiveSetting="Assertive" />
+        </Border>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Classes="note" Text="Your roll" />
+            <TextBlock Classes="summary" Text="{Binding Form.Summary}" />
+          </StackPanel>
+          <Button Grid.Column="1" x:Name="RollButton" Classes="accent roll" Content="Roll"
+                  Command="{Binding RollCommand}" IsDefault="True" />
+        </Grid>
+      </StackPanel>
+    </Border>
+
+  </Grid>
+
+</UserControl>
