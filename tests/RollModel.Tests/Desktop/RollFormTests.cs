@@ -91,4 +91,161 @@ public class RollFormTests
 
         Assert.Equal("two", form.Count);
     }
+
+    [Fact]
+    public void Every_rule_in_use_is_requested_and_described()
+    {
+        RollForm form = new()
+        {
+            Count = "8",
+            Sides = "6",
+            KeepRule = KeepRule.Lowest,
+            KeepCount = "5",
+            IsRerolling = true,
+            RerollValue = "2",
+            HasRerollLimit = true,
+            RerollLimit = "3",
+            HasMinimum = true,
+            Minimum = "3",
+        };
+        AddRow(form, isSubtracted: true, "1", "4");
+        AddRow(form, isSubtracted: false, "2", "8");
+
+        Assert.Equivalent(
+            new RollRequest
+            {
+                Dice = "8d6",
+                Keep = new Keep(KeepWhich.Lowest, 5),
+                Reroll = new Reroll(2, 3),
+                Minimum = 3,
+                Add = ["2d8"],
+                Subtract = ["1d4"],
+            },
+            form.CreateRequest(),
+            strict: true);
+        Assert.Equal(
+            "8d6, add 2d8, subtract 1d4, keep lowest 5, reroll 2 or lower on at most 3 dice, minimum 3",
+            form.Summary);
+    }
+
+    [Theory]
+    [InlineData(RollMode.Advantage, "1d20, advantage")]
+    [InlineData(RollMode.Disadvantage, "1d20, disadvantage")]
+    public void Advantage_and_disadvantage_are_requested_and_described(RollMode mode, string summary)
+    {
+        RollForm form = new() { Mode = mode };
+
+        Assert.Equal(mode, form.CreateRequest().Mode);
+        Assert.Equal(summary, form.Summary);
+    }
+
+    [Theory]
+    [InlineData("1", null, "1d20, reroll 1")]
+    [InlineData("2", null, "1d20, reroll 2 or lower")]
+    [InlineData("1", "1", "1d20, reroll 1 on at most 1 die")]
+    public void Rerolls_are_described(string value, string? limit, string summary)
+    {
+        RollForm form = new()
+        {
+            IsRerolling = true,
+            RerollValue = value,
+            HasRerollLimit = limit is not null,
+            RerollLimit = limit,
+        };
+
+        Assert.Equal(summary, form.Summary);
+    }
+
+    [Fact]
+    public void Rules_that_are_turned_off_are_left_out_even_if_their_fields_are_not_valid()
+    {
+        RollForm form = new() { KeepCount = "", RerollValue = "", HasRerollLimit = true, RerollLimit = "", Minimum = "" };
+
+        Assert.Equivalent(new RollRequest { Dice = "1d20" }, form.CreateRequest(), strict: true);
+    }
+
+    [Fact]
+    public void Turning_a_rule_on_starts_it_with_a_usable_choice()
+    {
+        RollForm form = new() { HasBonusDice = true, IsKeeping = true, IsRerolling = true, HasMinimum = true };
+        Assert.Equal("1d20, add 1d4, keep highest 1, reroll 1, minimum 2", form.Summary);
+
+        // Turning on a rule that is already on changes nothing.
+        form.KeepRule = KeepRule.Lowest;
+        form.IsKeeping = true;
+        form.HasBonusDice = true;
+        Assert.Equal(KeepRule.Lowest, form.KeepRule);
+        Assert.Single(form.BonusDice);
+
+        form.IsKeeping = false;
+        form.HasBonusDice = false;
+        Assert.Equal("1d20, reroll 1, minimum 2", form.Summary);
+    }
+
+    [Fact]
+    public void At_most_ten_rows_of_bonus_dice_can_be_added()
+    {
+        RollForm form = new();
+        for (int row = 0; row < 10; row++)
+        {
+            Assert.True(form.AddBonusDiceCommand.CanExecute(null));
+            form.AddBonusDiceCommand.Execute(null);
+        }
+
+        Assert.False(form.AddBonusDiceCommand.CanExecute(null));
+        Assert.Equal(10, form.CreateRequest().Add.Count);
+
+        form.BonusDice.RemoveAt(3);
+        Assert.True(form.AddBonusDiceCommand.CanExecute(null));
+        Assert.Equal(Enumerable.Range(1, 9), form.BonusDice.Select(row => row.Number));
+    }
+
+    [Fact]
+    public void Each_rules_empty_field_is_named()
+    {
+        AssertMessage("Dice to keep needs a whole number.", form =>
+        {
+            form.IsKeeping = true;
+            form.KeepCount = "";
+        });
+        AssertMessage("Reroll this value or lower needs a whole number.", form =>
+        {
+            form.IsRerolling = true;
+            form.RerollValue = "x";
+        });
+        AssertMessage("Most dice to reroll needs a whole number.", form =>
+        {
+            form.IsRerolling = form.HasRerollLimit = true;
+            form.RerollLimit = "";
+        });
+        AssertMessage("Count lower dice as needs a whole number.", form =>
+        {
+            form.HasMinimum = true;
+            form.Minimum = "";
+        });
+        AssertMessage("Bonus dice 2, number of dice needs a whole number.", form =>
+        {
+            AddRow(form, isSubtracted: false, "1", "4");
+            AddRow(form, isSubtracted: true, "", "4");
+        });
+        AssertMessage("Bonus dice 1, sides needs a whole number.", form =>
+            AddRow(form, isSubtracted: false, "1", ""));
+    }
+
+    internal static void AddRow(RollForm form, bool isSubtracted, string count, string sides)
+    {
+        form.AddBonusDiceCommand.Execute(null);
+        BonusDiceForm row = form.BonusDice[^1];
+        row.IsSubtracted = isSubtracted;
+        row.Count = count;
+        row.Sides = sides;
+    }
+
+    private static void AssertMessage(string message, Action<RollForm> change)
+    {
+        RollForm form = new();
+        change(form);
+        Assert.Equal(message, form.Summary);
+        Assert.Equal(message, Assert.Throws<InvalidRollException>(form.CreateRequest).Message);
+    }
 }

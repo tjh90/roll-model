@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -11,6 +12,13 @@ internal sealed partial class RollForm : ObservableObject
 {
     /// <summary>The choice of die that lets the user type the number of sides.</summary>
     public const string OtherDie = "Other";
+
+    private const int MaxBonusDice = 10;
+
+    public RollForm()
+    {
+        BonusDice.CollectionChanged += (_, _) => OnBonusDiceChanged();
+    }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Summary))]
@@ -28,6 +36,44 @@ internal sealed partial class RollForm : ObservableObject
     [NotifyPropertyChangedFor(nameof(Summary))]
     public partial string? Modifier { get; set; } = "0";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial RollMode Mode { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsKeeping), nameof(Summary))]
+    public partial KeepRule KeepRule { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial string? KeepCount { get; set; } = "1";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial bool IsRerolling { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial string? RerollValue { get; set; } = "1";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial bool HasRerollLimit { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial string? RerollLimit { get; set; } = "1";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial bool HasMinimum { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial string? Minimum { get; set; } = "2";
+
+    public ObservableCollection<BonusDiceForm> BonusDice { get; } = [];
+
     /// <summary>The chosen standard die's sides, or <see cref="OtherDie"/>.</summary>
     public string? Die
     {
@@ -38,6 +84,34 @@ internal sealed partial class RollForm : ObservableObject
             if (!IsOtherDie)
             {
                 Sides = value;
+            }
+        }
+    }
+
+    public bool IsKeeping
+    {
+        get => KeepRule != KeepRule.All;
+        set
+        {
+            if (value != IsKeeping)
+            {
+                KeepRule = value ? KeepRule.Highest : KeepRule.All;
+            }
+        }
+    }
+
+    public bool HasBonusDice
+    {
+        get => BonusDice.Count > 0;
+        set
+        {
+            if (value && !HasBonusDice)
+            {
+                AddBonusDice();
+            }
+            else if (!value)
+            {
+                BonusDice.Clear();
             }
         }
     }
@@ -70,7 +144,22 @@ internal sealed partial class RollForm : ObservableObject
 
         return new RollRequest
         {
-            Dice = string.Create(CultureInfo.InvariantCulture, $"{count}d{sides}{suffix}"),
+            Dice = FormatDice(count, sides) + suffix,
+            Mode = Mode,
+            Add = ReadBonusDice(isSubtracted: false),
+            Subtract = ReadBonusDice(isSubtracted: true),
+            Keep = KeepRule switch
+            {
+                KeepRule.Highest => new Keep(KeepWhich.Highest, ReadInt(KeepCount, "Dice to keep")),
+                KeepRule.Lowest => new Keep(KeepWhich.Lowest, ReadInt(KeepCount, "Dice to keep")),
+                _ => null,
+            },
+            Reroll = IsRerolling
+                ? new Reroll(
+                    ReadInt(RerollValue, "Reroll this value or lower"),
+                    HasRerollLimit ? ReadInt(RerollLimit, "Most dice to reroll") : null)
+                : null,
+            Minimum = HasMinimum ? ReadInt(Minimum, "Count lower dice as") : null,
         };
     }
 
@@ -88,11 +177,45 @@ internal sealed partial class RollForm : ObservableObject
     [RelayCommand]
     private void DecreaseModifier() => Modifier = Step(Modifier, -1);
 
+    [RelayCommand(CanExecute = nameof(CanAddBonusDice))]
+    private void AddBonusDice()
+    {
+        BonusDiceForm row = new();
+        row.PropertyChanged += (_, _) => OnPropertyChanged(nameof(Summary));
+        BonusDice.Add(row);
+    }
+
+    private bool CanAddBonusDice() => BonusDice.Count < MaxBonusDice;
+
+    private void OnBonusDiceChanged()
+    {
+        for (int index = 0; index < BonusDice.Count; index++)
+        {
+            BonusDice[index].Number = index + 1;
+        }
+
+        AddBonusDiceCommand.NotifyCanExecuteChanged();
+        OnPropertyChanged(nameof(HasBonusDice));
+        OnPropertyChanged(nameof(Summary));
+    }
+
+    private string[] ReadBonusDice(bool isSubtracted) =>
+        [.. BonusDice
+            .Where(row => row.IsSubtracted == isSubtracted)
+            .Select(row => FormatDice(Read(row.Count, row.CountName), Read(row.Sides, row.SidesName)))];
+
+    private static string FormatDice(BigInteger count, BigInteger sides) =>
+        string.Create(CultureInfo.InvariantCulture, $"{count}d{sides}");
+
     /// <summary>Changes a number by a step. Leaves anything else alone, for the user to correct.</summary>
     private static string? Step(string? text, int step) =>
         WholeNumber.Parse(text) is { } number
             ? (number + step).ToString(CultureInfo.InvariantCulture)
             : text;
+
+    /// <summary>Numbers too large to store become the nearest that can be, so the core rejects them.</summary>
+    private static int ReadInt(string? text, string name) =>
+        (int)BigInteger.Clamp(Read(text, name), int.MinValue, int.MaxValue);
 
     private static BigInteger Read(string? text, string name) =>
         WholeNumber.Parse(text) ?? throw new InvalidRollException($"{name} needs a whole number.");

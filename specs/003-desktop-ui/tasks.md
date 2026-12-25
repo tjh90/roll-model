@@ -155,32 +155,32 @@ total equals the sum of the dice shown plus the modifier.
 **Independent Test**: Make each roll in the acceptance scenarios against known dice values. Check that every
 die and total matches the equivalent CLI command.
 
-- [ ] T025 [P] [US2] Create `src/RollModel.Desktop/ViewModels/BonusDiceForm.cs`, following data-model.md
+- [X] T025 [P] [US2] Create `src/RollModel.Desktop/ViewModels/BonusDiceForm.cs`, following data-model.md
   `BonusDiceForm.IsSubtracted`, data-model.md `BonusDiceForm.Count`, and data-model.md
   `BonusDiceForm.Sides`. Keep the text as typed, as in T014
-- [ ] T026 [US2] Add these fields to `src/RollModel.Desktop/ViewModels/RollForm.cs`, each following its
+- [X] T026 [US2] Add these fields to `src/RollModel.Desktop/ViewModels/RollForm.cs`, each following its
   definition in data-model.md: data-model.md `RollForm.Mode`, data-model.md `RollForm.KeepRule`,
   data-model.md `RollForm.KeepCount`, data-model.md `RollForm.IsRerolling`, data-model.md
   `RollForm.RerollValue`, data-model.md `RollForm.HasRerollLimit`, data-model.md `RollForm.RerollLimit`,
   data-model.md `RollForm.HasMinimum`, data-model.md `RollForm.Minimum`, and data-model.md
   `RollForm.BonusDice`. Apply the rules in data-model.md under "Rules", and copy the bonus dice into the
   request (depends on T025)
-- [ ] T027 [P] [US2] Describe every rule in `src/RollModel.Desktop/ViewModels/RollDescription.cs` (depends on
+- [X] T027 [P] [US2] Describe every rule in `src/RollModel.Desktop/ViewModels/RollDescription.cs` (depends on
   T015)
-- [ ] T028 [US2] Add Reset from data-model.md under "RollSession" to
+- [X] T028 [US2] Add Reset from data-model.md under "RollSession" to
   `src/RollModel.Desktop/ViewModels/RollSession.cs` (depends on T026)
-- [ ] T029 [US2] Extend `tests/RollModel.Tests/Desktop/RollFormTests.cs` and `RollSessionTests.cs` in the same
+- [X] T029 [US2] Extend `tests/RollModel.Tests/Desktop/RollFormTests.cs` and `RollSessionTests.cs` in the same
   folder. Cover each rule on and off, reset, and changing bonus dice after a roll. Check that every invalid
   value in `specs/001-dice-roller-cli/contracts/core-api.md` under "Validation messages" that the form can
   express gives that message and rolls nothing (depends on T027 and T028)
-- [ ] T030 [US2] Add the advantage and Reset controls, and the extra rule buttons and controls for bonus dice,
+- [X] T030 [US2] Add the advantage and Reset controls, and the extra rule buttons and controls for bonus dice,
   keep, reroll, and minimum, to `src/RollModel.Desktop/Views/RollFormView.axaml`. Follow contracts/ui.md under
   "Choose a roll", including the sentences of explanation and where focus goes when a row is removed (depends
   on T028)
-- [ ] T031 [P] [US2] Show added, subtracted, rerolled, raised, and dropped dice in
+- [X] T031 [P] [US2] Show added, subtracted, rerolled, raised, and dropped dice in
   `src/RollModel.Desktop/Views/ResultsView.axaml`, in the words in contracts/ui.md under "Results" (depends
   on T021)
-- [ ] T032 [US2] In `tests/RollModel.Tests/Desktop/RuleScreenTests.cs`, test every User Story 2 acceptance
+- [X] T032 [US2] In `tests/RollModel.Tests/Desktop/RuleScreenTests.cs`, test every User Story 2 acceptance
   scenario in `specs/003-desktop-ui/spec.md` through the real window. Also test the most and fewest bonus
   dice, focus after removing a row, and that turning a rule off removes it from the roll (depends on T030 and T031)
 

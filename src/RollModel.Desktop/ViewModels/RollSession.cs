@@ -12,7 +12,8 @@ internal sealed partial class RollSession(DiceRoller roller) : ObservableObject
 
     private int _rollCount;
 
-    public RollForm Form { get; } = new();
+    [ObservableProperty]
+    public partial RollForm Form { get; private set; } = new();
 
     /// <summary>Every listed result, newest first.</summary>
     public IReadOnlyList<DisplayedResult> Results => Latest is null ? [] : [Latest, .. Earlier];
@@ -37,6 +38,13 @@ internal sealed partial class RollSession(DiceRoller roller) : ObservableObject
     {
         Latest = null;
         Earlier.Clear();
+    }
+
+    [RelayCommand]
+    private void Reset()
+    {
+        Form = new RollForm();
+        Error = null;
     }
 
     private void TryRoll(Func<RollRequest> createRequest)

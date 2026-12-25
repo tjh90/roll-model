@@ -1,7 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using RollModel.Core;
-using RollModel.Desktop.Views;
 using Xunit;
 
 namespace RollModel.Tests.Desktop;
@@ -19,7 +18,7 @@ public class BasicRollScreenTests
 
             window.Find<TextBlock>("Roll 1 · Latest");
             Assert.Equal(["12"], window.Totals());
-            Assert.Equal(["12"], LatestDice(window));
+            Assert.Equal(["12"], window.LatestDice());
             Assert.Empty(window.FindAll<TextBlock>("No rolls yet."));
         });
 
@@ -35,7 +34,7 @@ public class BasicRollScreenTests
             window.Press(PhysicalKey.Enter);
 
             Assert.Equal(["11"], window.Totals());
-            Assert.Equal(["2", "6"], LatestDice(window));
+            Assert.Equal(["2", "6"], window.LatestDice());
             window.Find<TextBlock>("+3");
         });
 
@@ -149,9 +148,4 @@ public class BasicRollScreenTests
             Assert.True(window.FindAll<Button>("Roll again")[0].IsFocused);
             Assert.Equal(["7", "14", "17", "9"], window.Totals());
         });
-
-    /// <summary>The faces on the latest result's dice.</summary>
-    private static IEnumerable<string?> LatestDice(MainWindow window) =>
-        window.Visible<Border>().Where(border => border.Classes.Contains("die"))
-            .Select(border => Assert.IsType<TextBlock>(border.Child).Text);
 }

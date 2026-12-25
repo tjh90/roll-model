@@ -1,10 +1,19 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="using:RollModel.Core"
              xmlns:v="using:RollModel.Desktop.Views"
              xmlns:vm="using:RollModel.Desktop.ViewModels"
              x:Class="RollModel.Desktop.Views.RollFormView"
              x:DataType="vm:RollSession"
              AutomationProperties.Name="Choose a roll">
+
+  <!-- Each explanation appears with its rule's controls, and as a tooltip on the button that turns it on. -->
+  <UserControl.Resources>
+    <x:String x:Key="BonusDiceHelp">Adds or subtracts other dice, such as 1d4 for Bless or Bane.</x:String>
+    <x:String x:Key="KeepHelp">Counts only the highest or lowest dice.</x:String>
+    <x:String x:Key="RerollHelp">Rolls low dice once more and uses the new value.</x:String>
+    <x:String x:Key="MinimumHelp">Raises any die that shows less than a chosen value.</x:String>
+  </UserControl.Resources>
 
   <Grid RowDefinitions="*,Auto" Background="{DynamicResource PanelBrush}">
 
@@ -94,11 +103,11 @@
             <RadioButton Classes="tile" GroupName="Die" Content="Other"
                          IsChecked="{Binding Form.Die, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter=Other}" />
           </UniformGrid>
-          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Form.IsOtherDie}">
+          <WrapPanel ItemSpacing="8" LineSpacing="4" IsVisible="{Binding Form.IsOtherDie}">
             <TextBlock x:Name="SidesLabel" Text="Sides" VerticalAlignment="Center" />
             <TextBox Classes="number" Text="{Binding Form.Sides}"
                      AutomationProperties.LabeledBy="{Binding #SidesLabel}" />
-          </StackPanel>
+          </WrapPanel>
         </StackPanel>
 
         <WrapPanel ItemSpacing="32" LineSpacing="16">
@@ -125,6 +134,120 @@
               </StackPanel>
             </StackPanel>
         </WrapPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Classes="label" Text="Advantage" />
+          <WrapPanel ItemSpacing="4" LineSpacing="4" AutomationProperties.Name="Advantage">
+            <RadioButton Content="Normal"
+                         IsChecked="{Binding Form.Mode, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter={x:Static core:RollMode.Normal}}" />
+            <RadioButton Content="Advantage"
+                         IsChecked="{Binding Form.Mode, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter={x:Static core:RollMode.Advantage}}" />
+            <RadioButton Content="Disadvantage"
+                         IsChecked="{Binding Form.Mode, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter={x:Static core:RollMode.Disadvantage}}" />
+          </WrapPanel>
+          <TextBlock Classes="note" Text="Rolls a second d20 and uses the higher or lower one." />
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="label" Text="Extra rules" />
+            <WrapPanel ItemSpacing="6" LineSpacing="6">
+              <ToggleButton x:Name="BonusDiceButton" Content="Bonus dice" IsChecked="{Binding Form.HasBonusDice}"
+                            ToolTip.Tip="{StaticResource BonusDiceHelp}" />
+              <ToggleButton Content="Keep some dice" IsChecked="{Binding Form.IsKeeping}"
+                            ToolTip.Tip="{StaticResource KeepHelp}" />
+              <ToggleButton Content="Reroll low dice" IsChecked="{Binding Form.IsRerolling}"
+                            ToolTip.Tip="{StaticResource RerollHelp}" />
+              <ToggleButton Content="Minimum value" IsChecked="{Binding Form.HasMinimum}"
+                            ToolTip.Tip="{StaticResource MinimumHelp}" />
+            </WrapPanel>
+          </StackPanel>
+
+          <Border Classes="rule" IsVisible="{Binding Form.HasBonusDice}">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="Bonus dice" />
+              <ItemsControl x:Name="BonusRows" ItemsSource="{Binding Form.BonusDice}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="8" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:BonusDiceForm">
+                    <WrapPanel ItemSpacing="4" LineSpacing="4">
+                      <RadioButton Content="Add" IsChecked="{Binding !IsSubtracted}"
+                                   AutomationProperties.Name="{Binding AddName}" />
+                      <RadioButton Content="Subtract" IsChecked="{Binding IsSubtracted}"
+                                   AutomationProperties.Name="{Binding SubtractName}" />
+                      <TextBox Classes="number small" Margin="8,0,0,0" Text="{Binding Count}"
+                               AutomationProperties.Name="{Binding CountName}" />
+                      <TextBlock Text="d" VerticalAlignment="Center" />
+                      <TextBox Classes="number small" Text="{Binding Sides}"
+                               AutomationProperties.Name="{Binding SidesName}" />
+                      <Button Classes="link" Content="Remove" Click="OnRemoveBonusDiceClick"
+                              AutomationProperties.Name="{Binding RemoveName}" />
+                    </WrapPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button x:Name="AddBonusDiceButton" Classes="link" Margin="-9,0,0,0" Content="Add bonus dice"
+                      Command="{Binding Form.AddBonusDiceCommand}" />
+              <TextBlock Classes="note" Text="{StaticResource BonusDiceHelp}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="rule" IsVisible="{Binding Form.IsKeeping}">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="Keep some dice" />
+              <WrapPanel ItemSpacing="12" LineSpacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <RadioButton Content="Highest"
+                               IsChecked="{Binding Form.KeepRule, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter={x:Static vm:KeepRule.Highest}}" />
+                  <RadioButton Content="Lowest"
+                               IsChecked="{Binding Form.KeepRule, Converter={x:Static v:EqualsConverter.Instance}, ConverterParameter={x:Static vm:KeepRule.Lowest}}" />
+                </StackPanel>
+                <WrapPanel ItemSpacing="8" LineSpacing="4">
+                  <TextBlock x:Name="KeepCountLabel" Text="Dice to keep" VerticalAlignment="Center" />
+                  <TextBox Classes="number" Text="{Binding Form.KeepCount}"
+                           AutomationProperties.LabeledBy="{Binding #KeepCountLabel}" />
+                </WrapPanel>
+              </WrapPanel>
+              <TextBlock Classes="note" Text="{StaticResource KeepHelp}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="rule" IsVisible="{Binding Form.IsRerolling}">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="Reroll low dice" />
+              <WrapPanel ItemSpacing="12" LineSpacing="8">
+                <WrapPanel ItemSpacing="8" LineSpacing="4">
+                  <TextBlock x:Name="RerollValueLabel" Text="Reroll this value or lower" VerticalAlignment="Center" />
+                  <TextBox Classes="number" Text="{Binding Form.RerollValue}"
+                           AutomationProperties.LabeledBy="{Binding #RerollValueLabel}" />
+                </WrapPanel>
+                <CheckBox Content="Limit rerolls" IsChecked="{Binding Form.HasRerollLimit}" />
+                <WrapPanel ItemSpacing="8" LineSpacing="4" IsVisible="{Binding Form.HasRerollLimit}">
+                  <TextBlock x:Name="RerollLimitLabel" Text="Most dice to reroll" VerticalAlignment="Center" />
+                  <TextBox Classes="number" Text="{Binding Form.RerollLimit}"
+                           AutomationProperties.LabeledBy="{Binding #RerollLimitLabel}" />
+                </WrapPanel>
+              </WrapPanel>
+              <TextBlock Classes="note" Text="{StaticResource RerollHelp}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="rule" IsVisible="{Binding Form.HasMinimum}">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="Minimum value" />
+              <WrapPanel ItemSpacing="8" LineSpacing="4">
+                <TextBlock x:Name="MinimumLabel" Text="Count lower dice as" VerticalAlignment="Center" />
+                <TextBox Classes="number" Text="{Binding Form.Minimum}"
+                         AutomationProperties.LabeledBy="{Binding #MinimumLabel}" />
+              </WrapPanel>
+              <TextBlock Classes="note" Text="{StaticResource MinimumHelp}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
       </StackPanel>
     </ScrollViewer>
 
@@ -133,12 +256,14 @@
         <Border Classes="error" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}">
           <TextBlock Text="{Binding Error}" AutomationProperties.LiveSetting="Assertive" />
         </Border>
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
           <StackPanel VerticalAlignment="Center">
             <TextBlock Classes="note" Text="Your roll" />
             <TextBlock Classes="summary" Text="{Binding Form.Summary}" />
           </StackPanel>
-          <Button Grid.Column="1" x:Name="RollButton" Classes="accent roll" Content="Roll"
+          <Button Grid.Column="1" Classes="link" Content="Reset choices" VerticalAlignment="Center"
+                  Command="{Binding ResetCommand}" />
+          <Button Grid.Column="2" x:Name="RollButton" Classes="accent roll" Content="Roll"
                   Command="{Binding RollCommand}" IsDefault="True" />
         </Grid>
       </StackPanel>

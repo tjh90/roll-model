@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Styling;
 using RollModel.Core;
@@ -137,6 +138,12 @@ public class WindowTests
     private static void FillWindow(MainWindow window)
     {
         window.Choose(window.Find<RadioButton>("Other"));
+        foreach (string rule in (string[])["Bonus dice", "Keep some dice", "Reroll low dice", "Minimum value"])
+        {
+            window.Choose(window.Find<ToggleButton>(rule));
+        }
+
+        window.Choose(window.Find<CheckBox>("Limit rerolls"));
         window.Type("Number of dice", "100");
         window.Press(PhysicalKey.Enter);
         window.Press(PhysicalKey.Enter);

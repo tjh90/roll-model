@@ -98,6 +98,89 @@ public class RollSessionTests
         Assert.Empty(session.Results);
     }
 
+    [Fact]
+    public void Reset_restores_the_form_and_keeps_the_results()
+    {
+        RollSession session = new(new ScriptedDice(4).Roller);
+        session.RollCommand.Execute(null);
+        session.Form.Mode = RollMode.Advantage;
+        session.Form.Count = "0";
+        session.Form.IsRerolling = true;
+        session.Form.HasBonusDice = true;
+        session.RollCommand.Execute(null);
+        Assert.NotNull(session.Error);
+
+        session.ResetCommand.Execute(null);
+
+        Assert.Equivalent(new RollRequest { Dice = "1d20" }, session.Form.CreateRequest(), strict: true);
+        Assert.Null(session.Error);
+        Assert.Equal([(1, 4)], Summarize(session));
+    }
+
+    [Fact]
+    public void Changing_bonus_dice_does_not_change_a_listed_roll()
+    {
+        RollSession session = new(new ScriptedDice(10, 3, 11, 2).Roller);
+        session.Form.HasBonusDice = true;
+        session.RollCommand.Execute(null);
+
+        session.Form.BonusDice[0].Sides = "12";
+        session.Form.HasBonusDice = false;
+        session.RollAgainCommand.Execute(session.Latest);
+
+        Assert.All(session.Results, result => Assert.Equal("1d20, add 1d4", result.Description));
+        Assert.Equal([(2, 13), (1, 13)], Summarize(session));
+    }
+
+    /// <summary>Every message of the core that the form can express, apart from those tested above.</summary>
+    [Fact]
+    public void Messages_from_the_core_are_shown_unchanged()
+    {
+        AssertRejected("The number of sides in '1d1' must be from 2 to 100.", form => form.Sides = "1");
+        AssertRejected("The modifier in '1d20+1001' must be from -1000 to +1000.", form => form.Modifier = "1001");
+        AssertRejected("'-1d20' is not a valid roll. Use a form such as 1d20, 2d6+3, or 1d4-1.", form => form.Count = "-1");
+        AssertRejected(
+            "'1d-4' is not a valid bonus dice group. Use a form such as 1d4, without a modifier.",
+            form => RollFormTests.AddRow(form, isSubtracted: false, "1", "-4"));
+        AssertRejected(
+            "The number of dice in '0d4' must be from 1 to 100.",
+            form => RollFormTests.AddRow(form, isSubtracted: true, "0", "4"));
+        AssertRejected(
+            "Advantage and disadvantage already choose which die to keep, so they cannot be combined with a keep rule.",
+            form => (form.Mode, form.IsKeeping) = (RollMode.Advantage, true));
+        AssertRejected(
+            "Advantage and disadvantage need a single d20. Use 1d20; the second die is rolled automatically.",
+            form => (form.Mode, form.Count, form.Sides) = (RollMode.Advantage, "2", "6"));
+        AssertRejected(
+            "The number of dice to keep must be from 1 to 1, the number of dice rolled.",
+            form => (form.IsKeeping, form.KeepCount) = (true, "99999999999"));
+        AssertRejected(
+            "The reroll value for a d20 must be from 1 to 19.",
+            form => (form.IsRerolling, form.RerollValue) = (true, "20"));
+        AssertRejected(
+            "The reroll limit must be from 1 to 100.",
+            form => (form.IsRerolling, form.HasRerollLimit, form.RerollLimit) = (true, true, "101"));
+        AssertRejected(
+            "Only one die can be rerolled with advantage or disadvantage, so the reroll limit must be 1.",
+            form => (form.Mode, form.IsRerolling, form.HasRerollLimit, form.RerollLimit) =
+                (RollMode.Disadvantage, true, true, "2"));
+        AssertRejected(
+            "The minimum for a d20 must be from 1 to 20.",
+            form => (form.HasMinimum, form.Minimum) = (true, "-99999999999"));
+    }
+
+    private static void AssertRejected(string message, Action<RollForm> change)
+    {
+        // Rolling any die would fail, because there are no scripted faces.
+        RollSession session = new(new ScriptedDice().Roller);
+        change(session.Form);
+
+        session.RollCommand.Execute(null);
+
+        Assert.Equal(message, session.Error);
+        Assert.Empty(session.Results);
+    }
+
     private static IEnumerable<(int Number, int Total)> Summarize(RollSession session) =>
         session.Results.Select(result => (result.Number, result.Results[0].Total));
 }

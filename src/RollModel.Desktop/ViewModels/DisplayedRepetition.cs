@@ -17,5 +17,14 @@ internal sealed class DisplayedRepetition(RollResult result)
         ? null
         : result.Modifier.ToString("+0;-0", CultureInfo.InvariantCulture);
 
-    public IReadOnlyList<DiceGroup> Groups { get; } = [new DiceGroup("Main", result.Main)];
+    /// <summary>The main, added, and subtracted dice, leaving out any that the roll does not have.</summary>
+    public IReadOnlyList<DiceGroup> Groups { get; } =
+    [
+        .. new[]
+        {
+            new DiceGroup("Main", result.Main),
+            new DiceGroup("Added", result.Added),
+            new DiceGroup("Subtracted", result.Subtracted),
+        }.Where(group => group.Dice.Count > 0),
+    ];
 }
