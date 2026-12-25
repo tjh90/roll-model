@@ -1,15 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- A d20 with a different colour for each face. icon.ico holds the same picture at each size that is needed. -->
+  <!--
+    A d20 with a different pastel colour for each face. icon.ico holds it at each size that is needed. At 24 pixels
+    and below, only the outer edge has a dark line, because lines between the faces would blur the colours.
+  -->
   <g stroke="#17181a" stroke-width="6" stroke-linejoin="round">
-    <polygon fill="#ea0064" points="128,8 24,68 128,60" />
-    <polygon fill="#ffa361" points="128,8 232,68 128,60" />
-    <polygon fill="#9b45ff" points="24,68 128,60 62,172" />
-    <polygon fill="#ffe25e" points="232,68 128,60 194,172" />
-    <polygon fill="#007ebb" points="24,68 24,188 62,172" />
-    <polygon fill="#b3f700" points="232,68 232,188 194,172" />
-    <polygon fill="#00fdeb" points="62,172 194,172 128,248" />
-    <polygon fill="#00caea" points="24,188 62,172 128,248" />
-    <polygon fill="#00d384" points="232,188 194,172 128,248" />
-    <polygon fill="#ff92f2" points="128,60 194,172 62,172" />
+    <polygon fill="#ff7f97" points="128,7 23.2,67.5 128,53.2" />
+    <polygon fill="#ffa361" points="128,7 232.8,67.5 128,53.2" />
+    <polygon fill="#b48cff" points="23.2,67.5 128,53.2 63.2,165.4" />
+    <polygon fill="#ffe25e" points="232.8,67.5 128,53.2 192.8,165.4" />
+    <polygon fill="#6cacf5" points="23.2,67.5 23.2,188.5 63.2,165.4" />
+    <polygon fill="#c6ee6e" points="232.8,67.5 232.8,188.5 192.8,165.4" />
+    <polygon fill="#74ecdc" points="63.2,165.4 192.8,165.4 128,249" />
+    <polygon fill="#7dd0fa" points="23.2,188.5 63.2,165.4 128,249" />
+    <polygon fill="#74d99f" points="232.8,188.5 192.8,165.4 128,249" />
+    <polygon fill="#ff92f2" points="128,53.2 192.8,165.4 63.2,165.4" />
   </g>
 </svg>
