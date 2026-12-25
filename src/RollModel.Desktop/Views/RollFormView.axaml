@@ -13,6 +13,8 @@
     <x:String x:Key="KeepHelp">Counts only the highest or lowest dice.</x:String>
     <x:String x:Key="RerollHelp">Rolls low dice once more and uses the new value.</x:String>
     <x:String x:Key="MinimumHelp">Raises any die that shows less than a chosen value.</x:String>
+    <x:String x:Key="RepeatHelp">Makes the whole roll several times, with separate totals.</x:String>
+    <x:String x:Key="LabelHelp">Shown with the result, to tell rolls apart.</x:String>
   </UserControl.Resources>
 
   <Grid RowDefinitions="*,Auto" Background="{DynamicResource PanelBrush}">
@@ -160,6 +162,10 @@
                             ToolTip.Tip="{StaticResource RerollHelp}" />
               <ToggleButton Content="Minimum value" IsChecked="{Binding Form.HasMinimum}"
                             ToolTip.Tip="{StaticResource MinimumHelp}" />
+              <ToggleButton Content="Repeat" IsChecked="{Binding Form.IsRepeating}"
+                            ToolTip.Tip="{StaticResource RepeatHelp}" />
+              <ToggleButton Content="Label" IsChecked="{Binding Form.HasLabel}"
+                            ToolTip.Tip="{StaticResource LabelHelp}" />
             </WrapPanel>
           </StackPanel>
 
@@ -245,6 +251,26 @@
                          AutomationProperties.LabeledBy="{Binding #MinimumLabel}" />
               </WrapPanel>
               <TextBlock Classes="note" Text="{StaticResource MinimumHelp}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="rule" IsVisible="{Binding Form.IsRepeating}">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="Repeat" />
+              <WrapPanel ItemSpacing="8" LineSpacing="4">
+                <TextBlock x:Name="TimesLabel" Text="Times to roll" VerticalAlignment="Center" />
+                <TextBox Classes="number" Text="{Binding Form.Times}"
+                         AutomationProperties.LabeledBy="{Binding #TimesLabel}" />
+              </WrapPanel>
+              <TextBlock Classes="note" Text="{StaticResource RepeatHelp}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="rule" IsVisible="{Binding Form.HasLabel}">
+            <StackPanel Spacing="6">
+              <TextBlock x:Name="LabelLabel" Classes="label" Text="Label" />
+              <TextBox Text="{Binding Form.Label}" AutomationProperties.LabeledBy="{Binding #LabelLabel}" />
+              <TextBlock Classes="note" Text="{StaticResource LabelHelp}" />
             </StackPanel>
           </Border>
         </StackPanel>

@@ -72,6 +72,22 @@ internal sealed partial class RollForm : ObservableObject
     [NotifyPropertyChangedFor(nameof(Summary))]
     public partial string? Minimum { get; set; } = "2";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial bool IsRepeating { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial string? Times { get; set; } = "6";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial bool HasLabel { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial string? Label { get; set; }
+
     public ObservableCollection<BonusDiceForm> BonusDice { get; } = [];
 
     /// <summary>The chosen standard die's sides, or <see cref="OtherDie"/>.</summary>
@@ -160,6 +176,8 @@ internal sealed partial class RollForm : ObservableObject
                     HasRerollLimit ? ReadInt(RerollLimit, "Most dice to reroll") : null)
                 : null,
             Minimum = HasMinimum ? ReadInt(Minimum, "Count lower dice as") : null,
+            Times = IsRepeating ? ReadInt(Times, "Times to roll") : 1,
+            Label = HasLabel && !string.IsNullOrEmpty(Label) ? Label : null,
         };
     }
 

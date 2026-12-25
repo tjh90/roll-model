@@ -232,18 +232,18 @@ from the network, open it from the file manager, and make a roll.
 **Independent Test**: Roll 4d6 keeping the highest 3, six times, labelled "Ability scores". Check for six
 separate results under that label.
 
-- [ ] T039 [US4] Add data-model.md `RollForm.IsRepeating`, data-model.md `RollForm.Times`, data-model.md
+- [X] T039 [US4] Add data-model.md `RollForm.IsRepeating`, data-model.md `RollForm.Times`, data-model.md
   `RollForm.HasLabel`, and data-model.md `RollForm.Label` to `src/RollModel.Desktop/ViewModels/RollForm.cs`,
   each following its definition there. Describe repetitions
   in `src/RollModel.Desktop/ViewModels/RollDescription.cs`. Extend
   `tests/RollModel.Tests/Desktop/RollFormTests.cs` for both, including the messages for invalid labels and
   repetitions (depends on T029)
-- [ ] T040 [US4] Add the `Repeat` and `Label` extra rules to `src/RollModel.Desktop/Views/RollFormView.axaml`, following
+- [X] T040 [US4] Add the `Repeat` and `Label` extra rules to `src/RollModel.Desktop/Views/RollFormView.axaml`, following
   contracts/ui.md under "Choose a roll" (depends on T030 and T039)
-- [ ] T041 [US4] Show labels and numbered repetitions in `src/RollModel.Desktop/Views/ResultsView.axaml`,
+- [X] T041 [US4] Show labels and numbered repetitions in `src/RollModel.Desktop/Views/ResultsView.axaml`,
   following contracts/ui.md under "Results". Over 1,000 dice, put each repetition's dice behind `Show dice`
   and create them only when it is opened (depends on T031)
-- [ ] T042 [US4] Test every User Story 4 acceptance scenario in
+- [X] T042 [US4] Test every User Story 4 acceptance scenario in
   `tests/RollModel.Tests/Desktop/RepeatScreenTests.cs` through the real window. Also test that the largest
   roll shows every total but creates no dice until asked (depends on T040 and T041)
 
