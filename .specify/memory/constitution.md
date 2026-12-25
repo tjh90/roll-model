@@ -78,8 +78,9 @@ neither.
 
 - First-party code MUST be written in C# and target .NET 11. The project MUST move to a newer .NET
   release before support for its current one ends.
-- The graphical UI MUST be built with Blazor. JavaScript MUST be used only where Blazor, HTML, and
-  CSS cannot meet a requirement, with the reason recorded in the implementation plan.
+- The desktop UI MUST be built with Avalonia's own controls, not an embedded browser.
+- Any web UI MUST use JavaScript only where C#, HTML, and CSS cannot meet a requirement, with the
+  reason recorded in the implementation plan.
 - The core, including its dependencies, MUST be able to run in a browser through WebAssembly.
 - Nullable reference types and warnings as errors MUST be enabled for every project, including
   tests, through shared repository-level settings.
@@ -118,4 +119,4 @@ neither.
 - **Compliance**: Every plan and pull request MUST be checked against this constitution. An
   exception MUST be documented in the plan with its justification and approved by the maintainer.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
+**Version**: 2.0.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-25
