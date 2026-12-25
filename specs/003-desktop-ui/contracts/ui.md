@@ -57,6 +57,8 @@ so a rule in use is never hidden.
   missing, it shows the message that rolling would give.
 - Removing a bonus dice row moves focus to the next row, or to `Add bonus dice` if there is none. Removing
   the only row turns the rule off and moves focus to its button.
+- Adding the tenth row moves focus to that row, because `Add bonus dice` becomes unavailable. `Clear results`
+  moves focus to `Roll`, because the button disappears.
 
 ## Errors
 

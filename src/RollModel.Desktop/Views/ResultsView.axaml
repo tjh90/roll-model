@@ -113,7 +113,7 @@
 
       <Grid ColumnDefinitions="*,Auto" MinHeight="32">
         <TextBlock Classes="heading" Text="Results" VerticalAlignment="Center" />
-        <Button Grid.Column="1" Classes="link" Content="Clear results" Command="{Binding ClearResultsCommand}"
+        <Button Grid.Column="1" x:Name="ClearResultsButton" Classes="link" Content="Clear results" Click="OnClearResultsClick"
                 IsVisible="{Binding Latest, Converter={x:Static ObjectConverters.IsNotNull}}" />
       </Grid>
 
