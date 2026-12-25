@@ -1,0 +1,36 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RollModel.Desktop.App"
+             Name="Roll Model"
+             RequestedThemeVariant="Default">
+
+  <!-- Every colour the app chooses is in this file. To change the accent, edit the two Accent values. -->
+
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#1f5fbf" />
+        <ColorPaletteResources x:Key="Dark" Accent="#628fd2" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+  </Application.Styles>
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <!-- Text on the accent must stay readable, so check these after changing it. -->
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="AccentButtonForeground" Color="#ffffff" />
+          <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#ffffff" />
+          <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#ffffff" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="AccentButtonForeground" Color="#141416" />
+          <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#141416" />
+          <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#141416" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+</Application>

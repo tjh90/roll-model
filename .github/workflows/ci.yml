@@ -16,7 +16,9 @@ permissions:
 
 env:
   # The next version to release. Increase it after each release.
-  VERSION: "1.0.0"
+  VERSION: "2.0.0"
+  # Stops Avalonia's packages reporting details of each build. The README explains more.
+  AVALONIA_TELEMETRY_OPTOUT: "1"
 
 jobs:
   version:
@@ -55,7 +57,17 @@ jobs:
       - run: dotnet restore
       - run: dotnet format --no-restore --verify-no-changes
       - run: dotnet build --no-restore -c Release
-      - run: dotnet test --no-build -c Release
+      - run: dotnet test --project tests/RollModel.Tests --no-build -c Release
+
+      # Builds without the variable, to check that the build itself turns telemetry off.
+      - name: Check that Avalonia's build telemetry is off
+        shell: bash
+        run: |
+          env -u AVALONIA_TELEMETRY_OPTOUT \
+            dotnet build src/RollModel.Desktop --no-restore --no-incremental -v detailed > telemetry.log
+          grep -F 'Overriding target "AvaloniaStats"' telemetry.log
+          grep -F 'Task "OptOutOfAvaloniaTelemetry"' telemetry.log
+          if grep -F 'Task "AvaloniaStatsTask"' telemetry.log; then exit 1; fi
 
       - name: Install native build tools
         if: runner.os == 'Linux'
@@ -67,6 +79,23 @@ jobs:
           dotnet publish src/RollModel.Cli --no-restore -c Release -r ${{ matrix.rid }} -o publish \
             -p:Version=$VERSION${{ !inputs.release && format('-dev.{0}', github.run_number) || '' }} \
             -p:IncludeSourceRevisionInInformationalVersion=${{ !inputs.release }}
+
+      - name: Publish the desktop app
+        shell: bash
+        run: |
+          dotnet publish src/RollModel.Desktop --no-restore -c Release -r ${{ matrix.rid }} -o publish/desktop \
+            -p:Version=$VERSION${{ !inputs.release && format('-dev.{0}', github.run_number) || '' }} \
+            -p:IncludeSourceRevisionInInformationalVersion=${{ !inputs.release }}
+
+      - name: Test the published desktop app on Windows
+        if: runner.os == 'Windows'
+        run: dotnet test --project tests/RollModel.Desktop.Tests --no-build -c Release
+
+      - name: Test the published desktop app on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y xvfb xdotool xclip
+          bash tests/smoke/desktop.sh
 
       - name: Try the documented examples in Bash
         shell: bash
