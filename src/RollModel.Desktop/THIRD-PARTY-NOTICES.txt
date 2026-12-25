@@ -29,8 +29,8 @@ SkiaSharp and HarfBuzzSharp, which include Skia, HarfBuzz, and other libraries
   https://github.com/mono/SkiaSharp
   Copyright (c) 2015-2016 Xamarin, Inc.
   Copyright (c) 2017-2018 Microsoft Corporation.
-  MIT License, below. For the libraries they include, see licences/SkiaSharp.txt. This product includes
-  DNG technology under license by Adobe Systems Incorporated.
+  MIT License, below. For the libraries they include, see licences/SkiaSharp.txt. That file
+  also lists some that are not included, such as Adobe's DNG SDK.
 
 ANGLE (Windows only)
   https://github.com/google/angle

@@ -203,7 +203,7 @@ from the network, open it from the file manager, and make a roll.
 - [X] T034 [US3] Show the version at the bottom of `src/RollModel.Desktop/Views/MainWindow.axaml`, following
   contracts/ui.md under "Version". Check in `tests/RollModel.Desktop.Tests/PublishedAppTests.cs` that it
   matches the published CLI's `dice --version` (depends on T033)
-- [ ] T035 [P] [US3] Confirm the licence of every package and native library in `publish/desktop`, including
+- [X] T035 [P] [US3] Confirm the licence of every package and native library in `publish/desktop`, including
   ANGLE, and that each is compatible with GPL-3.0. Record them in
   `src/RollModel.Desktop/THIRD-PARTY-NOTICES.txt` with the notices they require. Include that file and
   `LICENSE` when publishing `src/RollModel.Desktop/RollModel.Desktop.csproj` (depends on T009)

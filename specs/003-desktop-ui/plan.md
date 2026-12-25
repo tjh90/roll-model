@@ -53,7 +53,7 @@ maintainer's approval in the same pull request. No migration is needed, because 
 | Core runs in a browser | Pass | The moved formatters use no unsupported APIs, and the build checks this. |
 | Pinned and central versions | Pass | New packages go in `Directory.Packages.props`. |
 | Latest stable releases | Pass | Versions checked on NuGet on 2026-12-25 |
-| GPL-3.0 compatible licences | Open | Every package is MIT, or BSD 3-Clause for ANGLE. However, SkiaSharp includes Adobe's DNG SDK, whose compatibility is disputed. See [research.md](research.md#10-licences). The maintainer must decide before the first release. |
+| GPL-3.0 compatible licences | Pass | Every package is MIT, or BSD 3-Clause for ANGLE. The app uses SkiaSharp 4, because version 3 includes Adobe code whose compatibility is unclear. See [research.md](research.md#10-licences). |
 
 ## Project Structure
 

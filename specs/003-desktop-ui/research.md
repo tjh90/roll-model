@@ -181,28 +181,25 @@ itself, and the app adds neither. The quickstart checks this on the finished app
 
 ## 10. Licences
 
-**Finding**: Every package that the app ships is MIT, apart from ANGLE, which is BSD 3-Clause. Both are
-compatible with GPL-3.0. The libraries inside SkiaSharp also have compatible licences, with one exception
-that is not settled.
+- **Decision**: Use SkiaSharp 4, although Avalonia 12 asks for version 3. The app references it directly.
+- **Rationale**: Version 3 includes Adobe's DNG SDK, which reads camera images. The app never uses it, but its
+  [licence](https://android.googlesource.com/platform/external/dng_sdk/+/b76282adc88bc87cc28ce629f45c9051efd95e53/LICENSE)
+  has terms on indemnifying Adobe and on Californian law, which the GPL might count as further restrictions.
+  The project's own copyright holders could still publish the app, but other people might not be allowed to
+  pass it on. No ruling was found on whether the two are compatible.
 
-SkiaSharp's native library includes Adobe's DNG SDK, which reads camera images. The app never uses it, but
-its code is in both `libSkiaSharp.dll` and `libSkiaSharp.so`. Its
-[licence](https://android.googlesource.com/platform/external/dng_sdk/+/b76282adc88bc87cc28ce629f45c9051efd95e53/LICENSE)
-allows any use, but adds terms on indemnifying Adobe and on Californian law, which the GPL might count as
-further restrictions:
+  SkiaSharp 4 is [built without that code](https://github.com/mono/SkiaSharp/pull/5190). In 4.159.0,
+  `libSkiaSharp.dll` and `libSkiaSharp.so` for x64 no longer contain any of its functions, which begin with
+  `dng_` (*tested*). Its notices file still lists the SDK.
+- **Risk**: An Avalonia maintainer says that
+  [12.1 already works with SkiaSharp 4](https://github.com/AvaloniaUI/Avalonia/discussions/22235), but Avalonia
+  will not require it until about version 13. Mapsui
+  [found a crash](https://github.com/Mapsui/Mapsui/pull/3390) with Avalonia's Vulkan renderer, which this app
+  does not turn on.
+- **Alternatives considered**: Adding a
+  [permission](https://spdx.org/licenses/GPL-3.0-linking-exception.html) to the project's licence would also
+  allow the combination, but every copyright holder would have to agree. Building SkiaSharp 3 without the SDK
+  would mean maintaining a native build for each platform.
 
-- [Debian](https://lists.alioth.debian.org/pipermail/pkg-kde-extras/2020-February/031527.html) judged the
-  licence problematic, and kept the code out of its main archive.
-- [Ubuntu's package of kipi-plugins](https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/natty/kipi-plugins/natty/view/head:/COPYING-ADOBE),
-  which included it, called it compatible with the GPL.
-- No ruling from the Free Software Foundation was found.
-
-**Options for the maintainer**:
-
-| Option | Effect |
-|--------|--------|
-| Add a [permission under section 7](https://spdx.org/licenses/GPL-3.0-linking-exception.html) of the GPL to combine the app with SkiaSharp | Settles the question for this project's own code. Every copyright holder must agree, and this is a change to the project's licence. Recommended |
-| Accept the uncertainty | Nothing to do. Only this project's copyright holders could object |
-| Build SkiaSharp without the SDK | Avoids the question, but means maintaining a native build for each platform |
-
-This is not legal advice.
+Every other package that the app ships is MIT, apart from ANGLE, which is BSD 3-Clause. Both are compatible
+with GPL-3.0, as are the licences of the other libraries inside SkiaSharp. This is not legal advice.
