@@ -37,8 +37,10 @@
   </Style>
 
   <!-- Buttons. Radio buttons look like toggle buttons, but still allow only one choice. -->
-  <Style Selector="RadioButton.tile">
+  <Style Selector="RadioButton">
     <Setter Property="Theme" Value="{StaticResource {x:Type ToggleButton}}" />
+  </Style>
+  <Style Selector="RadioButton.tile">
     <Setter Property="Height" Value="56" />
     <Setter Property="FontSize" Value="16" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -71,22 +73,44 @@
     <Setter Property="TextAlignment" Value="Center" />
   </Style>
 
+  <Style Selector="TextBox.small">
+    <Setter Property="Width" Value="48" />
+  </Style>
+  <Style Selector="Border.rule">
+    <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="0,12,0,0" />
+  </Style>
+
   <!-- Dice and messages -->
   <Style Selector="Polygon.outline">
     <Setter Property="Stroke" Value="{DynamicResource SystemControlHighlightAccentBrush}" />
     <Setter Property="StrokeThickness" Value="2" />
     <Setter Property="StrokeJoin" Value="Round" />
   </Style>
-  <Style Selector="Border.die">
-    <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="6" />
-    <Setter Property="Padding" Value="0,6" />
+  <Style Selector="Panel.die > Rectangle">
+    <Setter Property="Stroke" Value="{DynamicResource LineBrush}" />
+    <Setter Property="StrokeThickness" Value="1" />
+    <Setter Property="RadiusX" Value="6" />
+    <Setter Property="RadiusY" Value="6" />
   </Style>
-  <Style Selector="Border.die > TextBlock">
+  <Style Selector="Panel.die > TextBlock">
     <Setter Property="FontSize" Value="24" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,7" />
+  </Style>
+  <Style Selector="Panel.die.dropped > Rectangle">
+    <Setter Property="Stroke" Value="{DynamicResource MutedBrush}" />
+    <Setter Property="StrokeDashArray" Value="4,3" />
+  </Style>
+  <Style Selector="Panel.die.dropped > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.changes">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="Border.natural20, Border.natural1">
     <Setter Property="CornerRadius" Value="4" />

@@ -68,6 +68,14 @@ internal static class HeadlessApp
             .Where(text => AutomationProperties.GetAutomationId(text) == "Total")
             .Select(text => text.Text);
 
+    /// <summary>The latest result's dice, each as its first face and what then happened to it.</summary>
+    public static IEnumerable<string> LatestDice(this MainWindow window) =>
+        window.Visible<Panel>()
+            .Where(panel => panel.Classes.Contains("die"))
+            .Select(panel => string.Join(' ', panel.GetVisualParent()!.GetVisualDescendants().OfType<TextBlock>()
+                .Where(text => text.IsEffectivelyVisible && !text.Classes.Contains("note"))
+                .Select(text => text.Text)));
+
     /// <summary>Presses and releases a key.</summary>
     public static void Press(this MainWindow window, PhysicalKey key)
     {

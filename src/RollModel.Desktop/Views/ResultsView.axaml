@@ -1,6 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:core="using:RollModel.Core"
              xmlns:vm="using:RollModel.Desktop.ViewModels"
              x:Class="RollModel.Desktop.Views.ResultsView"
              x:DataType="vm:RollSession"
@@ -27,6 +26,11 @@
           <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Naturals}" />
         </StackPanel>
         <ItemsControl ItemsSource="{Binding Groups}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel ItemSpacing="28" LineSpacing="12" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:DiceGroup">
               <StackPanel Spacing="6">
@@ -38,12 +42,15 @@
                     </ItemsPanelTemplate>
                   </ItemsControl.ItemsPanel>
                   <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="core:DieResult">
+                    <DataTemplate x:DataType="vm:DisplayedDie">
                       <StackPanel Width="68" Spacing="2">
-                        <Border Classes="die">
-                          <TextBlock Text="{Binding Original}" />
-                        </Border>
-                        <TextBlock Classes="note" HorizontalAlignment="Center" Text="{Binding Sides, StringFormat=d{0}}" />
+                        <Panel Classes="die" Classes.dropped="{Binding IsDropped}">
+                          <Rectangle />
+                          <TextBlock Text="{Binding Value}" />
+                        </Panel>
+                        <TextBlock Classes="note" HorizontalAlignment="Center" Text="{Binding Sides}" />
+                        <TextBlock Classes="changes" Text="{Binding Changes}"
+                                   IsVisible="{Binding Changes, Converter={x:Static ObjectConverters.IsNotNull}}" />
                       </StackPanel>
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
