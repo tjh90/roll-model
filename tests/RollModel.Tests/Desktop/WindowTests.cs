@@ -138,7 +138,7 @@ public class WindowTests
     private static void FillWindow(MainWindow window)
     {
         window.Choose(window.Find<RadioButton>("Other"));
-        foreach (string rule in (string[])["Bonus dice", "Keep some dice", "Reroll low dice", "Minimum value"])
+        foreach (string rule in (string[])["Bonus dice", "Keep some dice", "Reroll low dice", "Minimum value", "Repeat", "Label"])
         {
             window.Choose(window.Find<ToggleButton>(rule));
         }

@@ -155,7 +155,7 @@ public class RuleScreenTests
 
             // The rules' own fields go back to their first values too.
             ToggleEveryRule(window);
-            window.Find<TextBlock>("1d20, add 1d4, keep highest 1, reroll 1, minimum 2");
+            window.Find<TextBlock>("1d20, add 1d4, keep highest 1, reroll 1, minimum 2, 6 times");
         });
 
     [Fact]
@@ -164,7 +164,7 @@ public class RuleScreenTests
         {
             int before = window.Visible<TextBox>().Count();
             ToggleEveryRule(window);
-            Assert.Equal(before + 5, window.Visible<TextBox>().Count());
+            Assert.Equal(before + 7, window.Visible<TextBox>().Count());
 
             ToggleEveryRule(window);
 
@@ -208,7 +208,7 @@ public class RuleScreenTests
     /// <summary>Presses the button of every extra rule, which turns it off if it is on.</summary>
     private static void ToggleEveryRule(MainWindow window)
     {
-        foreach (string rule in (string[])["Bonus dice", "Keep some dice", "Reroll low dice", "Minimum value"])
+        foreach (string rule in (string[])["Bonus dice", "Keep some dice", "Reroll low dice", "Minimum value", "Repeat", "Label"])
         {
             window.Choose(window.Find<ToggleButton>(rule));
         }

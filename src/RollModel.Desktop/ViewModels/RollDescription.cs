@@ -45,5 +45,10 @@ internal static class RollDescription
         {
             yield return $"minimum {minimum}";
         }
+
+        if (request.Times != 1)
+        {
+            yield return $"{request.Times} times";
+        }
     }
 }

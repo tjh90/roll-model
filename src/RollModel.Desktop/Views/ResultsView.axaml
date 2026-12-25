@@ -21,10 +21,14 @@
     <DataTemplate x:Key="LatestRepetition" x:DataType="vm:DisplayedRepetition">
       <WrapPanel ItemSpacing="28" LineSpacing="12">
         <StackPanel MinWidth="110" Spacing="8">
-          <TextBlock Classes="total" Text="{Binding Total}" AutomationProperties.AutomationId="Total"
+          <TextBlock Classes="muted" Text="{Binding Heading}"
+                     IsVisible="{Binding Heading, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <TextBlock Classes="total" Classes.repeated="{Binding Heading, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Total}" AutomationProperties.AutomationId="Total"
                      AutomationProperties.LiveSetting="Polite" />
           <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Naturals}" />
         </StackPanel>
+        <ToggleButton Content="Show dice" IsChecked="{Binding IsShowingDice}" IsVisible="{Binding CanHideDice}"
+                      VerticalAlignment="Top" />
         <ItemsControl ItemsSource="{Binding Groups}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
@@ -68,6 +72,12 @@
 
     <DataTemplate x:Key="EarlierRepetition" x:DataType="vm:DisplayedRepetition">
       <StackPanel Spacing="4">
+        <WrapPanel ItemSpacing="12" LineSpacing="4" IsVisible="{Binding Heading, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Classes="muted" Text="{Binding Heading}" VerticalAlignment="Center" />
+          <TextBlock Classes="earlierTotal" Text="{Binding Total}" AutomationProperties.AutomationId="Total" />
+        </WrapPanel>
+        <ToggleButton Content="Show dice" IsChecked="{Binding IsShowingDice}" IsVisible="{Binding CanHideDice}"
+                      VerticalAlignment="Top" />
         <ItemsControl ItemsSource="{Binding Groups}">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:DiceGroup">
@@ -101,9 +111,17 @@
             <StackPanel Spacing="16">
               <StackPanel>
                 <TextBlock Classes="muted" Text="{Binding Heading, StringFormat={}{0} &#xB7; Latest}" />
+                <TextBlock Classes="resultLabel" Text="{Binding Label}"
+                           IsVisible="{Binding Label, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
               </StackPanel>
-              <ItemsControl ItemsSource="{Binding Repetitions}" ItemTemplate="{StaticResource LatestRepetition}" />
+              <ItemsControl ItemsSource="{Binding Repetitions}" ItemTemplate="{StaticResource LatestRepetition}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="20" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
               <Button Content="Roll again"
                     Command="{Binding $parent[UserControl].((vm:RollSession)DataContext).RollAgainCommand}"
                     CommandParameter="{Binding}" />
@@ -127,12 +145,21 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                   <StackPanel>
                     <TextBlock Classes="muted" Text="{Binding Heading}" />
+                    <TextBlock Classes="resultLabel" Text="{Binding Label}"
+                               IsVisible="{Binding Label, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
                   </StackPanel>
                   <TextBlock Grid.Column="1" Classes="earlierTotal" Text="{Binding Repetitions[0].Total}"
+                             IsVisible="{Binding !IsRepeated}"
                              AutomationProperties.AutomationId="Total" />
                 </Grid>
-                <ItemsControl ItemsSource="{Binding Repetitions}" ItemTemplate="{StaticResource EarlierRepetition}" />
+                <ItemsControl ItemsSource="{Binding Repetitions}" ItemTemplate="{StaticResource EarlierRepetition}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Spacing="8" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                </ItemsControl>
                 <Button Content="Roll again"
                     Command="{Binding $parent[UserControl].((vm:RollSession)DataContext).RollAgainCommand}"
                     CommandParameter="{Binding}" />

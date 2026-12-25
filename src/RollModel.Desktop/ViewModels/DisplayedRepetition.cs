@@ -1,11 +1,26 @@
 using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
 using RollModel.Core;
 
 namespace RollModel.Desktop.ViewModels;
 
 /// <summary>The words and numbers shown for one repetition of a roll.</summary>
-internal sealed class DisplayedRepetition(RollResult result)
+/// <param name="result">What was rolled.</param>
+/// <param name="heading">Its place among the repetitions, or null if there is only one.</param>
+/// <param name="canHideDice">Whether the dice stay hidden until asked for, because there are so many.</param>
+internal sealed partial class DisplayedRepetition(RollResult result, string? heading, bool canHideDice)
+    : ObservableObject
 {
+    private DiceGroup[]? _groups;
+
+    public string? Heading => heading;
+
+    public bool CanHideDice => canHideDice;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Groups))]
+    public partial bool IsShowingDice { get; set; } = !canHideDice;
+
     public int Total => result.Total;
 
     public bool IsNatural20 => result.Natural == Natural.Twenty;
@@ -17,8 +32,13 @@ internal sealed class DisplayedRepetition(RollResult result)
         ? null
         : result.Modifier.ToString("+0;-0", CultureInfo.InvariantCulture);
 
-    /// <summary>The main, added, and subtracted dice, leaving out any that the roll does not have.</summary>
-    public IReadOnlyList<DiceGroup> Groups { get; } =
+    /// <summary>
+    /// The main, added, and subtracted dice, leaving out any that the roll does not have. Empty while the
+    /// dice are hidden, so that nothing is created for them.
+    /// </summary>
+    public IReadOnlyList<DiceGroup> Groups => IsShowingDice ? _groups ??= CreateGroups(result) : [];
+
+    private static DiceGroup[] CreateGroups(RollResult result) =>
     [
         .. new[]
         {

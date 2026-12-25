@@ -167,6 +167,15 @@ public class RollSessionTests
         AssertRejected(
             "The minimum for a d20 must be from 1 to 20.",
             form => (form.HasMinimum, form.Minimum) = (true, "-99999999999"));
+        AssertRejected(
+            "The number of repetitions must be from 1 to 100.",
+            form => (form.IsRepeating, form.Times) = (true, "101"));
+        AssertRejected(
+            "The label must be 1 to 200 characters on one line, without control characters.",
+            form => (form.HasLabel, form.Label) = (true, new string('x', 201)));
+        AssertRejected(
+            "The label must be 1 to 200 characters on one line, without control characters.",
+            form => (form.HasLabel, form.Label) = (true, "Two\nlines"));
     }
 
     private static void AssertRejected(string message, Action<RollForm> change)
