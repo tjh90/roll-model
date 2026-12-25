@@ -280,7 +280,7 @@ end.
 
 **Purpose**: Prove parity and the success criteria. T050 onwards need the maintainer.
 
-- [ ] T047 In `tests/RollModel.Tests/Desktop/ParityTests.cs`, make every line of `tests/smoke/examples.txt` in both
+- [X] T047 In `tests/RollModel.Tests/Desktop/ParityTests.cs`, make every line of `tests/smoke/examples.txt` in both
   the app and the CLI with the same scripted dice. Check that the copied text and JSON equal the CLI's
   output, and fail if a line has no matching test (depends on T042 and T046)
 - [ ] T048 Run every automated command in quickstart.md on Windows, and on Ubuntu under WSL. Then do the

@@ -84,7 +84,8 @@ dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish
 dotnet publish src/RollModel.Desktop --no-restore -c Release -r win-x64 -o publish/desktop
 ```
 
-The [quickstart](specs/001-dice-roller-cli/quickstart.md) covers the remaining checks. Project rules
+The remaining checks are in the quickstarts for the [command line](specs/001-dice-roller-cli/quickstart.md)
+and the [desktop app](specs/003-desktop-ui/quickstart.md). Project rules
 are in the [constitution](.specify/memory/constitution.md).
 
 ### Build telemetry

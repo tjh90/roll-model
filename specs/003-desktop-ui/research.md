@@ -129,6 +129,8 @@ The two leading options, each running the real dice core:
   | 110,000 dice in 1,100 blocks of plain text | 1.4 to 2.2 s |
   | 110,000 dice in 1,100 blocks, styled individually | 4.0 s |
 
+  In the finished app, 20 dice take about 0.04 s to appear, and 1,000 dice as tiles about 1 s.
+
 - **Alternatives considered**: Showing everything would pause the app for seconds. Drawing only what is on
   screen avoids that, but a list of 110,000 dice is still hard to read.
 
