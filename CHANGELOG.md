@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-25
+
 This is a major version because the desktop app is a large addition. Nothing in the `dice` command has
 changed in a breaking way.
 
@@ -29,5 +31,6 @@ changed in a breaking way.
 - See every die behind a total, and whether a d20 was a natural 20 or natural 1.
 - Get results as JSON with `--json`, for scripts and AI agents.
 
-[Unreleased]: https://github.com/tjh90/roll-model/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/tjh90/roll-model/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/tjh90/roll-model/releases/tag/v2.0.0
 [1.0.0]: https://github.com/tjh90/roll-model/releases/tag/v1.0.0
