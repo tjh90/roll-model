@@ -13,7 +13,7 @@ platforms. See [research.md](./research.md) for the evidence.
 
 **Language/Version**: C# on .NET 11 (SDK 11.0.101)
 
-**Primary Dependencies**: Avalonia 12.2.2 and CommunityToolkit.Mvvm 8.4.2 (both MIT)
+**Primary Dependencies**: Avalonia 12.2.2, SkiaSharp 4.159.0, and CommunityToolkit.Mvvm 8.4.2 (all MIT)
 
 **Storage**: None. Results are held in memory until the app closes.
 
@@ -164,8 +164,10 @@ the main test project.
 
 ## Risks
 
-- **Opening the app on a real Ubuntu desktop is untested**. The prototype ran on Ubuntu under WSL, started
-  from a command. The quickstart has a manual check, to be done as early as possible.
+- **Opening the app from Ubuntu's Files app is untested**. CI opens it on Ubuntu from a command. The README says
+  so and gives both ways, and the quickstart has a manual check.
+- **Avalonia 12 is built for SkiaSharp 3**, but the app uses version 4. An update to either could stop them
+  working together. CI opens the published app on both platforms, so it should notice.
 - **An Avalonia update could undo part of the telemetry opt-out** by renaming its build target. The
   documented variable would still apply. CI fails if a detailed build log does not show the target being
   replaced, so that the change is noticed.

@@ -80,8 +80,8 @@ Control names are in the [UI contract](./contracts/ui.md).
 These cannot be fully automated. Repeat any that a later change could affect.
 
 - **Ubuntu desktop (FR-023)**: on a full Ubuntu 26.04 desktop, not WSL, extract the download and open
-  `roll-model` from the Files app. If double-clicking does nothing, try **Run as a Program** from the
-  right-click menu, and put whichever works in the README.
+  `roll-model` by following the README. Also try double-clicking it. Then correct the README, which says that
+  this is untested.
 - **Missing files (User Story 3)**: move the executable to an empty folder and open it. A message says
   what is missing.
 - **Privacy (FR-026)**: make a roll labelled `zebra-privacy-check`, close the app, and search for that

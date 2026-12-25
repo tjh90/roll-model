@@ -39,8 +39,12 @@ Keep the extracted files together, because the app needs the files beside it.
 `roll-model.exe`. Windows may warn that it does not recognise the app, because the download is not signed.
 To open it anyway, choose **More info**, then **Run anyway**.
 
-**Linux**: the app is tested on the current Ubuntu LTS release. In the folder you downloaded to, run this
-with the version in the file's name:
+**Linux**: the app is tested on the current Ubuntu LTS release, which needs nothing else installed. In the
+Files app, right-click `roll-model-<version>-linux-x64.tar.gz` and extract it. Then right-click `roll-model` in
+the extracted folder and choose **Run as a Program**, because double-clicking may not open it.
+
+Opening it from the Files app has not been tested yet. If that does not work, use a terminal. In the folder you
+downloaded to, run this with the version in the file's name:
 
 ```bash
 tar -xzf roll-model-<version>-linux-x64.tar.gz

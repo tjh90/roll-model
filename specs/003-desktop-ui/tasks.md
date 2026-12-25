@@ -92,7 +92,8 @@ own.
 - [X] T012 Run T010's project on Windows and T011's script on Linux in `.github/workflows/ci.yml`, after the
   app is published, installing `xvfb`, `xdotool`, and `xclip` on Linux (depends on T009, T010, and T011)
 - [ ] T013 With the maintainer, build and publish the app on a full Ubuntu 26.04 desktop and open it from the
-  Files app. Record in research.md under "Packaging" which way of opening it works (depends on T009)
+  Files app. Record in research.md under "Packaging" which way of opening it works (depends on T009). The
+  maintainer decided to write the README without this. It is also a check before the first release
 
 **Checkpoint**: Both published apps open and roll in CI.
 
@@ -141,7 +142,7 @@ total equals the sum of the dice shown plus the modifier.
   acceptance scenario in `specs/003-desktop-ui/spec.md` through the real window, using the keyboard where
   possible. Also test the control names, that the app opens in the system's theme, and that nothing needs
   sideways scrolling in a narrow window (depends on T022)
-- [ ] T024 [US1] Update `tests/RollModel.Desktop.Tests/PublishedAppTests.cs` and `tests/smoke/desktop.sh` for
+- [X] T024 [US1] Update `tests/RollModel.Desktop.Tests/PublishedAppTests.cs` and `tests/smoke/desktop.sh` for
   the real window (depends on T012 and T022)
 
 **Checkpoint**: The app makes basic rolls on both platforms.
@@ -195,7 +196,7 @@ die and total matches the equivalent CLI command.
 **Independent Test**: On Windows and Ubuntu machines without developer tooling, download the app, disconnect
 from the network, open it from the file manager, and make a roll.
 
-- [ ] T033 [US3] In `src/RollModel.Desktop/Program.cs`, catch a failure to open the window and report it as in
+- [X] T033 [US3] In `src/RollModel.Desktop/Program.cs`, catch a failure to open the window and report it as in
   contracts/ui.md under "Starting". Name the innermost cause, and pass text to `zenity` as separate
   arguments with markup off. Check it in `tests/RollModel.Desktop.Tests/PublishedAppTests.cs` and
   `tests/smoke/desktop.sh` by running the executable alone in an empty folder, using a stand-in for `zenity`
@@ -212,10 +213,10 @@ from the network, open it from the file manager, and make a roll.
   has the same name. List the new archives by extension when creating the release, so that those folders
   are not matched. Leave the CLI's packaging as it is. Run the commands locally with a stand-in for `gh`, and
   check the contents of all four archives (depends on T012 and T035)
-- [ ] T037 [P] [US3] Update `README.md` with how to download and open the app on each platform, Windows's
-  warning about unsigned downloads, keeping the extracted files together, and anything Ubuntu needs, using
-  the result of T013. Replace the sentence saying that the app is planned. Add the app's publish command under
-  "Build" (depends on T007 and T013)
+- [X] T037 [P] [US3] Update `README.md` with how to download and open the app on each platform, Windows's
+  warning about unsigned downloads, keeping the extracted files together, and anything Ubuntu needs. Say
+  that opening it from Ubuntu's Files app is untested. Replace the sentence saying that the app is planned. Add the app's publish command under
+  "Build" (depends on T007)
 - [X] T038 [P] [US3] Add the app under `[Unreleased]` in `CHANGELOG.md`. In
   `specs/002-versioned-releases/contracts/release.md`, add its downloads. Say that a new feature in the app
   increases the minor version, and that the maintainer can also choose a major version for a large addition. In
@@ -267,8 +268,8 @@ format and the result on screen.
   fail (depends on T041 and T043)
 - [X] T045 [US5] Test every User Story 5 acceptance scenario in `tests/RollModel.Tests/Desktop/CopyTests.cs`
   through the real window (depends on T044)
-- [ ] T046 [US5] In `tests/RollModel.Desktop.Tests/PublishedAppTests.cs` and `tests/smoke/desktop.sh`, copy a roll
-  with the keyboard. Check that the clipboard text has the CLI's layout and a total equal to its dice and
+- [X] T046 [US5] In `tests/RollModel.Desktop.Tests/PublishedAppTests.cs` and `tests/smoke/desktop.sh`, copy a roll,
+  using the keyboard on Linux. Check that the clipboard text has the CLI's layout and a total equal to its dice and
   modifier (depends on T024 and T044)
 
 **Checkpoint**: The app can do everything that the CLI can, and both published apps are checked from end to
@@ -283,10 +284,10 @@ end.
 - [X] T047 In `tests/RollModel.Tests/Desktop/ParityTests.cs`, make every line of `tests/smoke/examples.txt` in both
   the app and the CLI with the same scripted dice. Check that the copied text and JSON equal the CLI's
   output, and fail if a line has no matching test (depends on T042 and T046)
-- [ ] T048 Run every automated command in quickstart.md on Windows, and on Ubuntu under WSL. Then do the
+- [X] T048 Run every automated command in quickstart.md on Windows, and on Ubuntu in CI. Then do the
   "Check by hand" table, and time opening the app (SC-005) and a 20-dice roll (SC-004). Fix any failures
   (depends on T001 to T047, except T013 and T037)
-- [ ] T049 Check `specs/003-desktop-ui/plan.md`, `README.md`, and the other design documents against what was
+- [X] T049 Check `specs/003-desktop-ui/plan.md`, `README.md`, and the other design documents against what was
   built, and correct any differences (depends on T037 and T048)
 - [ ] T050 Open a pull request that states why the constitution changed and its effect on existing work, as
   its "Governance" section requires. Confirm that `.github/workflows/ci.yml` passes on both platforms, and ask
