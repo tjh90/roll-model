@@ -1,7 +1,7 @@
 # Roll Model
 
 A dice roller for D&D 2024. It has a command-line tool, `dice`, that is easy for both people and AI
-agents to use. A browser UI that shares the same rolling rules is planned.
+agents to use. A desktop app that shares the same rolling rules is planned.
 
 ## Examples
 
@@ -55,7 +55,7 @@ as described in the [quickstart](specs/001-dice-roller-cli/quickstart.md).
 ```text
 dotnet restore
 dotnet build --no-restore -c Release
-dotnet test --no-build -c Release
+dotnet test --project tests/RollModel.Tests --no-build -c Release
 ```
 
 To create a single executable that runs without .NET installed, use `win-x64` or `linux-x64` to
@@ -67,6 +67,45 @@ dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish
 
 The [quickstart](specs/001-dice-roller-cli/quickstart.md) covers the remaining checks. Project rules
 are in the [constitution](.specify/memory/constitution.md).
+
+### Build telemetry
+
+The desktop app uses [Avalonia](https://avaloniaui.net/). By default, its packages
+[report anonymous details of each build](https://www.nuget.org/packages/Avalonia.BuildServices) to
+Avalonia's developers. This includes a random identifier for your machine, a hash of the project's name,
+and details of your computer and tools, but no source code. Avalonia says that apps built with it send
+nothing.
+
+This repository turns the reporting off. You do not need to set anything up. It does this in three ways,
+so that a change to one of them does not turn reporting back on:
+
+| Where | What it does | Applies to |
+|-------|--------------|------------|
+| [ci.yml](.github/workflows/ci.yml) | Sets the environment variable `AVALONIA_TELEMETRY_OPTOUT` to 1 | CI |
+| [Directory.Build.targets](Directory.Build.targets) | Sets the same variable at the start of each project's build | Every build |
+| [Directory.Build.targets](Directory.Build.targets) | Replaces Avalonia's `AvaloniaStats` build target with an empty one, so that the reporting never runs | Every build |
+
+Avalonia documents only the variable. Setting it from the build and replacing the target are our own
+workarounds. An Avalonia update could break the replacement by renaming the target, so CI checks for that.
+The [quickstart](specs/003-desktop-ui/quickstart.md#check-that-build-telemetry-is-off) shows how to check
+it yourself.
+
+There are two things to avoid:
+
+- **Installing a free Avalonia Community licence** on a machine that builds this project. Its terms remove
+  the right to opt out.
+- **Building with `dotnet build -mt`** without setting the variable first, because the build fails. To set
+  it in PowerShell:
+
+  ```powershell
+  $env:AVALONIA_TELEMETRY_OPTOUT = "1"
+  ```
+
+  In Bash:
+
+  ```bash
+  export AVALONIA_TELEMETRY_OPTOUT=1
+  ```
 
 ## Releasing
 

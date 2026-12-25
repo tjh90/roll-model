@@ -1,0 +1,31 @@
+<Project InitialTargets="SetAvaloniaTelemetryOptOut">
+
+  <!--
+    Avalonia's packages report details of every build unless they are told not to. These two targets
+    each turn that off, so that it stays off if an update breaks one of them. The README explains more.
+  -->
+
+  <!--
+    Sets Avalonia's documented opt-out variable before anything else in the build. Skipped if it is
+    already set, as in CI.
+  -->
+  <UsingTask TaskName="OptOutOfAvaloniaTelemetry" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Fragment" Language="cs">
+        System.Environment.SetEnvironmentVariable("AVALONIA_TELEMETRY_OPTOUT", "1");
+      </Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="SetAvaloniaTelemetryOptOut" Condition="'$(AVALONIA_TELEMETRY_OPTOUT)' != '1'">
+    <OptOutOfAvaloniaTelemetry />
+  </Target>
+
+  <!--
+    Replaces the target that runs Avalonia's reporting, so that it never starts. This relies on the
+    name of a target inside Avalonia's packages. CI fails if an update renames it.
+  -->
+  <Target Name="AvaloniaStats" />
+
+</Project>

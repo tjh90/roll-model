@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:RollModel.Desktop.ViewModels"
+        x:Class="RollModel.Desktop.Views.MainWindow"
+        x:DataType="vm:RollSession"
+        Title="Roll Model"
+        Width="1240" Height="860">
+
+  <StackPanel Margin="24" Spacing="12" HorizontalAlignment="Left">
+    <TextBlock x:Name="CountLabel" Text="Number of dice" />
+    <TextBox Text="{Binding Count}" AutomationProperties.LabeledBy="{Binding #CountLabel}" />
+    <Button x:Name="RollButton" Classes="accent" Content="Roll" Command="{Binding RollCommand}" IsDefault="True" />
+    <TextBlock Text="{Binding Total}" AutomationProperties.LiveSetting="Polite" />
+  </StackPanel>
+
+</Window>

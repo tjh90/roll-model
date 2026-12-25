@@ -17,7 +17,7 @@ These are the checks that CI runs:
 dotnet restore
 dotnet format --no-restore --verify-no-changes
 dotnet build --no-restore -c Release
-dotnet test --no-build -c Release
+dotnet test --project tests/RollModel.Tests --no-build -c Release
 ```
 
 Expected: every command exits with code 0 and no warnings.
