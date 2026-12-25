@@ -258,14 +258,14 @@ separate results under that label.
 **Independent Test**: Make a roll, copy it in each format, and check that the pasted content matches the CLI's
 format and the result on screen.
 
-- [ ] T043 [US5] Move `TextOutput.cs` and `JsonOutput.cs` from `src/RollModel.Cli/` to `src/RollModel.Core/`,
+- [X] T043 [US5] Move `TextOutput.cs` and `JsonOutput.cs` from `src/RollModel.Cli/` to `src/RollModel.Core/`,
   and make both classes public. Update the CLI and `tests/RollModel.Tests/Cli/JsonOutputTests.cs` as needed,
   without changing any expected output
-- [ ] T044 [US5] Add `Copy as text` and `Copy as JSON` to `src/RollModel.Desktop/Views/ResultsView.axaml` and
+- [X] T044 [US5] Add `Copy as text` and `Copy as JSON` to `src/RollModel.Desktop/Views/ResultsView.axaml` and
   `src/RollModel.Desktop/ViewModels/RollSession.cs`, following contracts/ui.md under "Copying" and "Errors".
   Pass the clipboard in as a function, so that the view model needs no Avalonia types and tests can make it
   fail (depends on T041 and T043)
-- [ ] T045 [US5] Test every User Story 5 acceptance scenario in `tests/RollModel.Tests/Desktop/CopyTests.cs`
+- [X] T045 [US5] Test every User Story 5 acceptance scenario in `tests/RollModel.Tests/Desktop/CopyTests.cs`
   through the real window (depends on T044)
 - [ ] T046 [US5] In `tests/RollModel.Desktop.Tests/PublishedAppTests.cs` and `tests/smoke/desktop.sh`, copy a roll
   with the keyboard. Check that the clipboard text has the CLI's layout and a total equal to its dice and

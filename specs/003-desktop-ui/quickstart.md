@@ -32,7 +32,7 @@ dotnet publish src/RollModel.Desktop --no-restore -c Release -r linux-x64 -o pub
 ```
 
 Expected: `publish/desktop` holds `roll-model.exe` or `roll-model`, a few native libraries, two licence
-files, and optional debug symbols.
+files, a `licences` folder, and optional debug symbols.
 
 ## Test the published app
 

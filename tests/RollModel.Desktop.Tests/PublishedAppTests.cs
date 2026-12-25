@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using FlaUI.Core;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Definitions;
@@ -12,7 +13,7 @@ namespace RollModel.Desktop.Tests;
 
 /// <summary>
 /// Tests the app in <c>publish/desktop</c>, and its version against <c>publish/dice.exe</c>. Both must be
-/// published first.
+/// published first. Copying a roll replaces what is on the clipboard.
 /// </summary>
 public class PublishedAppTests
 {
@@ -31,21 +32,44 @@ public class PublishedAppTests
             Assert.NotNull(window);
             Assert.Equal("Roll Model", window.Title);
 
-            Find(window, $"Version {GetCliVersion()}");
+            Find(window, $"Version {GetCliVersion()}", ControlType.Text);
 
             // These use the accessibility interface rather than real key presses, so the test does
             // not depend on which window has the keyboard.
-            Find(window, "Number of dice").AsTextBox().Text = "2";
-            Find(window, "Roll").AsButton().Invoke();
+            Find(window, "Number of dice", ControlType.Edit).Patterns.Value.Pattern.SetValue("2");
+            Find(window, "Roll", ControlType.Button).AsButton().Invoke();
 
             AutomationElement? total = Retry.WhileNull(
                 () => window.FindFirstDescendant(find => find.ByAutomationId("Total")), _timeout).Result;
             Assert.NotNull(total);
-            Assert.InRange(int.Parse(total.Name, CultureInfo.InvariantCulture), 2, 40);
+
+            // Nothing in the window can be read once the app has closed.
+            string shownTotal = total.Name;
+            Assert.InRange(int.Parse(shownTotal, CultureInfo.InvariantCulture), 2, 40);
+
+            Find(window, "Copy as text", ControlType.Button).AsButton().Invoke();
+            Find(window, "Copied", ControlType.Text);
 
             window.Close();
             Assert.True(process.WaitForExit(_timeout), "The app did not close.");
             Assert.Equal(0, process.ExitCode);
+
+            // The copy must outlast the app, and its total must match its dice.
+            string copied = ReadOutput("powershell.exe", "-NoProfile", "-Command", "Get-Clipboard -Raw");
+            Assert.False(
+                string.IsNullOrWhiteSpace(copied),
+                "The clipboard is empty or cannot be read, which happens while the computer is locked.");
+            Match copy = Regex.Match(
+                copied.ReplaceLineEndings("\n"),
+                @"^Total: (\d+)\n  Main: d20 \[(\d+)\] d20 \[(\d+)\]\n  Modifier: \+0\s*$");
+            Assert.True(copy.Success, "The clipboard does not have the roll in the CLI's layout.");
+            int[] numbers =
+            [
+                .. copy.Groups.Values.Skip(1)
+                    .Select(group => int.Parse(group.Value, CultureInfo.InvariantCulture)),
+            ];
+            Assert.Equal(numbers[0], numbers[1] + numbers[2]);
+            Assert.Equal(shownTotal, copy.Groups[1].Value);
         }
         finally
         {
@@ -103,18 +127,21 @@ public class PublishedAppTests
     public void Licences_are_included(string file, string text) =>
         Assert.Contains(text, File.ReadAllText(PublishedPath($"desktop/{file}")));
 
-    private static string GetCliVersion()
+    private static string GetCliVersion() => ReadOutput(PublishedPath("dice.exe"), "--version").Trim();
+
+    private static string ReadOutput(string program, params string[] arguments)
     {
-        ProcessStartInfo start = new(PublishedPath("dice.exe"), "--version") { RedirectStandardOutput = true };
+        ProcessStartInfo start = new(program, arguments) { RedirectStandardOutput = true };
         using Process process = Process.Start(start)!;
-        return process.StandardOutput.ReadToEnd().Trim();
+        return process.StandardOutput.ReadToEnd();
     }
 
-    private static AutomationElement Find(Window window, string name)
+    // A field and its label have the same name, so the type is needed to tell them apart.
+    private static AutomationElement Find(Window window, string name, ControlType type)
     {
         AutomationElement? element = Retry.WhileNull(
-            () => window.FindFirstDescendant(find => find.ByName(name)), _timeout).Result;
-        Assert.True(element is not null, $"Nothing in the window is named '{name}'.");
+            () => window.FindFirstDescendant(find => find.ByName(name).And(find.ByControlType(type))), _timeout).Result;
+        Assert.True(element is not null, $"The window has no {type} named '{name}'.");
         return element;
     }
 

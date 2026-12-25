@@ -4,6 +4,7 @@ using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Styling;
 using Avalonia.VisualTree;
 using RollModel.Core;
@@ -21,14 +22,16 @@ internal static class HeadlessApp
         HeadlessUnitTestSession.StartNew(typeof(HeadlessApp));
 
     /// <summary>Opens a window that uses the given dice, runs a test on it, and closes it.</summary>
-    public static Task Run(DiceRoller roller, Action<MainWindow> test, bool isSystemDark = false) =>
+    public static Task Run(
+        DiceRoller roller, Action<MainWindow> test, bool isSystemDark = false, Func<string, Task>? copyText = null) =>
         _session.Dispatch(
             () =>
             {
                 // Stands in for the system's setting, which the window inherits through the app.
                 Application.Current!.RequestedThemeVariant =
                     isSystemDark ? ThemeVariant.Dark : ThemeVariant.Light;
-                MainWindow window = new() { DataContext = new RollSession(roller) };
+                MainWindow window = new();
+                window.DataContext = new RollSession(roller, copyText ?? window.CopyText);
                 window.Show();
                 try
                 {
@@ -75,6 +78,14 @@ internal static class HeadlessApp
             .Select(panel => string.Join(' ', panel.GetVisualParent()!.GetVisualDescendants().OfType<TextBlock>()
                 .Where(text => text.IsEffectivelyVisible && !text.Classes.Contains("note"))
                 .Select(text => text.Text)));
+
+    /// <summary>Reads the headless platform's clipboard, which is separate from the system's.</summary>
+    public static string? CopiedText(this MainWindow window)
+    {
+        Task<string?> text = window.Clipboard!.TryGetTextAsync();
+        Assert.True(text.IsCompletedSuccessfully);
+        return text.Result;
+    }
 
     /// <summary>Presses and releases a key.</summary>
     public static void Press(this MainWindow window, PhysicalKey key)

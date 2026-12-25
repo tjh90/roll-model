@@ -12,7 +12,8 @@ changed in a breaking way.
 
 ### Added
 
-- A desktop app for Windows and Linux, as a separate download.
+- A desktop app for Windows and Linux, as a separate download. It can make every roll that `dice` can, lists
+  your results, and copies them as text or JSON.
 
 ## [1.0.0] - 2026-12-24
 

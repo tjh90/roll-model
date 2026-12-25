@@ -90,6 +90,22 @@
       </StackPanel>
     </DataTemplate>
 
+    <DataTemplate x:Key="Actions" x:DataType="vm:DisplayedResult">
+      <WrapPanel ItemSpacing="8" LineSpacing="8">
+        <Button Content="Roll again"
+                Command="{Binding $parent[UserControl].((vm:RollSession)DataContext).RollAgainCommand}"
+                CommandParameter="{Binding}" />
+        <Button Content="Copy as text"
+                Command="{Binding $parent[UserControl].((vm:RollSession)DataContext).CopyAsTextCommand}"
+                CommandParameter="{Binding}" />
+        <Button Content="Copy as JSON"
+                Command="{Binding $parent[UserControl].((vm:RollSession)DataContext).CopyAsJsonCommand}"
+                CommandParameter="{Binding}" />
+        <TextBlock Text="{Binding CopyMessage}" VerticalAlignment="Center" TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite" />
+      </WrapPanel>
+    </DataTemplate>
+
   </UserControl.Resources>
 
   <ScrollViewer>
@@ -122,9 +138,7 @@
                   </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
               </ItemsControl>
-              <Button Content="Roll again"
-                    Command="{Binding $parent[UserControl].((vm:RollSession)DataContext).RollAgainCommand}"
-                    CommandParameter="{Binding}" />
+              <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Actions}" />
             </StackPanel>
           </DataTemplate>
         </ContentControl.ContentTemplate>
@@ -160,9 +174,7 @@
                     </ItemsPanelTemplate>
                   </ItemsControl.ItemsPanel>
                 </ItemsControl>
-                <Button Content="Roll again"
-                    Command="{Binding $parent[UserControl].((vm:RollSession)DataContext).RollAgainCommand}"
-                    CommandParameter="{Binding}" />
+                <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Actions}" />
               </StackPanel>
             </Border>
           </DataTemplate>

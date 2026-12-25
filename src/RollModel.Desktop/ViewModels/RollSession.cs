@@ -6,11 +6,14 @@ using RollModel.Core;
 namespace RollModel.Desktop.ViewModels;
 
 /// <summary>Everything on screen. Each window has one.</summary>
-internal sealed partial class RollSession(DiceRoller roller) : ObservableObject
+/// <param name="roller">Makes the rolls.</param>
+/// <param name="copyText">Puts text on the clipboard, or throws if it cannot.</param>
+internal sealed partial class RollSession(DiceRoller roller, Func<string, Task> copyText) : ObservableObject
 {
     private const int MaxResults = 100;
 
     private int _rollCount;
+    private DisplayedResult? _lastCopied;
 
     [ObservableProperty]
     public partial RollForm Form { get; private set; } = new();
@@ -36,6 +39,7 @@ internal sealed partial class RollSession(DiceRoller roller) : ObservableObject
     [RelayCommand]
     private void ClearResults()
     {
+        ClearCopyMessage();
         Latest = null;
         Earlier.Clear();
     }
@@ -43,12 +47,44 @@ internal sealed partial class RollSession(DiceRoller roller) : ObservableObject
     [RelayCommand]
     private void Reset()
     {
+        ClearCopyMessage();
         Form = new RollForm();
         Error = null;
     }
 
+    // A button that is unavailable while copying would lose the keyboard.
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task CopyAsText(DisplayedResult result) => CopyAsync(result, TextOutput.Format);
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task CopyAsJson(DisplayedResult result) => CopyAsync(result, JsonOutput.Format);
+
+    private async Task CopyAsync(DisplayedResult result, Func<IReadOnlyList<RollResult>, string> format)
+    {
+        ClearCopyMessage();
+        _lastCopied = result;
+        try
+        {
+            await copyText(format(result.Results));
+            result.CopyMessage = "Copied";
+        }
+        catch (Exception)
+        {
+            result.CopyMessage = "The result could not be copied.";
+        }
+    }
+
+    private void ClearCopyMessage()
+    {
+        if (_lastCopied is not null)
+        {
+            _lastCopied.CopyMessage = null;
+        }
+    }
+
     private void TryRoll(Func<RollRequest> createRequest)
     {
+        ClearCopyMessage();
         try
         {
             RollRequest request = createRequest();

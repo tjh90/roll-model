@@ -2,6 +2,7 @@ using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Styling;
 
@@ -18,6 +19,15 @@ internal sealed partial class MainWindow : Window
         InitializeComponent();
         Arrange(isNarrow: false);
         VersionText.Text = $"Version {GetVersion()}";
+    }
+
+    /// <summary>Puts text on the clipboard, where it stays after the app closes if the system allows it.</summary>
+    /// <exception cref="InvalidOperationException">The system has no clipboard.</exception>
+    public async Task CopyText(string text)
+    {
+        IClipboard clipboard = Clipboard ?? throw new InvalidOperationException("There is no clipboard.");
+        await clipboard.SetTextAsync(text);
+        await clipboard.FlushAsync();
     }
 
     /// <summary>Focuses Roll, so that Enter or Space rolls as soon as the app opens.</summary>
