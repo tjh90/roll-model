@@ -104,9 +104,14 @@ The two leading options, each running the real dice core:
   under a second (*tested*). CI already has the tools for it.
 - **On Linux**: Native AOT also works there. CI publishes the app, then opens, uses, and closes it on a virtual
   display.
+- **Opening it from Ubuntu's Files app** is untested. On Zorin OS, which is based on Ubuntu,
+  [a user reports](https://forum.zorin.com/t/double-clicking-an-application-on-my-desktop-wont-run-it-but-right-clicking-and-choosing-run-as-a-program-will/69330)
+  that double-clicking a program fails but **Run as a Program** works. The maintainer decided on
+  2026-12-25 to write the README without testing this.
 - **Alternative considered**: A compressed single-file build uses 57 MB in three files, and opened on Ubuntu in
   1.4 seconds (*tested*).
-- **System libraries**: The Linux build ran on Ubuntu 26.04 with nothing extra installed (*tested*).
+- **System libraries**: The prototype ran on Ubuntu 26.04 with nothing extra installed (*tested*). SkiaSharp 4
+  also needs `libstdc++`, which Ubuntu always has because `apt` uses it.
 
 ## 4. State and bindings
 
