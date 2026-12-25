@@ -118,6 +118,9 @@ public class BasicRollScreenTests
             Assert.Empty(window.Totals());
             Assert.Empty(window.FindAll<Button>("Clear results"));
             window.Find<TextBlock>("1d20+5");
+
+            // The button has gone, so the keyboard moves to Roll.
+            HeadlessApp.AssertHasKeyboard(window.Find<Button>("Roll"));
         });
 
     [Fact]

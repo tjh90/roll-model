@@ -177,30 +177,36 @@ public class RuleScreenTests
         HeadlessApp.Run(new ScriptedDice().Roller, window =>
         {
             window.Choose(window.Find<ToggleButton>("Bonus dice"));
-            for (int row = 2; row <= 10; row++)
+            for (int row = 2; row <= 9; row++)
             {
                 window.Choose(window.Find<Button>("Add bonus dice"));
+                HeadlessApp.AssertHasKeyboard(window.Find<Button>("Add bonus dice"));
                 window.Type($"Bonus dice {row}, sides", $"{row}");
             }
 
+            // The tenth row makes the button unavailable, so the keyboard moves to that row.
+            window.Choose(window.Find<Button>("Add bonus dice"));
+            HeadlessApp.AssertHasKeyboard(window.Find<TextBox>("Bonus dice 10, number of dice"));
+            Assert.Empty(window.FindAll<TextBox>("Bonus dice 11, number of dice"));
+            window.Type("Bonus dice 10, sides", "10");
             Assert.False(window.Find<Button>("Add bonus dice").IsEffectivelyEnabled);
 
             // Removing a row moves the keyboard to the row that takes its place.
             window.Choose(window.Find<Button>("Remove bonus dice 4"));
-            Assert.True(window.Find<Button>("Remove bonus dice 4").IsFocused);
+            HeadlessApp.AssertHasKeyboard(window.Find<Button>("Remove bonus dice 4"));
             Assert.Equal("5", window.Find<TextBox>("Bonus dice 4, sides").Text);
             Assert.True(window.Find<Button>("Add bonus dice").IsEffectivelyEnabled);
 
             // After the last row, it moves to the button that adds one.
             window.Choose(window.Find<Button>("Remove bonus dice 9"));
-            Assert.True(window.Find<Button>("Add bonus dice").IsFocused);
+            HeadlessApp.AssertHasKeyboard(window.Find<Button>("Add bonus dice"));
 
             for (int row = 8; row >= 1; row--)
             {
                 window.Choose(window.Find<Button>($"Remove bonus dice {row}"));
             }
 
-            Assert.True(window.Find<ToggleButton>("Bonus dice").IsFocused);
+            HeadlessApp.AssertHasKeyboard(window.Find<ToggleButton>("Bonus dice"));
             Assert.False(window.Find<ToggleButton>("Bonus dice").IsChecked);
             Assert.Empty(window.FindAll<Button>("Add bonus dice"));
         });

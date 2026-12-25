@@ -97,8 +97,15 @@ internal static class HeadlessApp
     /// <summary>Moves to a control and presses Space, which chooses or presses it.</summary>
     public static void Choose(this MainWindow window, Control control)
     {
-        Assert.True(control.Focus());
+        Assert.True(control.Focus(NavigationMethod.Tab));
         window.Press(PhysicalKey.Space);
+    }
+
+    /// <summary>Checks that a control has the keyboard, and shows that it does.</summary>
+    public static void AssertHasKeyboard(Control control)
+    {
+        Assert.True(control.IsFocused);
+        Assert.Contains(":focus-visible", control.Classes);
     }
 
     /// <summary>Replaces the text in a field by typing.</summary>
