@@ -9,10 +9,11 @@ if [[ "${1:-}" != --on-virtual-display ]]; then
   exec xvfb-run --auto-servernum bash "$0" --on-virtual-display
 fi
 
-errors=$(mktemp)
+temp=$(mktemp -d)
+errors="$temp/errors"
 "$app" 2> "$errors" &
 pid=$!
-trap 'kill "$pid" 2> /dev/null || true; rm -f "$errors"' EXIT
+trap 'kill "$pid" 2> /dev/null || true; rm -rf "$temp"' EXIT
 
 fail() {
   echo "$1" >&2
@@ -35,4 +36,22 @@ timeout 10 tail --pid="$pid" -f /dev/null || fail 'The app did not close.'
 wait "$pid" || fail "The app closed with exit code $?."
 [[ ! -s "$errors" ]] || fail 'The app wrote to standard error.'
 
-echo 'The app opened, accepted a key press, and closed.'
+for file in LICENSE THIRD-PARTY-NOTICES.txt licences/dotnet.txt licences/SkiaSharp.txt; do
+  [[ -s "publish/desktop/$file" ]] || fail "$file is missing."
+done
+
+# Without the files beside it, the app must say what is missing. A stand-in for zenity, which shows
+# messages on Linux, writes down what it was asked to show.
+mkdir "$temp/alone" "$temp/bin"
+cp "$app" "$temp/alone/"
+printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$@" > "%s"\n' "$temp/shown" > "$temp/bin/zenity"
+chmod +x "$temp/bin/zenity"
+exit_code=0
+PATH="$temp/bin:$PATH" timeout 30 "$temp/alone/roll-model" 2> "$errors" || exit_code=$?
+[[ "$exit_code" == 1 ]] || fail "Without its files, the app closed with exit code $exit_code, not 1."
+for output in "$errors" "$temp/shown"; do
+  grep -q libSkiaSharp "$output" || fail 'The app did not say which file is missing.'
+  grep -q 'Extract the whole download again' "$output" || fail 'The app did not say what to do.'
+done
+
+echo 'The app opened, accepted a key press, closed, and explained a missing file.'

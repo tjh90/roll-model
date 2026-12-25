@@ -141,5 +141,17 @@ jobs:
           chmod +x linux-x64/dice
           tar -czf "dice-$VERSION-linux-x64.tar.gz" -C linux-x64 dice
           zip -j "dice-$VERSION-win-x64.zip" win-x64/dice.exe
+
+          # The app needs the files beside it, so its archives hold a folder. Debug symbols are left out.
+          app="roll-model-$VERSION"
+          for rid in linux-x64 win-x64; do
+            mkdir -p "desktop/$rid"
+            cp -r "$rid/desktop" "desktop/$rid/$app"
+          done
+          find desktop \( -name '*.pdb' -o -name '*.dbg' \) -delete
+          chmod +x "desktop/linux-x64/$app/roll-model"
+          tar -czf "$app-linux-x64.tar.gz" -C desktop/linux-x64 "$app"
+          (cd desktop/win-x64 && zip -r "../../$app-win-x64.zip" "$app")
+
           awk -v heading="## [$VERSION]" '/^## |^\[/ { found = index($0, heading) == 1; next } found' CHANGELOG.md > notes.md
-          gh release create "v$VERSION" dice-* --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md
+          gh release create "v$VERSION" ./*.tar.gz ./*.zip --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md

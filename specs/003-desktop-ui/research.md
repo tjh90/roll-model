@@ -176,3 +176,31 @@ The two leading options, each running the real dice core:
 
 Nothing new is needed. The core supplies the random values. Avalonia stores nothing and opens no ports by
 itself, and the app adds neither. The quickstart checks this on the finished app.
+
+## 10. Licences
+
+**Finding**: Every package that the app ships is MIT, apart from ANGLE, which is BSD 3-Clause. Both are
+compatible with GPL-3.0. The libraries inside SkiaSharp also have compatible licences, with one exception
+that is not settled.
+
+SkiaSharp's native library includes Adobe's DNG SDK, which reads camera images. The app never uses it, but
+its code is in both `libSkiaSharp.dll` and `libSkiaSharp.so`. Its
+[licence](https://android.googlesource.com/platform/external/dng_sdk/+/b76282adc88bc87cc28ce629f45c9051efd95e53/LICENSE)
+allows any use, but adds terms on indemnifying Adobe and on Californian law, which the GPL might count as
+further restrictions:
+
+- [Debian](https://lists.alioth.debian.org/pipermail/pkg-kde-extras/2020-February/031527.html) judged the
+  licence problematic, and kept the code out of its main archive.
+- [Ubuntu's package of kipi-plugins](https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/natty/kipi-plugins/natty/view/head:/COPYING-ADOBE),
+  which included it, called it compatible with the GPL.
+- No ruling from the Free Software Foundation was found.
+
+**Options for the maintainer**:
+
+| Option | Effect |
+|--------|--------|
+| Add a [permission under section 7](https://spdx.org/licenses/GPL-3.0-linking-exception.html) of the GPL to combine the app with SkiaSharp | Settles the question for this project's own code. Every copyright holder must agree, and this is a change to the project's licence. Recommended |
+| Accept the uncertainty | Nothing to do. Only this project's copyright holders could object |
+| Build SkiaSharp without the SDK | Avoids the question, but means maintaining a native build for each platform |
+
+This is not legal advice.

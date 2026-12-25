@@ -7,6 +7,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+This is a major version because the desktop app is a large addition. Nothing in the `dice` command has
+changed in a breaking way.
+
+### Added
+
+- A desktop app for Windows and Linux, as a separate download.
+
 ## [1.0.0] - 2026-12-24
 
 ### Added

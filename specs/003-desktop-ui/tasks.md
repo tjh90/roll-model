@@ -200,14 +200,14 @@ from the network, open it from the file manager, and make a roll.
   arguments with markup off. Check it in `tests/RollModel.Desktop.Tests/PublishedAppTests.cs` and
   `tests/smoke/desktop.sh` by running the executable alone in an empty folder, using a stand-in for `zenity`
   on Linux (depends on T024)
-- [ ] T034 [US3] Show the version at the bottom of `src/RollModel.Desktop/Views/MainWindow.axaml`, following
+- [X] T034 [US3] Show the version at the bottom of `src/RollModel.Desktop/Views/MainWindow.axaml`, following
   contracts/ui.md under "Version". Check in `tests/RollModel.Desktop.Tests/PublishedAppTests.cs` that it
   matches the published CLI's `dice --version` (depends on T033)
 - [ ] T035 [P] [US3] Confirm the licence of every package and native library in `publish/desktop`, including
   ANGLE, and that each is compatible with GPL-3.0. Record them in
   `src/RollModel.Desktop/THIRD-PARTY-NOTICES.txt` with the notices they require. Include that file and
   `LICENSE` when publishing `src/RollModel.Desktop/RollModel.Desktop.csproj` (depends on T009)
-- [ ] T036 [US3] Package the app in the `release` job of `.github/workflows/ci.yml`, following contracts/ui.md
+- [X] T036 [US3] Package the app in the `release` job of `.github/workflows/ci.yml`, following contracts/ui.md
   under "Downloads". Use a separate working folder for each platform, because the folder inside each archive
   has the same name. List the new archives by extension when creating the release, so that those folders
   are not matched. Leave the CLI's packaging as it is. Run the commands locally with a stand-in for `gh`, and
@@ -216,7 +216,7 @@ from the network, open it from the file manager, and make a roll.
   warning about unsigned downloads, keeping the extracted files together, and anything Ubuntu needs, using
   the result of T013. Replace the sentence saying that the app is planned. Add the app's publish command under
   "Build" (depends on T007 and T013)
-- [ ] T038 [P] [US3] Add the app under `[Unreleased]` in `CHANGELOG.md`. In
+- [X] T038 [P] [US3] Add the app under `[Unreleased]` in `CHANGELOG.md`. In
   `specs/002-versioned-releases/contracts/release.md`, add its downloads. Say that a new feature in the app
   increases the minor version, and that the maintainer can also choose a major version for a large addition. In
   the changelog, say that nothing in the CLI has changed in a breaking way

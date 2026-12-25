@@ -1,3 +1,4 @@
+using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -16,6 +17,7 @@ internal sealed partial class MainWindow : Window
     {
         InitializeComponent();
         Arrange(isNarrow: false);
+        VersionText.Text = $"Version {GetVersion()}";
     }
 
     /// <summary>Focuses Roll, so that Enter or Space rolls as soon as the app opens.</summary>
@@ -40,6 +42,10 @@ internal sealed partial class MainWindow : Window
             Arrange(ClientSize.Width < NarrowWidth);
         }
     }
+
+    private static string? GetVersion() =>
+        typeof(MainWindow).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
 
     /// <summary>Puts the two halves side by side, or one above the other.</summary>
     private void Arrange(bool isNarrow)

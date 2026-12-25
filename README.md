@@ -1,7 +1,7 @@
 # Roll Model
 
-A dice roller for D&D 2024. It has a command-line tool, `dice`, that is easy for both people and AI
-agents to use. A desktop app that shares the same rolling rules is planned.
+A dice roller for D&D 2024. It has a desktop app, and a command-line tool, `dice`, that is easy for both
+people and AI agents to use. They share the same rolling rules.
 
 ## Examples
 
@@ -28,7 +28,26 @@ Run `dice --help` for every option. The full output format is in the
 ## Install
 
 Download the file for your platform from the
-[latest release](https://github.com/tjh90/roll-model/releases/latest). It needs no other software.
+[latest release](https://github.com/tjh90/roll-model/releases/latest). Neither program needs a .NET
+installation or a network connection.
+
+### Desktop app
+
+Keep the extracted files together, because the app needs the files beside it.
+
+**Windows**: right-click `roll-model-<version>-win-x64.zip` and choose **Extract All**, then open
+`roll-model.exe`. Windows may warn that it does not recognise the app, because the download is not signed.
+To open it anyway, choose **More info**, then **Run anyway**.
+
+**Linux**: the app is tested on the current Ubuntu LTS release. In the folder you downloaded to, run this
+with the version in the file's name:
+
+```bash
+tar -xzf roll-model-<version>-linux-x64.tar.gz
+./roll-model-<version>/roll-model
+```
+
+### Command line
 
 **Windows**: extract `dice-<version>-win-x64.zip`, then run this in PowerShell from the folder that
 holds `dice.exe`:
@@ -58,11 +77,11 @@ dotnet build --no-restore -c Release
 dotnet test --project tests/RollModel.Tests --no-build -c Release
 ```
 
-To create a single executable that runs without .NET installed, use `win-x64` or `linux-x64` to
-match your platform:
+To create programs that run without .NET installed, use `win-x64` or `linux-x64` to match your platform:
 
 ```text
 dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish
+dotnet publish src/RollModel.Desktop --no-restore -c Release -r win-x64 -o publish/desktop
 ```
 
 The [quickstart](specs/001-dice-roller-cli/quickstart.md) covers the remaining checks. Project rules
