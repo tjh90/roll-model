@@ -8,9 +8,12 @@ What people and scripts can rely on in every release, and what the pipeline expe
 |----------|------|----------|
 | Windows x64 | `dice-<version>-win-x64.zip` | `dice.exe` |
 | Linux x64 | `dice-<version>-linux-x64.tar.gz` | `dice`, marked as executable |
+| Windows x64 | `roll-model-<version>-win-x64.zip` | The desktop app, in the folder `roll-model-<version>` |
+| Linux x64 | `roll-model-<version>-linux-x64.tar.gz` | The desktop app, in the folder `roll-model-<version>` |
 
 - `<version>` has no `v` prefix, for example `dice-1.0.0-win-x64.zip`.
-- The executable is at the top level of the archive.
+- The CLI's executable is at the top level of its archive. The app's archives hold a folder, because it needs
+  the files beside it. The [UI contract](../../003-desktop-ui/contracts/ui.md#downloads) lists them.
 - Other components follow the same pattern: `<component>-<version>-<platform>`.
 
 ## Versions
@@ -23,10 +26,13 @@ What people and scripts can rely on in every release, and what the pipeline expe
 | Change | Version to increase |
 |--------|---------------------|
 | Breaking | Major |
-| New option or JSON field | Minor |
+| New option, JSON field, or feature in the desktop app | Minor |
 | Fix, or other change | Patch |
 
-`dice --version` prints one line:
+The maintainer can also choose a major version for a large addition. The changelog then says that nothing
+has changed in a breaking way.
+
+`dice --version` prints one line, and the desktop app shows the same version:
 
 | Build | Output |
 |-------|--------|

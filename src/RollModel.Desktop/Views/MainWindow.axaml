@@ -14,8 +14,12 @@
         <Grid RowDefinitions="*,Auto">
           <v:ResultsView />
           <Border Grid.Row="1" Padding="28,8" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource LineBrush}">
-            <ToggleSwitch x:Name="DarkModeSwitch" OnContent="Dark mode" OffContent="Dark mode"
-                          AutomationProperties.Name="Dark mode" Click="OnDarkModeClick" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+              <ToggleSwitch x:Name="DarkModeSwitch" OnContent="Dark mode" OffContent="Dark mode"
+                            AutomationProperties.Name="Dark mode" Click="OnDarkModeClick" />
+              <TextBlock Grid.Column="1" x:Name="VersionText" Classes="note" TextWrapping="Wrap"
+                         HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
           </Border>
         </Grid>
       </Border>

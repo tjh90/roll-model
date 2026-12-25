@@ -53,7 +53,7 @@ maintainer's approval in the same pull request. No migration is needed, because 
 | Core runs in a browser | Pass | The moved formatters use no unsupported APIs, and the build checks this. |
 | Pinned and central versions | Pass | New packages go in `Directory.Packages.props`. |
 | Latest stable releases | Pass | Versions checked on NuGet on 2026-12-25 |
-| GPL-3.0 compatible licences | Pass | Avalonia, its SkiaSharp and HarfBuzzSharp libraries, and CommunityToolkit.Mvvm are MIT. The licence of its ANGLE graphics library for Windows must be confirmed before it is first shipped. |
+| GPL-3.0 compatible licences | Open | Every package is MIT, or BSD 3-Clause for ANGLE. However, SkiaSharp includes Adobe's DNG SDK, whose compatibility is disputed. See [research.md](research.md#10-licences). The maintainer must decide before the first release. |
 
 ## Project Structure
 

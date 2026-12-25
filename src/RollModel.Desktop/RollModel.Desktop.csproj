@@ -22,4 +22,22 @@
     <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
 
+  <!--
+    Copying these from the packages keeps them in step with the versions in use. Each native library is in
+    runtimes/<platform>/native, three folders below its package's notices. The library's own metadata is
+    left behind, because publishing would treat its notice as a duplicate of the library.
+  -->
+  <Target Name="AddLicences" BeforeTargets="ComputeResolvedFilesToPublishList" DependsOnTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <ResolvedFileToPublish Include="@(NativeCopyLocalItems->WithMetadataValue('Filename', 'libSkiaSharp')->'%(RootDir)%(Directory)../../../THIRD-PARTY-NOTICES.txt'->Distinct())"
+                             RelativePath="licences/SkiaSharp.txt" KeepMetadata="None" />
+      <ResolvedFileToPublish Include="@(NativeCopyLocalItems->WithMetadataValue('Filename', 'av_libglesv2')->'%(RootDir)%(Directory)../../../LICENSE')"
+                             RelativePath="licences/ANGLE.txt" KeepMetadata="None" />
+      <ResolvedFileToPublish Include="@(ResolvedILCompilerPack->'%(PackageDirectory)/THIRD-PARTY-NOTICES.TXT')"
+                             RelativePath="licences/dotnet.txt" KeepMetadata="None" />
+      <ResolvedFileToPublish Include="THIRD-PARTY-NOTICES.txt" RelativePath="THIRD-PARTY-NOTICES.txt" />
+      <ResolvedFileToPublish Include="../../LICENSE" RelativePath="LICENSE" />
+    </ItemGroup>
+  </Target>
+
 </Project>

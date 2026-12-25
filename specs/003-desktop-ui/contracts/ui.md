@@ -122,7 +122,7 @@ The version is shown at the bottom of the window, beside the `Dark mode` switch.
 
 | Situation | Behaviour |
 |-----------|-----------|
-| A file beside the app, or a system library, is missing | A message names what is missing and says to extract the whole download again. It appears in a message box on Windows, and in a `zenity` dialog on Linux if that is available. It also goes to standard error. The exit code is 1. |
+| A file beside the app, or a system library, is missing | A message names what is missing and says to extract the whole download again. It appears in a message box on Windows, and in a `zenity` dialog on Linux if that is available. It also goes to standard error. The exit code is 1. On Windows, copies of a missing file in other programs' folders are never used. |
 | Already open | A second, independent window opens. |
 
 The app takes no command-line options.
@@ -135,5 +135,6 @@ The app takes no command-line options.
 | Linux x64 | `roll-model-<version>-linux-x64.tar.gz` | `roll-model`, marked as executable |
 
 Each archive holds one folder, `roll-model-<version>`, because the app needs the files beside it. The
-folder also holds the project's `LICENSE` and a `THIRD-PARTY-NOTICES.txt`. Debug symbols are left out. The
+folder also holds the project's `LICENSE`, a `THIRD-PARTY-NOTICES.txt`, and a `licences` folder with the
+notices that some libraries supply. Debug symbols are left out. The
 CLI's downloads are unchanged.
