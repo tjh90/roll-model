@@ -11,7 +11,7 @@ down, never sideways. The window follows the system's display scale.
 
 - **Size**: the window opens maximised. Restoring it gives a smaller, centred window that fits a 1080p screen at
   150% scale.
-- **Icon**: a blue d20, in the title bar and taskbar, and on the Windows executable.
+- **Icon**: a d20 with a different colour for each face, in the title bar and taskbar, and on the Windows executable.
 - **Always visible**: in a wide window, the error message, `Your roll`, `Reset choices`, and `Roll` stay at the
   bottom of **Choose a roll** while the choices above them scroll. The `Dark mode` switch and the version stay
   at the bottom of **Results** in the same way.
