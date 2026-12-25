@@ -15,7 +15,9 @@ internal sealed partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow { DataContext = new RollSession(new DiceRoller()) };
+            MainWindow window = new();
+            window.DataContext = new RollSession(new DiceRoller(), window.CopyText);
+            desktop.MainWindow = window;
         }
 
         base.OnFrameworkInitializationCompleted();

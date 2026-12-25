@@ -20,6 +20,11 @@ public sealed class DiceRoller
 public sealed class InvalidRollException : Exception;
 ```
 
+## Output formats
+
+`TextOutput.Format(results)` and `JsonOutput.Format(results)` return a request's results in the formats
+defined in the [CLI contract](cli.md), so that every front end can offer the same ones.
+
 ## Order of random values
 
 For each repetition, `rollDie` is called for the main dice in order, then rerolls from the lowest

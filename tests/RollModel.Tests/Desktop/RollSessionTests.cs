@@ -9,7 +9,7 @@ public class RollSessionTests
     [Fact]
     public void Rolls_are_listed_newest_first()
     {
-        RollSession session = new(new ScriptedDice(4, 17).Roller);
+        RollSession session = new(new ScriptedDice(4, 17).Roller, NoClipboard);
 
         session.RollCommand.Execute(null);
         session.RollCommand.Execute(null);
@@ -22,7 +22,7 @@ public class RollSessionTests
     [Fact]
     public void Roll_again_repeats_a_listed_roll_without_changing_the_form()
     {
-        RollSession session = new(new ScriptedDice(4, 5, 17, 6, 1).Roller);
+        RollSession session = new(new ScriptedDice(4, 5, 17, 6, 1).Roller, NoClipboard);
         session.Form.Count = "2";
         session.Form.Die = "6";
         session.RollCommand.Execute(null);
@@ -40,7 +40,7 @@ public class RollSessionTests
     [Fact]
     public void Only_the_newest_100_results_are_listed()
     {
-        RollSession session = new(new DiceRoller());
+        RollSession session = new(new DiceRoller(), NoClipboard);
 
         for (int roll = 0; roll < 101; roll++)
         {
@@ -53,7 +53,7 @@ public class RollSessionTests
     [Fact]
     public void Clearing_keeps_the_form_and_the_numbering()
     {
-        RollSession session = new(new ScriptedDice(1, 2, 3).Roller);
+        RollSession session = new(new ScriptedDice(1, 2, 3).Roller, NoClipboard);
         session.Form.Modifier = "5";
         session.RollCommand.Execute(null);
         session.RollCommand.Execute(null);
@@ -72,7 +72,7 @@ public class RollSessionTests
     public void An_invalid_roll_shows_a_message_until_the_next_good_roll(string count, string message)
     {
         ScriptedDice dice = new(4, 17);
-        RollSession session = new(dice.Roller);
+        RollSession session = new(dice.Roller, NoClipboard);
         session.RollCommand.Execute(null);
 
         session.Form.Count = count;
@@ -90,7 +90,7 @@ public class RollSessionTests
     [Fact]
     public void An_unexpected_failure_is_reported_without_a_result()
     {
-        RollSession session = new(new DiceRoller(_ => throw new InvalidOperationException("No dice.")));
+        RollSession session = new(new DiceRoller(_ => throw new InvalidOperationException("No dice.")), NoClipboard);
 
         session.RollCommand.Execute(null);
 
@@ -101,7 +101,7 @@ public class RollSessionTests
     [Fact]
     public void Reset_restores_the_form_and_keeps_the_results()
     {
-        RollSession session = new(new ScriptedDice(4).Roller);
+        RollSession session = new(new ScriptedDice(4).Roller, NoClipboard);
         session.RollCommand.Execute(null);
         session.Form.Mode = RollMode.Advantage;
         session.Form.Count = "0";
@@ -120,7 +120,7 @@ public class RollSessionTests
     [Fact]
     public void Changing_bonus_dice_does_not_change_a_listed_roll()
     {
-        RollSession session = new(new ScriptedDice(10, 3, 11, 2).Roller);
+        RollSession session = new(new ScriptedDice(10, 3, 11, 2).Roller, NoClipboard);
         session.Form.HasBonusDice = true;
         session.RollCommand.Execute(null);
 
@@ -181,7 +181,7 @@ public class RollSessionTests
     private static void AssertRejected(string message, Action<RollForm> change)
     {
         // Rolling any die would fail, because there are no scripted faces.
-        RollSession session = new(new ScriptedDice().Roller);
+        RollSession session = new(new ScriptedDice().Roller, NoClipboard);
         change(session.Form);
 
         session.RollCommand.Execute(null);
@@ -192,4 +192,6 @@ public class RollSessionTests
 
     private static IEnumerable<(int Number, int Total)> Summarize(RollSession session) =>
         session.Results.Select(result => (result.Number, result.Results[0].Total));
+
+    private static Task NoClipboard(string text) => throw new NotSupportedException();
 }

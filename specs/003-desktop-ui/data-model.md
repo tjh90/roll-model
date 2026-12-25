@@ -50,8 +50,9 @@ One entry in the list.
 | `Number` | whole number | Counts up from 1 for each roll since the app opened |
 | `Request` | `RollRequest` | What was rolled |
 | `Results` | list of `RollResult` | One for each repetition |
+| `CopyMessage` | text or empty | How the last attempt to copy it went |
 
-It never changes. `RollRequest` is immutable, so later changes to the form cannot affect it. Its bonus
+Only `CopyMessage` changes, and copying, rolling, clearing, or resetting empties it. `RollRequest` is immutable, so later changes to the form cannot affect it. Its bonus
 dice must be copied from the form rather than shared with it.
 
 ## RollSession
@@ -68,6 +69,7 @@ Everything on screen. Each window has one.
 |--------|--------|
 | Roll | Rolls the form's request. On success, adds a result and clears the error. On failure, sets the error only. |
 | Roll again | Rolls a listed result's request and adds a new result. The form is unchanged. |
+| Copy as text, Copy as JSON | Puts a listed result on the clipboard, and sets its message to say whether that worked. |
 | Clear results | Empties the list. The form and the numbering are unchanged. |
 | Reset | Resets the form and clears the error. The list is unchanged. |
 

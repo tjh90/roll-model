@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using RollModel.Core;
 
 namespace RollModel.Desktop.ViewModels;
@@ -6,8 +7,8 @@ namespace RollModel.Desktop.ViewModels;
 /// <param name="number">Counts up from 1 for each roll since the app opened.</param>
 /// <param name="request">What was rolled.</param>
 /// <param name="results">One result for each repetition.</param>
-internal sealed class DisplayedResult(
-    int number, RollRequest request, IReadOnlyList<RollResult> results)
+internal sealed partial class DisplayedResult(
+    int number, RollRequest request, IReadOnlyList<RollResult> results) : ObservableObject
 {
     private const int MaxDiceShown = 1000;
 
@@ -26,6 +27,10 @@ internal sealed class DisplayedResult(
     public bool IsRepeated => results.Count > 1;
 
     public IReadOnlyList<DisplayedRepetition> Repetitions { get; } = CreateRepetitions(results);
+
+    /// <summary>How the last attempt to copy this result went, or null if something else has been done since.</summary>
+    [ObservableProperty]
+    public partial string? CopyMessage { get; set; }
 
     private static DisplayedRepetition[] CreateRepetitions(IReadOnlyList<RollResult> results)
     {

@@ -1,11 +1,10 @@
 using System.Globalization;
 using System.Text;
-using RollModel.Core;
 
-namespace RollModel.Cli;
+namespace RollModel.Core;
 
 /// <summary>Formats results for people. Lines end in LF on every platform.</summary>
-internal static class TextOutput
+public static class TextOutput
 {
     public static string Format(IReadOnlyList<RollResult> results)
     {

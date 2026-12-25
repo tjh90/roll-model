@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Opens the published app on a virtual display and rolls by keyboard. Needs xvfb and xdotool.
+# Opens the published app on a virtual display and rolls by keyboard. Needs xvfb, xdotool, and xclip.
 # Run it from the repository root, after publishing the app to publish/desktop.
 set -euo pipefail
 
@@ -31,6 +31,16 @@ xdotool key Return
 sleep 1
 kill -0 "$pid" 2> /dev/null || fail 'The app closed after pressing Enter.'
 
+# Tab three times to reach Copy as text, then press it.
+xdotool key Tab Tab Tab space
+sleep 1
+copied=$(timeout 10 xclip -selection clipboard -out) || fail 'Nothing was copied.'
+layout='^Total: ([0-9]+)( \(natural (1|20)\))?
+  Main: d20 \[([0-9]+)\]
+  Modifier: \+0$'
+[[ "$copied" =~ $layout && "${BASH_REMATCH[1]}" == "${BASH_REMATCH[4]}" ]] \
+  || fail "The clipboard does not have the roll in the CLI's layout: $copied"
+
 xdotool windowclose "$window"
 timeout 10 tail --pid="$pid" -f /dev/null || fail 'The app did not close.'
 wait "$pid" || fail "The app closed with exit code $?."
@@ -54,4 +64,4 @@ for output in "$errors" "$temp/shown"; do
   grep -q 'Extract the whole download again' "$output" || fail 'The app did not say what to do.'
 done
 
-echo 'The app opened, accepted a key press, closed, and explained a missing file.'
+echo 'The app opened, rolled, copied the result, closed, and explained a missing file.'
