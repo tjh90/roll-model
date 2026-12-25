@@ -11,6 +11,14 @@ namespace RollModel.Tests.Desktop;
 
 public class WindowTests
 {
+    [Fact]
+    public Task The_window_opens_maximised_with_an_icon() =>
+        HeadlessApp.Run(new ScriptedDice().Roller, window =>
+        {
+            Assert.Equal(WindowState.Maximized, window.WindowState);
+            Assert.NotNull(window.Icon);
+        });
+
     [Theory]
     [InlineData(PhysicalKey.Enter)]
     [InlineData(PhysicalKey.Space)]

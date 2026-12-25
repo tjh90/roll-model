@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- A d20, in shades of the app's accent colour. icon.ico holds the same picture at each size that is needed. -->
+  <g stroke="#eef4fd" stroke-width="5" stroke-linejoin="round">
+    <polygon fill="#5b8fe0" points="128,8 24,68 128,60" />
+    <polygon fill="#4a80d6" points="128,8 232,68 128,60" />
+    <polygon fill="#3a72cc" points="24,68 128,60 62,172" />
+    <polygon fill="#2b62bd" points="232,68 128,60 194,172" />
+    <polygon fill="#2b62bd" points="24,68 24,188 62,172" />
+    <polygon fill="#1f4f9f" points="232,68 232,188 194,172" />
+    <polygon fill="#1f5fbf" points="62,172 194,172 128,248" />
+    <polygon fill="#1d54a9" points="24,188 62,172 128,248" />
+    <polygon fill="#173f82" points="232,188 194,172 128,248" />
+    <polygon fill="#a9c6f2" points="128,60 194,172 62,172" />
+  </g>
+</svg>
