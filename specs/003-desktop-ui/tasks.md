@@ -91,9 +91,9 @@ own.
   T005)
 - [X] T012 Run T010's project on Windows and T011's script on Linux in `.github/workflows/ci.yml`, after the
   app is published, installing `xvfb`, `xdotool`, and `xclip` on Linux (depends on T009, T010, and T011)
-- [ ] T013 With the maintainer, build and publish the app on a full Ubuntu 26.04 desktop and open it from the
+- [X] T013 With the maintainer, build and publish the app on a full Ubuntu 26.04 desktop and open it from the
   Files app. Record in research.md under "Packaging" which way of opening it works (depends on T009). The
-  maintainer decided to write the README without this. It is also a check before the first release
+  maintainer decided to skip this, because no full Ubuntu desktop is available. WSL was tested instead
 
 **Checkpoint**: Both published apps open and roll in CI.
 
@@ -292,8 +292,11 @@ end.
 - [ ] T050 Open a pull request that states why the constitution changed and its effect on existing work, as
   its "Governance" section requires. Confirm that `.github/workflows/ci.yml` passes on both platforms, and ask
   the maintainer to approve the amendment (depends on T049)
-- [ ] T051 With the maintainer, complete "Check before the first release" in quickstart.md, and fix or record
-  any problems there (depends on T050)
+- [X] T051 With the maintainer, complete "Check before the first release" in quickstart.md, and fix or record
+  any problems there (depends on T050). On 2026-12-25, these passed on Windows: missing files, privacy, working
+  offline, no network use, and keyboard at the normal display scale, after fixing two buttons that lost the
+  keyboard. Privacy and network use also passed on Ubuntu under WSL. The maintainer decided to skip a 200% scale,
+  first use, and a full Ubuntu desktop
 - [ ] T052 After merging, with the maintainer, follow "Releasing" in `README.md` to publish 2.0.0. Time SC-006
   from its release page (depends on T051)
 

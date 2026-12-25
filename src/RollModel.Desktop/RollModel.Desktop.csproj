@@ -4,6 +4,7 @@
     <!-- WinExe stops Windows opening a console with the app. It has no effect on Linux. -->
     <OutputType>WinExe</OutputType>
     <AssemblyName>roll-model</AssemblyName>
+    <ApplicationIcon>Assets/icon.ico</ApplicationIcon>
     <RuntimeIdentifiers>win-x64;linux-x64</RuntimeIdentifiers>
     <PublishAot>true</PublishAot>
     <InvariantGlobalization>true</InvariantGlobalization>
@@ -11,6 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <AvaloniaResource Include="Assets/icon.ico" />
     <InternalsVisibleTo Include="RollModel.Tests" />
   </ItemGroup>
 

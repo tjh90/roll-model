@@ -2,9 +2,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:v="using:RollModel.Desktop.Views"
         x:Class="RollModel.Desktop.Views.MainWindow"
-        Title="Roll Model"
-        Width="1240" Height="860"
+        Title="Roll Model" Icon="/Assets/icon.ico"
+        WindowState="Maximized" WindowStartupLocation="CenterScreen" Width="1100" Height="640"
         MinWidth="400" MinHeight="300">
+
+  <!-- The width and height apply once the window is no longer maximised. They fit a 1080p screen at 150%. -->
 
   <!-- Scrolls only when the window is narrow. When it is wide, each half scrolls by itself. -->
   <ScrollViewer x:Name="Page">

@@ -107,7 +107,9 @@ The two leading options, each running the real dice core:
 - **Opening it from Ubuntu's Files app** is untested. On Zorin OS, which is based on Ubuntu,
   [a user reports](https://forum.zorin.com/t/double-clicking-an-application-on-my-desktop-wont-run-it-but-right-clicking-and-choosing-run-as-a-program-will/69330)
   that double-clicking a program fails but **Run as a Program** works. The maintainer decided on
-  2026-12-25 to write the README without testing this.
+  2026-12-25 to write the README without testing this, because no full Ubuntu desktop was available.
+- **On Ubuntu 26.04 under WSL** (*tested* with the finished app, but without Native AOT): it opened maximised from
+  a command in 0.7 s, had its icon, used no network, and left no trace of a roll in the user's files.
 - **Alternative considered**: A compressed single-file build uses 57 MB in three files, and opened on Ubuntu in
   1.4 seconds (*tested*).
 - **System libraries**: The prototype ran on Ubuntu 26.04 with nothing extra installed (*tested*). SkiaSharp 4

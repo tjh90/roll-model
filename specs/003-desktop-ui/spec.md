@@ -281,6 +281,7 @@ the CLI's format and the result on screen.
 - **FR-030**: The app MUST open in the system's light or dark theme, and users MUST be able to switch
   between them at any time. The switch lasts until the app closes, and is not
   remembered.
+- **FR-031**: The app MUST open maximised, and MUST have its own icon in the title bar and taskbar.
 
 ### Key Entities
 
