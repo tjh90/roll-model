@@ -103,6 +103,8 @@ neither.
   - formatting checks and static analysis;
   - dependency vulnerability scanning.
 - User-visible changes MUST update the relevant documentation in the same pull request.
+- A change to the options, accepted values, output, or exit codes of `dice` MUST update its `--help`
+  text, README, and agent skill in the same pull request, wherever they describe what changed.
 - Every release MUST have a [semantic version](https://semver.org/spec/v2.0.0.html) and an entry in
   `CHANGELOG.md` describing its user-visible changes. The changelog MUST follow
   [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/).
@@ -119,4 +121,4 @@ neither.
 - **Compliance**: Every plan and pull request MUST be checked against this constitution. An
   exception MUST be documented in the plan with its justification and approved by the maintainer.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-25
+**Version**: 2.1.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-26

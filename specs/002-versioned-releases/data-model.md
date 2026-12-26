@@ -51,4 +51,4 @@ The version that a build reports. Only a release's is published.
 | Component | `dice` now; the UI adds a second |
 | Version | The same as its release |
 | Platform | `win-x64` or `linux-x64` |
-| Contents | One executable that reports the same version |
+| Contents | One folder, holding an executable that reports the same version and the files that go with it |

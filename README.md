@@ -3,7 +3,7 @@
 A dice roller for D&D 2024. It has a desktop app, and a command-line tool, `dice`, that is easy for both
 people and AI agents to use. They share the same rolling rules.
 
-## Examples
+## Example
 
 ```text
 > dice 1d20+5 --advantage --add 1d4 --label "Goblin attack"
@@ -14,16 +14,9 @@ Total: 28 (natural 20)
   Modifier: +5
 ```
 
-| Command | Use |
-|---------|-----|
-| `dice 1d20+3 --subtract 1d4` | Saving throw under Bane |
-| `dice 4d6 --keep-highest 3 --times 6` | Six ability scores |
-| `dice 2d6+3 --min 3` | Damage with Great Weapon Fighting |
-| `dice 1d20+2 --reroll 1` | Ability check with Halfling Luck |
-| `dice 1d20+5 --json` | Any roll as JSON |
-
-Run `dice --help` for every option. The full output format is in the
-[command-line contract](specs/001-dice-roller-cli/contracts/cli.md).
+The [`dice` guide](src/RollModel.Cli/README.md) explains every option, with examples and their output. AI agents
+can learn to use `dice` from the [agent skill](skills/dice/SKILL.md), and the guide explains [how to add
+it](src/RollModel.Cli/README.md#use-with-an-ai-agent).
 
 ## Install
 
@@ -53,8 +46,8 @@ tar -xzf roll-model-<version>-linux-x64.tar.gz
 
 ### Command line
 
-**Windows**: extract `dice-<version>-win-x64.zip`, then run this in PowerShell from the folder that
-holds `dice.exe`:
+**Windows**: right-click `dice-<version>-win-x64.zip` and choose **Extract All**. Then run this in PowerShell
+from the extracted `dice-<version>` folder:
 
 ```powershell
 ./dice 1d20+5
@@ -64,11 +57,11 @@ holds `dice.exe`:
 
 ```bash
 tar -xzf dice-<version>-linux-x64.tar.gz
-./dice 1d20+5
+./dice-<version>/dice 1d20+5
 ```
 
-To run `dice` from any folder, move it to one that is on your `PATH`. The [changelog](CHANGELOG.md)
-lists what changed in each version.
+The [guide](src/RollModel.Cli/README.md#install) explains how to run `dice` from any folder. The
+[changelog](CHANGELOG.md) lists what changed in each version.
 
 ## Build
 

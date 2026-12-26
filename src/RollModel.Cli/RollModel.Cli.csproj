@@ -17,4 +17,10 @@
     <PackageReference Include="System.CommandLine" />
   </ItemGroup>
 
+  <!-- Naming each file, instead of using a wildcard, makes publishing fail if one is missing. -->
+  <ItemGroup>
+    <None Include="README.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../skills/dice/SKILL.md" Link="skills/dice/SKILL.md" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

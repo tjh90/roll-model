@@ -16,6 +16,15 @@ changed in a breaking way.
 
 - A desktop app for Windows and Linux, as a separate download. It can make every roll that `dice` can, lists
   your results, and copies them as text or JSON.
+- A [guide to `dice`](https://github.com/tjh90/roll-model/blob/main/src/RollModel.Cli/README.md) that explains
+  every option, with examples and their output. It is included in the `dice` download.
+- An agent skill that teaches AI agents how to run `dice`. It is included in the `dice` download, and the guide
+  explains how to add it to Claude Code.
+
+### Changed
+
+- The `dice` download now holds a `dice-<version>` folder, with the program inside it. If a script extracts the
+  download, update the path that it uses.
 
 ## [1.0.0] - 2026-12-24
 
