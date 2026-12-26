@@ -15,10 +15,10 @@ Run these from the repository root, in PowerShell or Bash. Use `linux-x64` on Li
 ```text
 dotnet restore
 dotnet run --no-restore --project src/RollModel.Cli -- --version
-dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish -p:Version=1.0.0-dev.1
-./publish/dice --version
-dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish -p:Version=1.0.0 -p:IncludeSourceRevisionInInformationalVersion=false
-./publish/dice --version
+dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish/cli -p:Version=1.0.0-dev.1
+./publish/cli/dice --version
+dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish/cli -p:Version=1.0.0 -p:IncludeSourceRevisionInInformationalVersion=false
+./publish/cli/dice --version
 ```
 
 Expected: the restore succeeds. The first version starts with `0.0.0-dev`, the second starts with

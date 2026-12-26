@@ -84,7 +84,7 @@ dotnet test --project tests/RollModel.Tests --no-build -c Release
 To create programs that run without .NET installed, use `win-x64` or `linux-x64` to match your platform:
 
 ```text
-dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish
+dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish/cli
 dotnet publish src/RollModel.Desktop --no-restore -c Release -r win-x64 -o publish/desktop
 ```
 

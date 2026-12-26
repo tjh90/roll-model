@@ -27,14 +27,14 @@ Expected: no warnings or failures, then a window ready to roll 1d20.
 Use the lines for your platform.
 
 ```text
-dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish
+dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish/cli
 dotnet publish src/RollModel.Desktop --no-restore -c Release -r win-x64 -o publish/desktop
-dotnet publish src/RollModel.Cli --no-restore -c Release -r linux-x64 -o publish
+dotnet publish src/RollModel.Cli --no-restore -c Release -r linux-x64 -o publish/cli
 dotnet publish src/RollModel.Desktop --no-restore -c Release -r linux-x64 -o publish/desktop
 ```
 
-Expected: `publish` holds the CLI. `publish/desktop` holds `roll-model.exe` or `roll-model`, a few native libraries, two licence
-files, a `licences` folder, and optional debug symbols.
+Expected: `publish/cli` holds the CLI. `publish/desktop` holds `roll-model.exe` or `roll-model`, a few native
+libraries, two licence files, a `licences` folder, and optional debug symbols.
 
 ## Test the published app
 
