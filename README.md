@@ -110,9 +110,10 @@ so that a change to one of them does not turn reporting back on:
 | [Directory.Build.targets](Directory.Build.targets) | Replaces Avalonia's `AvaloniaStats` build target with an empty one, so that the reporting never runs | Every build |
 
 Avalonia documents only the variable. Setting it from the build and replacing the target are our own
-workarounds. An Avalonia update could break the replacement by renaming the target, so CI checks for that.
-The [quickstart](specs/003-desktop-ui/quickstart.md#check-that-build-telemetry-is-off) shows how to check
-it yourself.
+workarounds. An Avalonia update could break the replacement by renaming the target, but the variable would
+still apply. After updating Avalonia, follow the
+[quickstart](specs/003-desktop-ui/quickstart.md#check-that-build-telemetry-is-off) to check that both still
+work.
 
 There are two things to avoid:
 

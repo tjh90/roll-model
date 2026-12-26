@@ -51,6 +51,8 @@ to the clipboard.
 
 ## Check that build telemetry is off
 
+Run this after updating Avalonia. CI does not check it.
+
 ```text
 dotnet build src/RollModel.Desktop --no-incremental -v detailed
 ```

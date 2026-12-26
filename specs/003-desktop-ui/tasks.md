@@ -58,7 +58,8 @@ own.
   only, using `env -u`, so that both build targets are tested on each platform. Fail unless the output has
   `Overriding target "AvaloniaStats"` and `Task "OptOutOfAvaloniaTelemetry"`, and fail if it has
   `Task "AvaloniaStatsTask"`. Use `if grep` for the last check, because `! grep` does not stop a Bash step.
-  Run the same commands locally (depends on T001 and T005)
+  Run the same commands locally (depends on T001 and T005). The maintainer later chose to remove this step, so
+  the check is now run by hand
 
 **Checkpoint**: The app builds and opens, and no build sends telemetry.
 
