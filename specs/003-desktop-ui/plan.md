@@ -169,8 +169,8 @@ the main test project.
 - **Avalonia 12 is built for SkiaSharp 3**, but the app uses version 4. An update to either could stop them
   working together. CI opens the published app on both platforms, so it should notice.
 - **An Avalonia update could undo part of the telemetry opt-out** by renaming its build target. The
-  documented variable would still apply. CI fails if a detailed build log does not show the target being
-  replaced, so that the change is noticed.
+  documented variable would still apply. The quickstart has a check to run after updating Avalonia. CI does not
+  run it, because telemetry would return only if the variable also stopped working.
 - **Memory**: 100 of the largest possible rolls could use around 500 MB. Ordinary rolls use very little,
   so no extra limit is added.
 

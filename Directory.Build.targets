@@ -24,7 +24,7 @@
 
   <!--
     Replaces the target that runs Avalonia's reporting, so that it never starts. This relies on the
-    name of a target inside Avalonia's packages. CI fails if an update renames it.
+    name of a target inside Avalonia's packages. The README links to a way to check it.
   -->
   <Target Name="AvaloniaStats" />
 
