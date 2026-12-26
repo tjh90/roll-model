@@ -6,14 +6,16 @@ What people and scripts can rely on in every release, and what the pipeline expe
 
 | Platform | File | Contents |
 |----------|------|----------|
-| Windows x64 | `dice-<version>-win-x64.zip` | `dice.exe` |
-| Linux x64 | `dice-<version>-linux-x64.tar.gz` | `dice`, marked as executable |
+| Windows x64 | `dice-<version>-win-x64.zip` | `dice.exe`, its guide, and its agent skill, in the folder `dice-<version>` |
+| Linux x64 | `dice-<version>-linux-x64.tar.gz` | `dice`, marked as executable, its guide, and its agent skill, in the folder `dice-<version>` |
 | Windows x64 | `roll-model-<version>-win-x64.zip` | The desktop app, in the folder `roll-model-<version>` |
 | Linux x64 | `roll-model-<version>-linux-x64.tar.gz` | The desktop app, in the folder `roll-model-<version>` |
 
 - `<version>` has no `v` prefix, for example `dice-1.0.0-win-x64.zip`.
-- The CLI's executable is at the top level of its archive. The app's archives hold a folder, because it needs
-  the files beside it. The [UI contract](../../003-desktop-ui/contracts/ui.md#downloads) lists them.
+- Every archive holds one folder. The [documents
+  contract](../../004-cli-readme-agent-skill/contracts/documents.md#cli-downloads) lists the files in the CLI's,
+  and the [UI contract](../../003-desktop-ui/contracts/ui.md#downloads) lists those in the app's.
+- In version 1.0.0, the CLI's archives held only the executable, without a folder.
 - Other components follow the same pattern: `<component>-<version>-<platform>`.
 
 ## Versions

@@ -31,7 +31,8 @@ dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish/c
 dotnet publish src/RollModel.Cli --no-restore -c Release -r linux-x64 -o publish/cli
 ```
 
-Expected: `publish/cli` holds a single executable, `dice.exe` or `dice`, plus optional debug symbols.
+Expected: `publish/cli` holds a single executable, `dice.exe` or `dice`, with `README.md` and
+`skills/dice/SKILL.md`, plus optional debug symbols.
 Add the folder to your `PATH` to run the examples below.
 
 ## Validate the examples

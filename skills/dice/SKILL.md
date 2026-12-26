@@ -1,0 +1,203 @@
+---
+name: dice
+description: >-
+  Rolls dice with the `dice` command-line tool, and shows how to read the result. Covers D&D attack rolls,
+  saving throws, ability checks, damage, and ability scores, with advantage, disadvantage, bonus dice such as
+  Bless and Bane, rerolls, minimums, and keeping the highest or lowest dice. Useful when a dice roll is
+  needed, whether it is described in words or written in dice notation such as 2d6+3.
+license: GPL-3.0
+compatibility: Needs the dice program, for Windows x64 or Linux x64. Works offline.
+---
+
+# dice
+
+`dice` makes one kind of roll per command, applies any D&D rules you name as options, and prints the total and
+every die behind it. Results are random and cannot be seeded. Nothing is saved between commands.
+
+## Check that `dice` is available
+
+```text
+dice --version
+```
+
+This prints a version number, such as `2.0.0`. If the command is not found, `dice` is either not installed or
+not on the `PATH`:
+
+- If you know where it is, run it by its full path. In PowerShell, put `&` before a path in quotes.
+- To install it, download the `dice` file for the platform from
+  <https://github.com/tjh90/roll-model/releases/latest>, which may need a GitHub account with access. It is one
+  program that needs nothing else.
+
+This skill describes the version it came with. If `dice --help` differs, the help is right for the installed
+version.
+
+## Command
+
+```text
+dice <dice> [options]
+```
+
+`<dice>` is one dice string, such as `1d20`, `2d6+3`, or `1d4-1`, with no spaces:
+
+| Part | Accepted values | If left out |
+|------|-----------------|-------------|
+| Number of dice | 1 to 100 | 1 |
+| Sides | 2 to 100 | Required |
+| Modifier | -1000 to +1000 | 0 |
+
+Dice of another size are added with `--add`.
+
+## Options
+
+| Option | Effect | Accepted values |
+|--------|--------|-----------------|
+| `--advantage` | Rolls two d20s and keeps the highest | Needs a single d20, such as `1d20+5` |
+| `--disadvantage` | Rolls two d20s and keeps the lowest | Needs a single d20 |
+| `--keep-highest N` | Counts only the highest N dice | 1 to the number of dice |
+| `--keep-lowest N` | Counts only the lowest N dice | 1 to the number of dice |
+| `--reroll N` | Rerolls each die showing N or lower, once. The new value stands. | 1 to one less than the sides |
+| `--reroll-limit N` | Rerolls at most N dice, lowest first | 1 to 100. Needs `--reroll`. |
+| `--min N` | Counts each die below N as N | 1 to the number of sides |
+| `--add DICE` | Rolls bonus dice and adds them | Such as `1d4`, with no modifier |
+| `--subtract DICE` | Rolls bonus dice and subtracts them | Such as `1d4`, with no modifier |
+| `--times N` | Makes the whole roll N times, with separate results | 1 to 100 |
+| `--label TEXT` | Prints a label with the result | 1 to 200 characters on one line |
+| `--json` | Prints JSON instead of text | None |
+| `--help` | Describes every option | None |
+| `--version` | Prints the version | Must be the only argument |
+
+- Options can go before or after the dice string.
+- `--add` and `--subtract` can be repeated, up to 10 groups in total. Any other option can be given once.
+
+These combinations are rejected:
+
+- `--advantage` with `--disadvantage`. They cancel out, which is a plain roll.
+- `--advantage` or `--disadvantage` with anything other than a single d20, with a keep option, or with a
+  `--reroll-limit` above 1.
+- `--keep-highest` with `--keep-lowest`.
+- `--reroll-limit` without `--reroll`.
+
+## How rules combine
+
+- The order is always reroll, then minimum, then keep, whatever order the options are in.
+- These rules affect only the main dice, never dice from `--add` or `--subtract`.
+- With advantage or disadvantage, `--reroll` rerolls at most one of the two dice.
+- A natural 20 or natural 1 is flagged when exactly one main d20 is kept and it shows that number. A reroll
+  changes what it shows, but `--min` does not.
+
+## Common D&D rolls
+
+| Roll | Command |
+|------|---------|
+| Attack, saving throw, ability check, or initiative at +5 | `dice 1d20+5` |
+| With advantage | `dice 1d20+5 --advantage` |
+| With disadvantage | `dice 1d20+5 --disadvantage` |
+| With Bless, or Guidance on an ability check | `dice 1d20+5 --add 1d4` |
+| Under Bane | `dice 1d20+3 --subtract 1d4` |
+| Attack with advantage and Bless | `dice 1d20+5 --advantage --add 1d4` |
+| Halfling Luck | `dice 1d20+2 --reroll 1` |
+| Reliable Talent | `dice 1d20+9 --min 10` |
+| Weapon damage | `dice 1d8+4` |
+| The same damage on a critical hit: twice the dice, same modifier | `dice 2d8+4` |
+| Damage with Great Weapon Fighting | `dice 2d6+3 --min 3` |
+| Damage with extra dice of another size | `dice 1d8+4 --add 2d6` |
+| Fireball | `dice 8d6` |
+| Fireball, rerolling up to three low dice with Empowered Spell | `dice 8d6 --reroll 2 --reroll-limit 3` |
+| Six ability scores | `dice 4d6 --keep-highest 3 --times 6` |
+| Initiative for four goblins | `dice 1d20+2 --times 4 --label 'Goblins'` |
+
+## What `dice` does not do
+
+- Compare a total with an Armour Class or Difficulty Class
+- Halve or double damage, or apply resistance
+- Set a lowest total, such as at least 1 damage
+- Double the dice for a critical hit, which is done by asking for more dice
+- Add up the results of `--times`
+- Remember earlier rolls, hit points, or modifiers
+
+## Output
+
+### Text
+
+```text
+dice 4d6+2 --reroll 1 --min 3 --keep-highest 3 --add 1d4
+```
+
+```text
+Total: 18
+  Main: d6 [2, raised to 3, dropped] d6 [3] d6 [6] d6 [1, rerolled to 6]
+  Added: d4 [1]
+  Modifier: +2
+```
+
+- `Total` is the result. ` (natural 20)` or ` (natural 1)` follows it when flagged.
+- `Main` is the dice from the dice string, in the order rolled. `Added` and `Subtracted` appear only when there
+  are such dice.
+- Each die shows the number it first rolled, then any of `rerolled to`, `raised to`, and `dropped`. The last
+  number shown is the one that counts, unless the die was dropped.
+- With `--label`, the label is the first line. With `--times`, each result starts with a line such as
+  `Roll 1 of 6`.
+
+### JSON
+
+`dice 1d20+2 --reroll 1` gave this as text:
+
+```text
+Total: 15
+  Main: d20 [1, rerolled to 13]
+  Modifier: +2
+```
+
+With `--json`, the same roll looks like this:
+
+```json
+[{"label":null,"total":15,"modifier":2,"natural":null,"main":[{"sides":20,"original":1,"face":13,"final":13,"rerolled":true,"raised":false,"dropped":false}],"added":[],"subtracted":[]}]
+```
+
+The output is always a list with one object for each result, even without `--times`. Every field is always
+present.
+
+| Result field | Meaning |
+|--------------|---------|
+| `label` | The label, or `null` |
+| `total` | The result |
+| `modifier` | The modifier, or 0 |
+| `natural` | `20`, `1`, or `null` if neither is flagged |
+| `main` | The main dice, including dropped dice |
+| `added`, `subtracted` | Bonus dice, as positive numbers, or empty lists |
+
+| Die field | Meaning |
+|-----------|---------|
+| `sides` | The number of sides |
+| `original` | The number first rolled |
+| `face` | The number after any reroll |
+| `final` | The number that counts, after any minimum |
+| `rerolled`, `raised`, `dropped` | `true` or `false` |
+
+## Errors
+
+| Exit code | Meaning |
+|-----------|---------|
+| 0 | Success |
+| 1 | An unexpected failure |
+| 2 | Something was wrong with the command |
+
+If the exit code is not 0, there is no result. Standard output is empty, and a plain text message on standard
+error says what is wrong and which values are accepted. This is so even with `--json`.
+
+## Labels
+
+Put a label in single quotes, so that the shell passes it on as plain text. Inside double quotes, Bash and
+PowerShell can run commands that are part of the text.
+
+| Case | Bash | PowerShell |
+|------|------|------------|
+| An ordinary label | `--label 'Goblin attack'` | `--label 'Goblin attack'` |
+| An apostrophe, as in *Tasha's hex* | `--label 'Tasha'\''s hex'` | `--label 'Tasha''s hex'` |
+| A label that starts with a hyphen | `--label='-5 penalty'` | `--label='-5 penalty'` |
+
+On Windows:
+
+- Windows PowerShell 5.1 removes double quotes inside a label. PowerShell 7 does not.
+- Any version of PowerShell may garble accented letters when it captures text output. Running
+  `[Console]::OutputEncoding = [Text.Encoding]::UTF8` first fixes this. JSON output is not affected.
