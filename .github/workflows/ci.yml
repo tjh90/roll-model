@@ -66,7 +66,7 @@ jobs:
       - name: Publish the native executable
         shell: bash
         run: |
-          dotnet publish src/RollModel.Cli --no-restore -c Release -r ${{ matrix.rid }} -o publish \
+          dotnet publish src/RollModel.Cli --no-restore -c Release -r ${{ matrix.rid }} -o publish/cli \
             -p:Version=$VERSION${{ !inputs.release && format('-dev.{0}', github.run_number) || '' }} \
             -p:IncludeSourceRevisionInInformationalVersion=${{ !inputs.release }}
 
@@ -90,7 +90,7 @@ jobs:
       - name: Try the documented examples in Bash
         shell: bash
         run: |
-          export PATH="$PWD/publish:$PATH"
+          export PATH="$PWD/publish/cli:$PATH"
           while IFS= read -r example; do
             echo "> $example"
             eval "$example" || exit 1
@@ -99,7 +99,7 @@ jobs:
       - name: Try the documented examples in PowerShell
         shell: pwsh
         run: |
-          $env:PATH = "$PWD/publish" + [IO.Path]::PathSeparator + $env:PATH
+          $env:PATH = "$PWD/publish/cli" + [IO.Path]::PathSeparator + $env:PATH
           foreach ($example in Get-Content tests/smoke/examples.txt) {
             "> $example"
             Invoke-Expression $example
@@ -128,9 +128,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          chmod +x linux-x64/dice
-          tar -czf "dice-$VERSION-linux-x64.tar.gz" -C linux-x64 dice
-          zip -j "dice-$VERSION-win-x64.zip" win-x64/dice.exe
+          chmod +x linux-x64/cli/dice
+          tar -czf "dice-$VERSION-linux-x64.tar.gz" -C linux-x64/cli dice
+          zip -j "dice-$VERSION-win-x64.zip" win-x64/cli/dice.exe
 
           # The app needs the files beside it, so its archives hold a folder. Debug symbols are left out.
           app="roll-model-$VERSION"

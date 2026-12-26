@@ -12,7 +12,7 @@ using Xunit;
 namespace RollModel.Desktop.Tests;
 
 /// <summary>
-/// Tests the app in <c>publish/desktop</c>, and its version against <c>publish/dice.exe</c>. Both must be
+/// Tests the app in <c>publish/desktop</c>, and its version against <c>publish/cli/dice.exe</c>. Both must be
 /// published first. Copying a roll replaces what is on the clipboard.
 /// </summary>
 public class PublishedAppTests
@@ -127,7 +127,7 @@ public class PublishedAppTests
     public void Licences_are_included(string file, string text) =>
         Assert.Contains(text, File.ReadAllText(PublishedPath($"desktop/{file}")));
 
-    private static string GetCliVersion() => ReadOutput(PublishedPath("dice.exe"), "--version").Trim();
+    private static string GetCliVersion() => ReadOutput(PublishedPath("cli/dice.exe"), "--version").Trim();
 
     private static string ReadOutput(string program, params string[] arguments)
     {

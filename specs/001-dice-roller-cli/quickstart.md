@@ -27,11 +27,11 @@ Expected: every command exits with code 0 and no warnings.
 After restoring, use the line for your platform.
 
 ```text
-dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish
-dotnet publish src/RollModel.Cli --no-restore -c Release -r linux-x64 -o publish
+dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish/cli
+dotnet publish src/RollModel.Cli --no-restore -c Release -r linux-x64 -o publish/cli
 ```
 
-Expected: `publish` holds a single executable, `dice.exe` or `dice`, plus optional debug symbols.
+Expected: `publish/cli` holds a single executable, `dice.exe` or `dice`, plus optional debug symbols.
 Add the folder to your `PATH` to run the examples below.
 
 ## Validate the examples
