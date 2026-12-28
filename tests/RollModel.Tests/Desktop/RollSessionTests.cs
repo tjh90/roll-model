@@ -208,6 +208,13 @@ public class RollSessionTests
         AssertRejected(
             "The label must be 1 to 200 characters on one line, without control characters.",
             form => (form.HasLabel, form.Label) = (true, "Two\nlines"));
+        AssertRejected(
+            "The multiplier must be from 2 to 1000.",
+            form => (form.HasMultiplier, form.Multiplier) = (true, "1"));
+        AssertRejected(
+            "A roll with a modifier cannot be multiplied, because rules differ on whether the modifier is "
+                + "multiplied too. Leave out the modifier.",
+            form => (form.HasMultiplier, form.Modifier) = (true, "5"));
     }
 
     /// <summary>Chooses 1d20 and an added 1d4, with a minimum of 3 on both.</summary>

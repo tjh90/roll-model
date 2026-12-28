@@ -15,7 +15,7 @@ public class JsonOutputTests
 
     [Fact]
     public void One_roll_is_an_array_of_one_object() => AssertPrints(
-        """[{"label":null,"total":16,"modifier":2,"natural":null,"main":["""
+        """[{"label":null,"total":16,"modifier":2,"multiplier":1,"natural":null,"main":["""
             + """{"sides":20,"original":1,"face":14,"final":14"""
             + ""","rerolled":true,"raised":false,"dropped":false}"""
             + """],"added":[],"subtracted":[]}]""",
@@ -24,7 +24,7 @@ public class JsonOutputTests
 
     [Fact]
     public void Every_field_is_filled_in() => AssertPrints(
-        """[{"label":"Goblin attack","total":10,"modifier":-1,"natural":1,"main":["""
+        """[{"label":"Goblin attack","total":10,"modifier":-1,"multiplier":1,"natural":1,"main":["""
             + """{"sides":20,"original":1,"face":1,"final":10"""
             + ""","rerolled":true,"raised":true,"dropped":false},"""
             + """{"sides":20,"original":15,"face":15,"final":15"""
@@ -42,7 +42,7 @@ public class JsonOutputTests
 
     [Fact]
     public void Added_dice_show_their_changes() => AssertPrints(
-        """[{"label":null,"total":7,"modifier":0,"natural":null,"main":["""
+        """[{"label":null,"total":7,"modifier":0,"multiplier":1,"natural":null,"main":["""
             + PlainD6
             + """],"added":["""
             + """{"sides":8,"original":1,"face":2,"final":3"""
@@ -55,7 +55,7 @@ public class JsonOutputTests
     public void Repeated_rolls_have_the_same_structure()
     {
         string result =
-            """{"label":"Orc","total":4,"modifier":0,"natural":null,"main":["""
+            """{"label":"Orc","total":4,"modifier":0,"multiplier":1,"natural":null,"main":["""
             + PlainD6
             + """],"added":[],"subtracted":[]}""";
 

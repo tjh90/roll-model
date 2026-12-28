@@ -61,6 +61,8 @@ subtracted groups.
 | Minimum | `The minimum for a d{sides} must be from 1 to {sides}.` |
 | Repetitions | `The number of repetitions must be from 1 to 100.` |
 | Label | `The label must be 1 to 200 characters on one line, without control characters.` |
+| Multiplier | `The multiplier must be from 2 to 1000.` |
+| Multiplier with a modifier | `A roll with a modifier cannot be multiplied, because rules differ on whether the modifier is multiplied too. Leave out the modifier.` |
 
 For the reroll value and minimum, `{sides}` is the smallest die that the rules apply to: the main die, or the
 smallest main or added die if added dice are included.

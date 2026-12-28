@@ -51,15 +51,16 @@ public sealed class DiceRoller
         DieResult[] main = ApplyKeep(pool[..mainCount], request);
         DieResult[] added = includeAdded ? pool[mainCount..] : RollPlain(roll.Added);
         DieResult[] subtracted = RollPlain(roll.Subtracted);
-        int total = main.Where(die => !die.Dropped).Sum(die => die.Final)
+        int subtotal = main.Where(die => !die.Dropped).Sum(die => die.Final)
             + added.Sum(die => die.Final)
-            - subtracted.Sum(die => die.Final)
-            + roll.Main.Modifier;
+            - subtracted.Sum(die => die.Final);
+        int multiplier = request.Multiplier ?? 1;
 
         return new RollResult(
             request.Label,
-            total,
+            (subtotal * multiplier) + roll.Main.Modifier,
             roll.Main.Modifier,
+            multiplier,
             FindNatural(main),
             main,
             added,

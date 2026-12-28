@@ -32,6 +32,11 @@ internal sealed partial class DisplayedRepetition(RollResult result, string? hea
         ? null
         : result.Modifier.ToString("+0;-0", CultureInfo.InvariantCulture);
 
+    /// <summary>The multiplier, such as <c>x10</c>, or null if there is none.</summary>
+    public string? Multiplier => result.Multiplier == 1
+        ? null
+        : string.Create(CultureInfo.InvariantCulture, $"x{result.Multiplier}");
+
     /// <summary>
     /// The main, added, and subtracted dice, leaving out any that the roll does not have. Empty while the
     /// dice are hidden, so that nothing is created for them.

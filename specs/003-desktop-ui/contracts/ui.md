@@ -33,7 +33,7 @@ is either used or reported, never silently replaced.
 | Count | Number, with buttons to change it by 1, down to 1 | `Number of dice` |
 | Modifier | Number, with buttons to change it by 1 | `Modifier` |
 | Advantage | Radio buttons: Normal, Advantage, Disadvantage | `Advantage` |
-| Extra rules | On or off buttons, one for each rule below | `Bonus dice`, `Keep some dice`, `Reroll low dice`, `Minimum value`, `Repeat`, `Label` |
+| Extra rules | On or off buttons, one for each rule below | `Bonus dice`, `Keep some dice`, `Reroll low dice`, `Minimum value`, `Multiply`, `Repeat`, `Label` |
 | Summary | Read-only text | `Your roll` |
 | Roll | Main button | `Roll` |
 | Reset | Button | `Reset choices` |
@@ -51,6 +51,7 @@ so a rule in use is never hidden.
 | Reroll low dice | Number | `Reroll this value or lower` |
 | | Checkbox, then a number | `Limit rerolls`, `Most dice to reroll` |
 | Minimum value | Number | `Count lower dice as` |
+| Multiply | Number | `Multiply by` |
 | Repeat | Number | `Times to roll` |
 | Label | Text | `Label` |
 
@@ -90,7 +91,7 @@ shows:
 
 - the roll, in the same words as `Your roll`;
 - the total, in the largest text, followed by `Natural 20` or `Natural 1` in words if it applies;
-- main, added, and subtracted dice, and the modifier unless it is 0;
+- main, added, and subtracted dice, the modifier unless it is 0, and any multiplier, such as `x10`;
 - buttons named `Roll again`, `Copy as text`, and `Copy as JSON`.
 
 The latest result is marked `Latest` in words. `Clear results` appears above the list when it is not

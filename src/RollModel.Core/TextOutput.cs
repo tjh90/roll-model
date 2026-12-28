@@ -42,6 +42,10 @@ public static class TextOutput
         AppendBonus(text, "Added", result.Added);
         AppendBonus(text, "Subtracted", result.Subtracted);
         text.Append(CultureInfo.InvariantCulture, $"  Modifier: {result.Modifier:+0;-0;+0}\n");
+        if (result.Multiplier != 1)
+        {
+            text.Append(CultureInfo.InvariantCulture, $"  Multiplier: x{result.Multiplier}\n");
+        }
     }
 
     private static void AppendBonus(StringBuilder text, string name, IReadOnlyList<DieResult> dice)

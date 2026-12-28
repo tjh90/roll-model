@@ -12,6 +12,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Apply a reroll or minimum to added dice as well as the main dice, such as counting every 1 or 2 as a 3 when the
   dice have different sizes. Use `--include-added` in `dice`, or **Apply reroll and minimum to added dice** in the
   desktop app. It is off unless you choose it, so existing rolls do not change.
+- Multiply a roll, such as a distance of 6d6 x 10 feet, with `dice 6d6 --multiply 10` or the desktop app's
+  **Multiply** rule. A roll with a modifier cannot be multiplied, because rules differ on whether the modifier is
+  multiplied too.
+- JSON results have a `multiplier` field, which is 1 when a roll is not multiplied.
 
 ### Changed
 

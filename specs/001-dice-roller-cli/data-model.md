@@ -19,6 +19,7 @@ everything else that is invalid.
 | `Minimum` | int? | null | 1 to sides |
 | `Added` | AddedDice | No dice | See below |
 | `Subtract` | list of strings | Empty | Dice strings without a modifier; at most 10 groups with `Added.Add` |
+| `Multiplier` | int? | null | 2 to 1000, and only if `Dice` has no modifier, not even `+0` |
 | `Times` | int | 1 | 1 to 100 |
 | `Label` | string? | null | 1 to 200 characters, with no control characters or line breaks |
 
@@ -49,8 +50,9 @@ The outcome of one repetition. A request returns one result per repetition, in t
 | Field | Type | Meaning |
 |-------|------|---------|
 | `Label` | string? | The label from the request, unchanged |
-| `Total` | int | Kept main dice + added dice - subtracted dice + modifier, using final values |
+| `Total` | int | (Kept main dice + added dice - subtracted dice) x multiplier + modifier, using final values |
 | `Modifier` | int | The modifier, or 0 |
+| `Multiplier` | int | The multiplier, or 1 |
 | `Natural` | Natural? | `Twenty` or `One` when flagged, otherwise null |
 | `Main` | list of DieResult | Every main die in the order rolled, including dropped dice |
 | `Added` | list of DieResult | Every added bonus die |

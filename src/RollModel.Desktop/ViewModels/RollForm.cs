@@ -79,6 +79,14 @@ internal sealed partial class RollForm : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial bool HasMultiplier { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial string? Multiplier { get; set; } = "10";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
     public partial bool IsRepeating { get; set; }
 
     [ObservableProperty]
@@ -184,6 +192,7 @@ internal sealed partial class RollForm : ObservableObject
                     HasRerollLimit ? ReadInt(RerollLimit, "Most dice to reroll") : null)
                 : null,
             Minimum = HasMinimum ? ReadInt(Minimum, "Count lower dice as") : null,
+            Multiplier = HasMultiplier ? ReadInt(Multiplier, "Multiply by") : null,
             Times = IsRepeating ? ReadInt(Times, "Times to roll") : 1,
             Label = HasLabel && !string.IsNullOrEmpty(Label) ? Label : null,
         };

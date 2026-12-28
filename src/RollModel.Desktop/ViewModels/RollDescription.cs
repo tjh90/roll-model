@@ -51,6 +51,11 @@ internal static class RollDescription
             yield return "include added dice";
         }
 
+        if (request.Multiplier is { } multiplier)
+        {
+            yield return $"multiply by {multiplier}";
+        }
+
         if (request.Times != 1)
         {
             yield return $"{request.Times} times";
