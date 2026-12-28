@@ -15,6 +15,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The help, guide, and agent skill for `dice`, and the explanations in the desktop app, now describe rolls by what a
+  rule does. None of them depends on knowing one game.
 - Building from source now uses the Release configuration by default. To use Debug instead, add `-c Debug`.
 
 ## [2.0.0] - 2026-12-25

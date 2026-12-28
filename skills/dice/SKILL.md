@@ -1,18 +1,21 @@
 ---
 name: dice
 description: >-
-  Rolls dice with the `dice` command-line tool, and shows how to read the result. Covers D&D attack rolls,
-  saving throws, ability checks, damage, and ability scores, with advantage, disadvantage, bonus dice such as
-  Bless and Bane, rerolls, minimums, and keeping the highest or lowest dice. Useful when a dice roll is
-  needed, whether it is described in words or written in dice notation such as 2d6+3.
+  Rolls dice with the `dice` command-line tool, and shows how to read the result. Covers attack rolls, saving
+  throws, checks, damage, and other tabletop game rolls, with advantage, disadvantage, bonus and penalty dice,
+  rerolls, minimums, and keeping the highest or lowest dice. Useful when a dice roll is needed, whether it is
+  described in words or written in dice notation such as 2d6+3.
 license: GPL-3.0
 compatibility: Needs the dice program, for Windows x64 or Linux x64. Works offline.
 ---
 
 # dice
 
-`dice` makes one kind of roll per command, applies any D&D rules you name as options, and prints the total and
+`dice` makes one kind of roll per command, applies the rules you choose as options, and prints the total and
 every die behind it. Results are random and cannot be seeded. Nothing is saved between commands.
+
+`dice` works with any game, and does not know the names of any game's rules, spells, or features. A command needs
+only the dice to roll, the modifier, and what the rules do to the dice, such as "reroll a 1 once".
 
 ## Check that `dice` is available
 
@@ -85,8 +88,9 @@ These combinations are rejected:
 - The order is always reroll, then minimum, then keep, whatever order the options are in.
 - These rules affect only the main dice, unless `--include-added` applies reroll and minimum to dice from `--add`
   as well. Keep rules never affect bonus dice, and nothing affects dice from `--subtract`.
-- `--include-added` is for rules that cover every damage die, such as Great Weapon Fighting. Rules that cover only
-  the d20, such as Halfling Luck and Reliable Talent, do not use it, even with Bless or Guidance.
+- `--include-added` is for rules that cover both main and added dice, such as counting any 1 or 2 on a damage die as
+  a 3. Rules that cover only the main dice, such as rerolling a 1 on a d20, do not use it, even when the roll has
+  bonus dice.
 - With `--include-added`, the smallest main or added die limits the values of `--reroll` and `--min`, and
   `--reroll-limit` is one limit for all of those dice.
 - Of the dice showing N or lower, a limited reroll takes those with the most to gain: the die's average minus the
@@ -95,33 +99,33 @@ These combinations are rejected:
 - A natural 20 or natural 1 is flagged when exactly one main d20 is kept and it shows that number. A reroll
   changes what it shows, but `--min` does not.
 
-## Common D&D rolls
+## Common rolls
 
 | Roll | Command |
 |------|---------|
-| Attack, saving throw, ability check, or initiative at +5 | `dice 1d20+5` |
+| A d20 with a modifier, such as an attack, saving throw, or check at +5 | `dice 1d20+5` |
 | With advantage | `dice 1d20+5 --advantage` |
 | With disadvantage | `dice 1d20+5 --disadvantage` |
-| With Bless, or Guidance on an ability check | `dice 1d20+5 --add 1d4` |
-| Under Bane | `dice 1d20+3 --subtract 1d4` |
-| Attack with advantage and Bless | `dice 1d20+5 --advantage --add 1d4` |
-| Halfling Luck | `dice 1d20+2 --reroll 1` |
-| Reliable Talent | `dice 1d20+9 --min 10` |
+| With a bonus die | `dice 1d20+5 --add 1d4` |
+| With a penalty die | `dice 1d20+3 --subtract 1d4` |
+| With advantage and a bonus die | `dice 1d20+5 --advantage --add 1d4` |
+| Rerolling a 1 on the d20 | `dice 1d20+2 --reroll 1` |
+| Rerolling a 1 on the d20, but not on the bonus die | `dice 1d20+2 --add 1d4 --reroll 1` |
+| Counting a d20 roll of 9 or lower as a 10 | `dice 1d20+9 --min 10` |
 | Weapon damage | `dice 1d8+4` |
-| The same damage on a critical hit: twice the dice, same modifier | `dice 2d8+4` |
-| Damage with Great Weapon Fighting | `dice 2d6+3 --min 3` |
-| Great Weapon Fighting with an extra 1d8 of damage | `dice 2d6+3 --add 1d8 --min 3 --include-added` |
+| The same damage on a critical hit that doubles the dice but not the modifier | `dice 2d8+4` |
 | Damage with extra dice of another size | `dice 1d8+4 --add 2d6` |
-| Fireball | `dice 8d6` |
-| Fireball, rerolling up to three low dice with Empowered Spell | `dice 8d6 --reroll 2 --reroll-limit 3` |
-| Ice Storm, rerolling up to three dice with Empowered Spell | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` |
-| Six ability scores | `dice 4d6 --keep-highest 3 --times 6` |
-| Initiative for four goblins | `dice 1d20+2 --times 4 --label 'Goblins'` |
+| Damage, counting any 1 or 2 as a 3 | `dice 2d6+3 --min 3` |
+| The same, with an extra 1d8 that follows the same rule | `dice 2d6+3 --add 1d8 --min 3 --include-added` |
+| Damage, rerolling up to three dice that show 1 or 2 | `dice 8d6 --reroll 2 --reroll-limit 3` |
+| The same, with dice of two sizes | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` |
+| The best three of four d6, six times | `dice 4d6 --keep-highest 3 --times 6` |
+| The same roll for four creatures | `dice 1d20+2 --times 4 --label 'Goblins'` |
 
 ## What `dice` does not do
 
-- Compare a total with an Armour Class or Difficulty Class
-- Halve or double damage, or apply resistance
+- Compare a total with a target number
+- Halve or double damage
 - Set a lowest total, such as at least 1 damage
 - Double the dice for a critical hit, which is done by asking for more dice
 - Add up the results of `--times`
@@ -205,7 +209,7 @@ PowerShell can run commands that are part of the text.
 | Case | Bash | PowerShell |
 |------|------|------------|
 | An ordinary label | `--label 'Goblin attack'` | `--label 'Goblin attack'` |
-| An apostrophe, as in *Tasha's hex* | `--label 'Tasha'\''s hex'` | `--label 'Tasha''s hex'` |
+| An apostrophe, as in *Thief's attack* | `--label 'Thief'\''s attack'` | `--label 'Thief''s attack'` |
 | A label that starts with a hyphen | `--label='-5 penalty'` | `--label='-5 penalty'` |
 
 On Windows:

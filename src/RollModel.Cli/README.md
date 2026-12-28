@@ -261,7 +261,7 @@ Total: 12
 
 ### `--include-added`
 
-Applies `--reroll` and `--min` to the dice from `--add` as well. Use it for rules that cover every die in the roll,
+Applies `--reroll` and `--min` to the dice from `--add` as well. Use it for rules that cover both kinds of dice,
 such as counting any 1 or 2 on a damage die as a 3. Leave it out for rules that cover only the main dice, such as
 rerolling a 1 on a d20, so that bonus dice are not changed.
 
@@ -513,7 +513,7 @@ Inside single quotes, a shell does not treat any character as special except the
 
 | Case | Bash | PowerShell |
 |------|------|------------|
-| An apostrophe, as in *Tasha's hex* | `'Tasha'\''s hex'` | `'Tasha''s hex'` |
+| An apostrophe, as in *Thief's attack* | `'Thief'\''s attack'` | `'Thief''s attack'` |
 | A label that starts with a hyphen | `--label='-5 penalty'` | `--label='-5 penalty'` |
 
 On Windows, PowerShell has two limits:
@@ -642,7 +642,7 @@ Change the modifiers and dice to match your game.
 | The same, with an extra 1d8 that follows the same rule | `dice 2d6+3 --add 1d8 --min 3 --include-added` |
 | Damage, rerolling up to three dice that show 1 or 2 | `dice 8d6 --reroll 2 --reroll-limit 3` |
 | The same, with dice of two sizes | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` |
-| The best three of four dice, six times | `dice 4d6 --keep-highest 3 --times 6 --label 'Ability scores'` |
+| The best three of four dice, six times | `dice 4d6 --keep-highest 3 --times 6` |
 
 There is no option for critical hits. Double the number of dice instead, and leave the modifier as it is.
 

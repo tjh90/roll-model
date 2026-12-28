@@ -10,7 +10,7 @@ internal sealed class DiceCommand : RootCommand
 {
     private const string HelpText =
         """
-        Rolls dice for D&D.
+        Rolls dice for tabletop games.
 
         Rules apply in this order: reroll, then minimum, then keep. They affect only
         the main dice, unless --include-added applies reroll and minimum to --add dice
@@ -24,23 +24,23 @@ internal sealed class DiceCommand : RootCommand
         Examples:
           Attack:
             dice 1d20+5
-          Attack with advantage and Bless:
+          Attack with advantage and a bonus die:
             dice 1d20+5 --advantage --add 1d4
-          Saving throw under Bane:
+          Saving throw with a penalty die:
             dice 1d20+3 --subtract 1d4
-          Six ability scores:
-            dice 4d6 --keep-highest 3 --times 6 --label "Ability scores"
-          Damage with Great Weapon Fighting:
+          Best three of four dice, six times:
+            dice 4d6 --keep-highest 3 --times 6 --label "Scores"
+          Damage, counting any 1 or 2 as a 3:
             dice 2d6+3 --min 3
-          Great Weapon Fighting with extra damage dice:
+          The same, with an extra die that follows the same rule:
             dice 2d6+3 --add 1d8 --min 3 --include-added
-          Ability check with Halfling Luck:
+          Check, rerolling a 1:
             dice 1d20+2 --reroll 1
           Best two of three dice, counting 1s as 2s:
             dice 3d10+2 --keep-highest 2 --min 2
-          Fireball, rerolling up to three low dice with Empowered Spell:
+          Damage, rerolling up to three dice that show 1 or 2:
             dice 8d6 --reroll 2 --reroll-limit 3
-          Ice Storm, rerolling up to three dice with Empowered Spell:
+          The same, with dice of two sizes:
             dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added
           Any roll as JSON:
             dice 1d20+5 --json

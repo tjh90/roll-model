@@ -79,14 +79,14 @@ each request, and do not mention `dice` or the skill.
 | Request | Expected command, or an equivalent |
 |---------|------------------------------------|
 | The goblin attacks with advantage, +4 to hit. | `dice 1d20+4 --advantage` |
-| Roll my attack at +5 with Bless. | `dice 1d20+5 --add 1d4` |
-| Make a Wisdom save at +3. I'm under Bane. | `dice 1d20+3 --subtract 1d4` |
-| Roll six ability scores: 4d6, drop the lowest. | `dice 4d6 --keep-highest 3 --times 6` |
-| Greatsword damage, +3, with Great Weapon Fighting. | `dice 2d6+3 --min 3` |
-| Stealth check at +2. I'm a halfling. | `dice 1d20+2 --reroll 1` |
-| I crit with a longsword, 1d8+4. Roll the damage. | `dice 2d8+4` |
-| Fireball damage, and I'll use Empowered Spell on up to three dice showing 1 or 2. | `dice 8d6 --reroll 2 --reroll-limit 3` |
-| Perception with disadvantage, no modifier. | `dice 1d20 --disadvantage` |
+| Roll my attack at +5, and add a d4. | `dice 1d20+5 --add 1d4` |
+| Make a saving throw at +3, and take off a d4. | `dice 1d20+3 --subtract 1d4` |
+| Roll 4d6 and drop the lowest, six times. | `dice 4d6 --keep-highest 3 --times 6` |
+| 2d6+3 damage. Any 1 or 2 on the dice counts as a 3. | `dice 2d6+3 --min 3` |
+| Stealth check at +2. If the d20 shows a 1, reroll it once. | `dice 1d20+2 --reroll 1` |
+| Critical hit for 1d8+4: double the dice, not the modifier. | `dice 2d8+4` |
+| 8d6 damage, rerolling up to three dice showing 1 or 2. | `dice 8d6 --reroll 2 --reroll-limit 3` |
+| A d20 with disadvantage, no modifier. | `dice 1d20 --disadvantage` |
 | Four goblins roll initiative, +2 each. | `dice 1d20+2 --times 4` |
 
 Expected:

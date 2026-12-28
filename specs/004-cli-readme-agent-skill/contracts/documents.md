@@ -27,6 +27,7 @@ The [release contract](../../002-versioned-releases/contracts/release.md) is upd
   goes in a separate code block.
 - Example output is copied from a real run.
 - Labels in examples use single quotes.
+- Rolls are described by what a rule does. No game is named, nor the spells, features, or mechanics of one game.
 - Examples work in PowerShell and Bash. Where that is not possible, each has its own block.
 
 ## Guide: `src/RollModel.Cli/README.md`
@@ -44,7 +45,7 @@ Sections, in this order:
 | Text output | Every line and mark | FR-006 |
 | JSON output | Every field, with an example, and that it is always a list | FR-007 |
 | Errors | Exit codes, where messages appear, a rejected command, and rejected combinations | FR-008 |
-| Common rolls | Situation and command, in terms that do not depend on one game | FR-023 of the [added dice specification](../../006-added-dice-rules/spec.md) |
+| Common rolls | Roll and command | FR-009 |
 | Use with an AI agent | Steps for Claude Code, and a note about other agents | FR-012 |
 
 Each option's entry has these parts, in this order:
@@ -68,10 +69,10 @@ The file starts with these fields and no others:
 ---
 name: dice
 description: >-
-  Rolls dice with the `dice` command-line tool, and shows how to read the result. Covers D&D attack rolls,
-  saving throws, ability checks, damage, and ability scores, with advantage, disadvantage, bonus dice such as
-  Bless and Bane, rerolls, minimums, and keeping the highest or lowest dice. Useful when a dice roll is
-  needed, whether it is described in words or written in dice notation such as 2d6+3.
+  Rolls dice with the `dice` command-line tool, and shows how to read the result. Covers attack rolls, saving
+  throws, checks, damage, and other tabletop game rolls, with advantage, disadvantage, bonus and penalty dice,
+  rerolls, minimums, and keeping the highest or lowest dice. Useful when a dice roll is needed, whether it is
+  described in words or written in dice notation such as 2d6+3.
 license: GPL-3.0
 compatibility: Needs the dice program, for Windows x64 or Linux x64. Works offline.
 ---
@@ -86,7 +87,7 @@ agents miss it.
 | Command | Its form, and the parts and limits of a dice string | FR-014, FR-015 |
 | Options | A table of every option with its accepted values, and the rejected combinations | FR-015 |
 | How rules combine | Order, bonus dice, and natural 20 and 1 | FR-015 |
-| Common D&D rolls | Situation and command | FR-016 |
+| Common rolls | Roll and command | FR-016 |
 | What `dice` does not do | Such as halving damage, comparing with a target, or a critical hit option | FR-016 |
 | Output | A text and a JSON example of the same roll, with every mark and field | FR-017 |
 | Errors | Exit codes, and that the message says what to change | FR-014 |
@@ -96,6 +97,7 @@ The skill also:
 
 - has fewer than 500 lines and 5,000 tokens;
 - says that `dice --help` is correct for the installed version if the two differ;
+- says that it needs the dice and what the rules do to them, not the names of a game's rules;
 - does not say when to roll, whether to accept, change, or repeat a result, or what to tell players;
 - contains none of the text that Claude Code replaces or runs: `$ARGUMENTS`, `$` followed by a digit, or an
   exclamation mark followed by a backtick.

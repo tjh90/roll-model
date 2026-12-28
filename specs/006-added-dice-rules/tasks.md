@@ -208,6 +208,12 @@ then 1, 2, 2, and 5. Only the d10 showing 2 is rerolled.
   `tests/`
 - [X] T031 Remove references to D&D from `CHANGELOG.md`, `README.md`, and `src/RollModel.Cli/README.md`, as FR-023 in
   spec.md describes
+- [X] T032 Remove references to D&D from `skills/dice/SKILL.md`, as FR-020 and FR-023 in spec.md describe. Update
+  `specs/004-cli-readme-agent-skill/` and the constitution to match, and repeat the agent trials in both
+  quickstart.md files
+- [X] T033 Remove references to D&D from the help text in `src/RollModel.Cli/DiceCommand.cs` and the explanations in
+  `src/RollModel.Desktop/Views/RollFormView.axaml`, as FR-023 in spec.md describes, and update the examples in
+  `tests/smoke/examples.txt` to match
 
 ---
 

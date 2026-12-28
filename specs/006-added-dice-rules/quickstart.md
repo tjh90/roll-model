@@ -75,8 +75,8 @@ Do steps 1 to 3 once using only the keyboard.
 
    | Request | Should use `--include-added` |
    |---------|------------------------------|
-   | Greatsword damage with Great Weapon Fighting, +3, and an extra 1d8 | Yes |
-   | Ice Storm damage, rerolling up to three dice with Empowered Spell | Yes |
-   | A Halfling's attack at +5 with Bless | No |
-   | An ability check at +9 with Reliable Talent and Guidance | No |
-   | Fireball damage, rerolling up to three dice with Empowered Spell | No |
+   | 2d6+3 damage and an extra 1d8. Any 1 or 2 on a damage die counts as a 3 | Yes |
+   | 2d10 and 4d6 damage, rerolling up to three damage dice that show 1 or 2 | Yes |
+   | An attack at +5 with a bonus d4. A 1 on the d20 is rerolled once | No |
+   | A check at +9 with a bonus d4. A 9 or lower on the d20 counts as a 10 | No |
+   | 8d6 damage, rerolling up to three dice that show 1 or 2 | No |

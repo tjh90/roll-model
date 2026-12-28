@@ -28,6 +28,12 @@ skill is for agents working in any folder. Both are included in the CLI's releas
 - Q: Which agents should the README give setup steps for, and the skill be tested with? → A: Claude Code.
   One line, not tested, says that other agents that support the Agent Skills format can use it too.
 
+### Session 2026-12-28
+
+- Q: Should the guide and the skill name D&D rules, spells, and features? → A: No. They describe what a rule
+  does to the dice. Whoever uses the skill turns a game's own terms into dice and options. The skill must be
+  complete in itself, and must not rely on knowledge of any game.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Make a first roll from the README (Priority: P1)
@@ -86,7 +92,7 @@ command makes it and how to read the output.
 that the tool exists or how to call it.
 
 **Independent Test**: Give an agent the skill, a working `dice`, and no other information about it.
-Ask it to make common D&D rolls described in plain language, and check each command and its reading of the
+Ask it to make common rolls, described by what their rules do to the dice, and check each command and its reading of the
 output.
 
 **Acceptance Scenarios**:
@@ -94,7 +100,7 @@ output.
 1. **Given** the skill is available, **When** an agent needs a roll for "the goblin attacks with
    advantage, +4 to hit", **Then** it can find the skill without being told its name, and the skill leads
    it to `dice 1d20+4 --advantage` or an equivalent.
-2. **Given** a roll that needs several rules at once, such as an attack with advantage and Bless,
+2. **Given** a roll that needs several rules at once, such as an attack with advantage and a bonus d4,
    **When** the agent follows the skill, **Then** it can make the roll with one command.
 3. **Given** output as text or JSON, **When** the agent follows the skill, **Then** it can identify the
    total, what happened to each die, and any natural 20 or natural 1.
@@ -188,9 +194,9 @@ changes.
   always a list, even for one roll.
 - **FR-008**: The guide MUST list the exit codes and say where errors are printed. It MUST show at
   least one rejected command with its message.
-- **FR-009**: The guide MUST show the command for common D&D situations. These MUST include attacks,
-  saving throws, ability scores, damage, critical hits, advantage, Bless, Bane, Great Weapon Fighting,
-  and Halfling Luck.
+- **FR-009**: The guide MUST show the command for common rolls, in terms that do not depend on one game.
+  These MUST include a d20 with a modifier, advantage and disadvantage, a bonus die, a penalty die, a
+  reroll, a minimum, damage, critical hits, and keeping the best dice.
 - **FR-010**: The root README MUST keep a short introduction to `dice` with an example, and link to the
   guide. It MUST NOT repeat the option reference. Its instructions for the desktop app, building, and
   releasing MUST remain.
@@ -199,18 +205,20 @@ changes.
 
 - **FR-011**: The repository MUST contain one agent skill for `dice`, in the open
   [Agent Skills](https://agentskills.io) format, so that it is not tied to one agent product.
-- **FR-012**: The skill MUST work for an agent in any folder, such as one that holds a D&D campaign. It
+- **FR-012**: The skill MUST work for an agent in any folder, such as one that holds a campaign. It
   MUST NOT need the repository or its source code. The guide MUST give tested steps for
   adding the skill to Claude Code. It MUST also say that other agents that support the format can use the
   same folder, and that this has not been tested.
 - **FR-013**: The skill's description MUST let an agent recognise when to use it, including when the
-  user describes a D&D roll without naming `dice` or giving dice notation.
+  user describes a roll without naming `dice` or giving dice notation.
 - **FR-014**: The skill MUST be complete in itself. Using only the skill, an agent MUST be able to
-  check that `dice` is available, build any valid command, read the result, and handle an error.
+  check that `dice` is available, build any valid command, read the result, and handle an error. It
+  MUST NOT rely on knowledge of any game's rules. Turning a game's own terms into dice and options is up
+  to whoever uses the skill, and the skill MUST say so.
 - **FR-015**: The skill MUST cover every rolling and output option, the accepted values, the
   combinations that are rejected, and the order in which rules apply.
-- **FR-016**: The skill MUST match common D&D situations to commands, covering at least those in
-  FR-009. It MUST also list what `dice` does not do, such as halving damage or comparing a total with a
+- **FR-016**: The skill MUST match common rolls to commands, covering at least those in FR-009, and MUST
+  NOT name individual games, or their spells, features, or mechanics. It MUST also list what `dice` does not do, such as halving damage or comparing a total with a
   target.
 - **FR-017**: The skill MUST explain both the text and the JSON output, including what each JSON field
   means.
@@ -265,7 +273,7 @@ changes.
 - **SC-002**: The guide describes 100% of the options that `dice --help` lists, each with an example
   command and output.
 - **SC-003**: Given only the skill, an agent produces a correct command on its first attempt for at
-  least 9 of 10 common D&D rolls described in plain language, without reading `dice --help`.
+  least 9 of 10 common rolls, described by what their rules do to the dice, without reading `dice --help`.
 - **SC-004**: Given only the skill, an agent correctly identifies the total, what happened to each die,
   and any natural 20 or natural 1 in 10 of 10 sample outputs, covering both text and JSON.
 - **SC-005**: 100% of documented commands run as described on both Windows and Linux.
@@ -288,11 +296,11 @@ changes.
 - The trials in SC-003 and SC-004 use Claude Code.
 - Agents that use the skill can run commands on a machine where `dice` can be installed.
 - The skill is needed even though `dice --help` is complete, because an agent reads the help only if
-  it already knows that `dice` exists. The skill also matches D&D situations to commands in more detail.
+  it already knows that `dice` exists. The skill also matches common rolls to commands in more detail.
 - The examples are checked by hand before this feature is merged. The examples in `dice --help` keep
   their existing CI check.
-- The skill covers the D&D 2024 rules only as far as needed to choose a command. It is not a rules
-  reference.
+- The skill is not a rules reference. An agent that is asked for a roll by the name of a game's rule
+  already knows that rule, or can look it up.
 - The repository is private, so an agent may not be able to download a release without the user's help.
   For the same reason, readers of a download may not be able to open links to the repository.
 - Both documents are in English only.

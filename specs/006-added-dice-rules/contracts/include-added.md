@@ -50,8 +50,8 @@ These examples are added to the help, `tests/smoke/examples.txt`, and the table 
 
 | Heading in the help | Command |
 |---------------------|---------|
-| `Great Weapon Fighting with extra damage dice:` | `dice 2d6+3 --add 1d8 --min 3 --include-added` |
-| `Ice Storm, rerolling up to three dice with Empowered Spell:` | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` |
+| `The same, with an extra die that follows the same rule:` | `dice 2d6+3 --add 1d8 --min 3 --include-added` |
+| `The same, with dice of two sizes:` | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` |
 
 ### Output
 
@@ -71,7 +71,7 @@ Total: 14
 | Control | Checkbox, below `Add bonus dice` |
 | Name | `Apply reroll and minimum to added dice` |
 | Shown when | At least one row is set to Add, and `Reroll low dice` or `Minimum value` is on |
-| Explanation | `Use this for rules that cover every damage die, such as Great Weapon Fighting, but not with Bless or Guidance.` |
+| Explanation | `Use this for rules that cover every damage die, such as counting any 1 or 2 as a 3. Leave it off for rules that cover only the main dice.` |
 | In `Your roll` and each result | `include added dice`, after the reroll and minimum, such as `2d6+3, add 1d8, minimum 3, include added dice` |
 
 While the checkbox is hidden, the option is not in effect.
@@ -85,9 +85,8 @@ While the checkbox is hidden, the option is not in effect.
 | Guide and skill | `How rules combine`: the rules affect only main dice unless `--include-added` is given. Keep rules never affect bonus dice, and nothing affects subtracted dice. |
 | Guide and skill | The accepted values of `--reroll` and `--min` depend on the smallest die that they apply to |
 | Guide and skill | The new rejected combinations |
-| Guide | The two example commands, under `Common rolls`, in terms that do not depend on one game |
-| Guide, root README, and changelog | No references to D&D or its rules, as far as practical |
-| Skill | The two example commands, under `Common D&D rolls` |
+| Guide and skill | The two example commands, under `Common rolls` |
+| Help, guide, skill, desktop app, root README, and changelog | No game is named, nor its spells, features, or mechanics |
 | Changelog | One entry under `Added`, covering `dice` and the desktop app |
 
-The skill says what the option does and which D&D rules need it. It does not tell an agent when to roll.
+The skill says what the option does and which kinds of rule need it. It does not tell an agent when to roll.

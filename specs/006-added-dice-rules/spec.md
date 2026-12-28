@@ -126,14 +126,14 @@ what it does.
 **Why this priority**: The option is easy to miss, and leaving it out gives a plausible but wrong total.
 
 **Independent Test**: Using only the skill, ask an agent for the two example rolls in plain language, and
-check its commands.
+check its commands. Describe what the rules do to the dice, without naming a game's rules.
 
 **Acceptance Scenarios**:
 
-1. **Given** only the skill, **When** an agent is asked for Great Weapon Fighting damage of 2d6+3 plus 1d8,
-   **Then** it can build `dice 2d6+3 --add 1d8 --min 3 --include-added` or an equivalent.
-2. **Given** only the skill, **When** an agent is asked for a Halfling's ability check with Guidance,
-   **Then** nothing in the skill suggests using `--include-added`.
+1. **Given** only the skill, **When** an agent is asked for damage of 2d6+3 plus 1d8, where any 1 or 2 counts
+   as a 3, **Then** it can build `dice 2d6+3 --add 1d8 --min 3 --include-added` or an equivalent.
+2. **Given** only the skill, **When** an agent is asked for a check with a bonus d4, where a 1 on the d20 is
+   rerolled, **Then** nothing in the skill suggests using `--include-added`.
 
 ### Edge Cases
 
@@ -219,15 +219,15 @@ check its commands.
   it needs, and what it cannot be used with. The guide MUST include an example with its output.
 - **FR-019**: Every statement in those documents that reroll and minimum never affect added dice, or that a
   reroll limit always takes the lowest dice first, MUST be corrected.
-- **FR-020**: The skill MUST show commands for Great Weapon Fighting with extra damage dice, and for Empowered
-  Spell on a spell with mixed dice. The guide MUST show the same commands in terms that do not depend on one
-  game.
+- **FR-020**: The guide and the skill MUST show commands for a minimum that covers extra damage dice, and for a
+  limited reroll of damage dice of two sizes.
 - **FR-021**: The core, CLI, and desktop UI contracts in the earlier specifications MUST be updated wherever
   they describe what changed.
 - **FR-022**: The changelog MUST describe the option in the CLI and the desktop app.
-- **FR-023**: The changelog MUST NOT refer to D&D or its rules. The root README and the guide MUST avoid such
-  references as far as practical. For the guide, this replaces FR-009 of the [guide and skill
-  specification](../004-cli-readme-agent-skill/spec.md), which asked for D&D situations by name.
+- **FR-023**: The changelog, the root README, the guide, the skill, `dice --help`, and the desktop app MUST describe
+  rolls by what a rule does, without naming a game or its spells, features, or mechanics. The
+  [CLI](../001-dice-roller-cli/spec.md) and [guide and skill](../004-cli-readme-agent-skill/spec.md) specifications
+  are updated to match.
 
 ### Key Entities
 
@@ -249,8 +249,9 @@ two of them:
   and rejection in 100% of the acceptance scenarios.
 - **SC-004**: 100% of the invalid combinations in FR-011 and FR-012 are rejected before rolling, with a
   message that names the problem.
-- **SC-005**: Given only the skill, an agent uses the option correctly in 5 of 5 plain-language requests:
-  two that need it, and three that must not have it, such as Halfling Luck with Bless.
+- **SC-005**: Given only the skill, an agent uses the option correctly in 5 of 5 requests that describe
+  what the rules do: two that need it, and three that must not have it, such as rerolling a 1 on a d20 that has a
+  bonus d4.
 - **SC-006**: Every total can be reproduced by hand from the dice and modifier shown.
 
 ## Assumptions
@@ -261,8 +262,8 @@ two of them:
   added groups can have more dice than that.
 - The option is a backwards-compatible addition, so it does not need a new major version. The maintainer
   decides which release includes it.
-- The earlier specifications are a record of their own features, so their requirements are not edited. This
-  specification takes precedence where they differ.
+- The earlier specifications are a record of their own features, so their requirements are not edited, except
+  for the wording rule in FR-023. This specification takes precedence where they differ.
 - Changes to files that other features also touch are kept small, because other work is in progress in
   parallel. This feature does not depend on that work.
 
