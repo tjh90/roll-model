@@ -14,6 +14,7 @@ rerolls for you, and shows every die behind the total. It works offline on Windo
   - Change low dice: [`--reroll`](#--reroll-n), [`--reroll-limit`](#--reroll-limit-n), [`--min`](#--min-n),
     [`--include-added`](#--include-added)
   - Bonus dice: [`--add`](#--add-dice), [`--subtract`](#--subtract-dice)
+  - Multiply the dice: [`--multiply`](#--multiply-n)
   - Repeat and label: [`--times`](#--times-n), [`--label`](#--label-text)
   - Output and information: [`--json`](#--json), [`--help`](#--help), [`--version`](#--version)
 - [How rules combine](#how-rules-combine)
@@ -336,6 +337,30 @@ Total: 9
   Modifier: +3
 ```
 
+### `--multiply N`
+
+Multiplies the total of the dice by N, including any dice from `--add` and `--subtract`.
+
+- **Accepted values**: 2 to 1000.
+- **Cannot be used with**: a modifier in the dice string, not even `+0`. Rules differ on whether the modifier is
+  multiplied too. A roll of 500 + 1d10 x 25 leaves it out, but doubling everything in a roll includes it. Leave out
+  the modifier, then apply it yourself: for that roll, use `dice 1d10 --multiply 25` and add 500.
+- **With `--times`**: each result is multiplied separately.
+- **Not for critical hits that double the dice**: roll twice as many dice instead, such as `4d6+3` for `2d6+3`.
+
+A distance of 6d6 x 10 feet:
+
+```text
+dice 6d6 --multiply 10
+```
+
+```text
+Total: 210
+  Main: d6 [1] d6 [2] d6 [3] d6 [4] d6 [5] d6 [6]
+  Modifier: +0
+  Multiplier: x10
+```
+
 ### `--times N`
 
 Makes the whole roll N times. Each result is separate, and there is no combined total.
@@ -389,7 +414,7 @@ dice 1d20+2 --reroll 1 --json
 ```
 
 ```text
-[{"label":null,"total":15,"modifier":2,"natural":null,"main":[{"sides":20,"original":1,"face":13,"final":13,"rerolled":true,"raised":false,"dropped":false}],"added":[],"subtracted":[]}]
+[{"label":null,"total":15,"modifier":2,"multiplier":1,"natural":null,"main":[{"sides":20,"original":1,"face":13,"final":13,"rerolled":true,"raised":false,"dropped":false}],"added":[],"subtracted":[]}]
 ```
 
 ### `--help`
@@ -437,7 +462,7 @@ Rules apply in this order, whatever order you type them in:
 
 They affect only the main dice, unless [`--include-added`](#--include-added) applies the first two to the dice from
 `--add` as well. Nothing changes the dice from `--subtract`. The bonus dice and the modifier are then applied to the
-total.
+total. With `--multiply`, there is no modifier, and the total is multiplied last.
 
 For example, this rerolls 1s, counts anything below 3 as 3, keeps the best three dice, and adds a d4:
 
@@ -495,6 +520,7 @@ Total: 28 (natural 20)
 | `Added` | With `--add` | Bonus dice that were added |
 | `Subtracted` | With `--subtract` | Bonus dice that were subtracted |
 | `Modifier` | Always | The number added or subtracted, or `+0` |
+| `Multiplier` | With `--multiply` | What the dice were multiplied by, such as `x10` |
 
 Each die is shown as its size, then its history in brackets:
 
@@ -542,6 +568,7 @@ This is the example from [`--json`](#--json), spread out for reading:
     "label": null,
     "total": 15,
     "modifier": 2,
+    "multiplier": 1,
     "natural": null,
     "main": [
       {
@@ -567,6 +594,7 @@ Each result has these fields:
 | `label` | Text or `null` | The label, or `null` if none was given |
 | `total` | Number | The result of the roll |
 | `modifier` | Number | The modifier, or 0 |
+| `multiplier` | Number | The multiplier, or 1 |
 | `natural` | `20`, `1`, or `null` | Whether it was a natural 20, a natural 1, or neither |
 | `main` | List of dice | The dice you asked for, in the order rolled, including dropped dice |
 | `added` | List of dice | Dice from `--add`, or an empty list |
@@ -621,6 +649,7 @@ These combinations are rejected:
 | `--include-added` without `--reroll` or `--min` | Add one of them, or leave out `--include-added` |
 | `--include-added` without `--add` | Leave out `--include-added` |
 | `--include-added` with `--advantage` or `--disadvantage` | Roll the added dice separately |
+| `--multiply` with a modifier | Leave out the modifier, and [apply it yourself](#--multiply-n) |
 
 ## Common rolls
 
@@ -643,8 +672,10 @@ Change the modifiers and dice to match your game.
 | Damage, rerolling up to three dice that show 1 or 2 | `dice 8d6 --reroll 2 --reroll-limit 3` |
 | The same, with dice of two sizes | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` |
 | The best three of four dice, six times | `dice 4d6 --keep-highest 3 --times 6` |
+| A distance of 6d6 x 10 feet | `dice 6d6 --multiply 10` |
 
-There is no option for critical hits. Double the number of dice instead, and leave the modifier as it is.
+There is no option for critical hits. Double the number of dice instead, and leave the modifier as it is. Do not
+use `--multiply`, which doubles what the dice show rather than rolling more of them.
 
 `dice` does not compare a total with a target, or halve damage. Do that with the total.
 

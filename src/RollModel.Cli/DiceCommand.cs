@@ -16,10 +16,14 @@ internal sealed class DiceCommand : RootCommand
         the main dice, unless --include-added applies reroll and minimum to --add dice
         as well. A natural 20 or natural 1 is flagged when exactly one d20 is kept.
 
+        With --multiply, the total of the dice is multiplied, after those rules and
+        any bonus dice. It cannot be used with a modifier, because rules differ on
+        whether the modifier is multiplied too.
+
         Results show each die as [first face, changes]. With --json, the output is an
-        array with one object per repetition, holding label, total, modifier, natural
-        (20, 1, or null), main, added, and subtracted. Errors go to standard error,
-        with a non-zero exit code.
+        array with one object per repetition, holding label, total, modifier,
+        multiplier (1 if none), natural (20, 1, or null), main, added, and subtracted.
+        Errors go to standard error, with a non-zero exit code.
 
         Examples:
           Attack:
@@ -42,9 +46,12 @@ internal sealed class DiceCommand : RootCommand
             dice 8d6 --reroll 2 --reroll-limit 3
           The same, with dice of two sizes:
             dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added
+          Distance of 6d6 x 10 feet:
+            dice 6d6 --multiply 10
           Any roll as JSON:
             dice 1d20+5 --json
           For a critical hit, double the number of dice, such as 4d6+3 for 2d6+3.
+          Do not use --multiply for that.
         """;
 
     private readonly Argument<string> _dice = new("dice")
@@ -82,6 +89,9 @@ internal sealed class DiceCommand : RootCommand
     private readonly Option<string[]> _subtract =
         BonusDice("--subtract", "Subtract bonus dice, such as 1d4. Can be repeated.");
 
+    private readonly Option<int?> _multiply =
+        WholeNumber("--multiply", "Multiply the dice by N, from 2 to 1000. Needs no modifier.");
+
     private readonly Option<int?> _times =
         WholeNumber("--times", "Make the whole roll N times.");
 
@@ -108,6 +118,7 @@ internal sealed class DiceCommand : RootCommand
         Add(_includeAdded);
         Add(_add);
         Add(_subtract);
+        Add(_multiply);
         Add(_times);
         Add(_label);
         Add(_json);
@@ -152,6 +163,7 @@ internal sealed class DiceCommand : RootCommand
         Minimum = parsed.GetValue(_minimum),
         Added = new AddedDice(parsed.GetValue(_add) ?? [], parsed.GetValue(_includeAdded)),
         Subtract = parsed.GetValue(_subtract) ?? [],
+        Multiplier = parsed.GetValue(_multiply),
         Times = parsed.GetValue(_times) ?? 1,
         Label = parsed.GetValue(_label),
     };

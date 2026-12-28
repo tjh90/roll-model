@@ -51,6 +51,7 @@ Output formats are defined in [contracts/cli.md](./contracts/cli.md).
 | `dice 3d10+2 --keep-highest 2 --min 2` | Three dice with one dropped, and none counting as less than 2 |
 | `dice 8d6 --reroll 2 --reroll-limit 3` | At most three dice rerolled |
 | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` | At most three dice rerolled, counting both sizes |
+| `dice 6d6 --multiply 10` | A total of 10 times the dice, and `Multiplier: x10` |
 | `dice 1d20+5 --json` | One line holding an array of one object |
 
 ## Validate errors

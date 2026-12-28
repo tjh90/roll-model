@@ -4,7 +4,11 @@ using System.Text.RegularExpressions;
 namespace RollModel.Core;
 
 /// <summary>A dice string, such as <c>2d6+3</c>, split into numbers within the allowed limits.</summary>
-internal sealed partial record DiceString(int Count, int Sides, int Modifier)
+/// <param name="Count">The number of dice.</param>
+/// <param name="Sides">The number of sides on each die.</param>
+/// <param name="Modifier">The modifier, or 0.</param>
+/// <param name="HasModifier">Whether a modifier was written, even if it is 0.</param>
+internal sealed partial record DiceString(int Count, int Sides, int Modifier, bool HasModifier)
 {
     private const int MaxCount = 100;
     private const int MinSides = 2;
@@ -47,7 +51,7 @@ internal sealed partial record DiceString(int Count, int Sides, int Modifier)
             ?? throw new InvalidRollException(
                 $"The modifier in '{text}' must be from -{MaxModifier} to +{MaxModifier}.");
 
-        return new DiceString(count, sides, modifier);
+        return new DiceString(count, sides, modifier, match.Groups["modifier"].Success);
     }
 
     /// <summary>Returns null if the number is out of range, including too large to store.</summary>

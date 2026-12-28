@@ -24,6 +24,9 @@ public sealed record RollRequest
     /// <summary>Bonus dice to subtract, such as <c>1d4</c>. No other rules apply to them.</summary>
     public IReadOnlyList<string> Subtract { get; init; } = [];
 
+    /// <summary>What to multiply the dice by, or null for nothing. Needs dice without a modifier.</summary>
+    public int? Multiplier { get; init; }
+
     /// <summary>How many times to make the whole roll.</summary>
     public int Times { get; init; } = 1;
 

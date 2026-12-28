@@ -62,6 +62,7 @@ public class ParityTests
             (form.IsRerolling, form.RerollValue) = (true, "2");
             (form.HasRerollLimit, form.RerollLimit, form.IncludeAdded) = (true, "3", true);
         },
+        ["dice 6d6 --multiply 10"] = form => (form.Count, form.Die, form.HasMultiplier) = ("6", "6", true),
         ["dice 1d20+5 --json"] = form => form.Modifier = "5",
     };
 

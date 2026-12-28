@@ -5,7 +5,8 @@ dice <dice> [options]
 ```
 
 Options are listed in FR-025 of the [specification](../spec.md), except `--include-added`, which is defined in the
-[added dice specification](../../006-added-dice-rules/spec.md). `--version`, `-h`, and `-?` also
+[added dice specification](../../006-added-dice-rules/spec.md), and `--multiply N`, which is defined in the
+[multiply specification](../../005-multiply-roll/spec.md). `--version`, `-h`, and `-?` also
 work, as the parser provides them.
 
 ## Exit codes and streams
@@ -80,6 +81,7 @@ Total: 18
 - Added dice show `rerolled to` and `raised to` only with `--include-added`. They are never dropped.
 - `Added` and `Subtracted` appear only when there are such dice. `Modifier` always appears with its
   sign, including `+0`.
+- `Multiplier` comes last, such as `Multiplier: x10`, and appears only when a multiplier is used.
 
 ## JSON output
 
@@ -92,6 +94,7 @@ text.
 | `label` | string or null | The label, or null if none was given |
 | `total` | integer | The total of the roll |
 | `modifier` | integer | The modifier, or 0 |
+| `multiplier` | integer | The multiplier, or 1 |
 | `natural` | 20, 1, or null | The natural 20 or natural 1 flag, or null if neither applies |
 | `main` | array of dice | Main dice in the order rolled, including dropped dice |
 | `added` | array of dice | Added bonus dice; may be empty |
@@ -118,6 +121,7 @@ cannot change by accident.
     "label": null,
     "total": 16,
     "modifier": 2,
+    "multiplier": 1,
     "natural": null,
     "main": [
       {

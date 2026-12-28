@@ -6,6 +6,8 @@ internal static class RollValidator
     private const int MaxBonusGroups = 10;
     private const int MaxRerollLimit = 100;
     private const int MaxTimes = 100;
+    private const int MinMultiplier = 2;
+    private const int MaxMultiplier = 1000;
     private const int MaxLabelLength = 200;
 
     /// <exception cref="InvalidRollException">The first problem found.</exception>
@@ -39,6 +41,7 @@ internal static class RollValidator
             request.Label is null || IsValidLabel(request.Label),
             $"The label must be 1 to {MaxLabelLength} characters on one line, without control "
                 + "characters.");
+        ValidateMultiplier(request.Multiplier, main);
 
         return new ValidRoll(request, main, added, subtracted);
     }
@@ -101,6 +104,17 @@ internal static class RollValidator
             request.Mode == RollMode.Normal || reroll.Limit is null or 1,
             "Only one die can be rerolled with advantage or disadvantage, so the reroll limit must "
                 + "be 1.");
+    }
+
+    private static void ValidateMultiplier(int? multiplier, DiceString main)
+    {
+        Require(
+            multiplier is null || IsBetween(multiplier.Value, MinMultiplier, MaxMultiplier),
+            $"The multiplier must be from {MinMultiplier} to {MaxMultiplier}.");
+        Require(
+            multiplier is null || !main.HasModifier,
+            "A roll with a modifier cannot be multiplied, because rules differ on whether the "
+                + "modifier is multiplied too. Leave out the modifier.");
     }
 
     private static bool IsValidLabel(string label) =>

@@ -67,6 +67,10 @@
           <TextBlock Classes="note" Text="Modifier" />
           <TextBlock Classes="modifier" Text="{Binding Modifier}" />
         </StackPanel>
+        <StackPanel Spacing="12" IsVisible="{Binding Multiplier, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Classes="note" Text="Multiplier" />
+          <TextBlock Classes="modifier" Text="{Binding Multiplier}" />
+        </StackPanel>
       </WrapPanel>
     </DataTemplate>
 
@@ -86,6 +90,7 @@
           </ItemsControl.ItemTemplate>
         </ItemsControl>
         <TextBlock IsVisible="{Binding Modifier, Converter={x:Static ObjectConverters.IsNotNull}}"><Run Classes="muted" Text="Modifier:" /> <Run Text="{Binding Modifier}" /></TextBlock>
+        <TextBlock IsVisible="{Binding Multiplier, Converter={x:Static ObjectConverters.IsNotNull}}"><Run Classes="muted" Text="Multiplier:" /> <Run Text="{Binding Multiplier}" /></TextBlock>
         <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Naturals}" />
       </StackPanel>
     </DataTemplate>

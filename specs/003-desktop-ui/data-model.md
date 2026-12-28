@@ -22,6 +22,7 @@ What the user has chosen. A number is empty when its field is blank or does not 
 | `HasRerollLimit`, `RerollLimit` | yes or no; whole number or empty | No; 1 |
 | `HasMinimum`, `Minimum` | yes or no; whole number or empty | No; 2 |
 | `IncludeAdded` | yes or no | No |
+| `HasMultiplier`, `Multiplier` | yes or no; whole number or empty | No; 10 |
 | `BonusDice` | list of `BonusDiceForm`, at most 10 | Empty |
 | `IsRepeating`, `Times` | yes or no; whole number or empty | No; 6 |
 | `HasLabel`, `Label` | yes or no; text | No; empty |

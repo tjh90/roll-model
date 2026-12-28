@@ -107,6 +107,8 @@ public class RollFormTests
             RerollLimit = "3",
             HasMinimum = true,
             Minimum = "3",
+            HasMultiplier = true,
+            Multiplier = "5",
             IsRepeating = true,
             Times = "4",
             HasLabel = true,
@@ -124,6 +126,7 @@ public class RollFormTests
                 Minimum = 3,
                 Added = new AddedDice(["2d8"]),
                 Subtract = ["1d4"],
+                Multiplier = 5,
                 Times = 4,
                 Label = "Goblin attack",
             },
@@ -131,7 +134,7 @@ public class RollFormTests
             strict: true);
         Assert.Equal(
             "8d6, add 2d8, subtract 1d4, keep lowest 5, reroll 2 or lower on at most 3 dice, minimum 3, "
-                + "4 times",
+                + "multiply by 5, 4 times",
             form.Summary);
     }
 
@@ -207,7 +210,7 @@ public class RollFormTests
     [Fact]
     public void Rules_that_are_turned_off_are_left_out_even_if_their_fields_are_not_valid()
     {
-        RollForm form = new() { KeepCount = "", RerollValue = "", HasRerollLimit = true, RerollLimit = "", Minimum = "", Times = "", Label = "x" };
+        RollForm form = new() { KeepCount = "", RerollValue = "", HasRerollLimit = true, RerollLimit = "", Minimum = "", Multiplier = "", Times = "", Label = "x" };
 
         Assert.Equivalent(new RollRequest { Dice = "1d20" }, form.CreateRequest(), strict: true);
     }
@@ -280,6 +283,11 @@ public class RollFormTests
         {
             form.HasMinimum = true;
             form.Minimum = "";
+        });
+        AssertMessage("Multiply by needs a whole number.", form =>
+        {
+            form.HasMultiplier = true;
+            form.Multiplier = "1.5";
         });
         AssertMessage("Times to roll needs a whole number.", form =>
         {

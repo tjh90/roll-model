@@ -3,8 +3,8 @@ name: dice
 description: >-
   Rolls dice with the `dice` command-line tool, and shows how to read the result. Covers attack rolls, saving
   throws, checks, damage, and other tabletop game rolls, with advantage, disadvantage, bonus and penalty dice,
-  rerolls, minimums, and keeping the highest or lowest dice. Useful when a dice roll is needed, whether it is
-  described in words or written in dice notation such as 2d6+3.
+  rerolls, minimums, keeping the highest or lowest dice, and multiplied rolls such as 6d6 x 10. Useful when a dice
+  roll is needed, whether it is described in words or written in dice notation such as 2d6+3.
 license: GPL-3.0
 compatibility: Needs the dice program, for Windows x64 or Linux x64. Works offline.
 ---
@@ -64,6 +64,7 @@ Dice of another size are added with `--add`.
 | `--include-added` | Applies `--reroll` and `--min` to `--add` dice as well | None. Needs `--add`, and `--reroll` or `--min`. |
 | `--add DICE` | Rolls bonus dice and adds them | Such as `1d4`, with no modifier |
 | `--subtract DICE` | Rolls bonus dice and subtracts them | Such as `1d4`, with no modifier |
+| `--multiply N` | Multiplies the total of the dice by N | 2 to 1000. Needs a dice string with no modifier. |
 | `--times N` | Makes the whole roll N times, with separate results | 1 to 100 |
 | `--label TEXT` | Prints a label with the result | 1 to 200 characters on one line |
 | `--json` | Prints JSON instead of text | None |
@@ -82,6 +83,8 @@ These combinations are rejected:
 - `--reroll-limit` without `--reroll`.
 - `--include-added` without `--add`, without either `--reroll` or `--min`, or with `--advantage` or
   `--disadvantage`.
+- `--multiply` with a modifier in the dice string, even `+0`. Rules differ on whether the modifier is multiplied
+  too. For 500 + 1d10 x 25, `dice 1d10 --multiply 25` gives the part before 500 is added.
 
 ## How rules combine
 
@@ -95,6 +98,8 @@ These combinations are rejected:
   `--reroll-limit` is one limit for all of those dice.
 - Of the dice showing N or lower, a limited reroll takes those with the most to gain: the die's average minus the
   number it shows. For dice of one size, that is the lowest first. Ties go in the order rolled, main dice first.
+- `--multiply` applies last, to the kept main dice plus added dice minus subtracted dice. With `--times`, each
+  result is multiplied separately.
 - With advantage or disadvantage, `--reroll` rerolls at most one of the two dice.
 - A natural 20 or natural 1 is flagged when exactly one main d20 is kept and it shows that number. A reroll
   changes what it shows, but `--min` does not.
@@ -120,14 +125,16 @@ These combinations are rejected:
 | Damage, rerolling up to three dice that show 1 or 2 | `dice 8d6 --reroll 2 --reroll-limit 3` |
 | The same, with dice of two sizes | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` |
 | The best three of four d6, six times | `dice 4d6 --keep-highest 3 --times 6` |
+| A distance of 6d6 x 10 feet | `dice 6d6 --multiply 10` |
 | The same roll for four creatures | `dice 1d20+2 --times 4 --label 'Goblins'` |
 
 ## What `dice` does not do
 
 - Compare a total with a target number
-- Halve or double damage
+- Halve damage
+- Multiply a roll that has a modifier
 - Set a lowest total, such as at least 1 damage
-- Double the dice for a critical hit, which is done by asking for more dice
+- Double the dice for a critical hit, which is done by asking for more dice, not with `--multiply`
 - Add up the results of `--times`
 - Remember earlier rolls, hit points, or modifiers
 
@@ -149,6 +156,7 @@ Total: 18
 - `Total` is the result. ` (natural 20)` or ` (natural 1)` follows it when flagged.
 - `Main` is the dice from the dice string, in the order rolled. `Added` and `Subtracted` appear only when there
   are such dice.
+- `Multiplier`, such as `Multiplier: x10`, is the last line when `--multiply` is used. `Total` already includes it.
 - Each die shows the number it first rolled, then any of `rerolled to`, `raised to`, and `dropped`. The last
   number shown is the one that counts, unless the die was dropped.
 - With `--label`, the label is the first line. With `--times`, each result starts with a line such as
@@ -167,7 +175,7 @@ Total: 15
 With `--json`, the same roll looks like this:
 
 ```json
-[{"label":null,"total":15,"modifier":2,"natural":null,"main":[{"sides":20,"original":1,"face":13,"final":13,"rerolled":true,"raised":false,"dropped":false}],"added":[],"subtracted":[]}]
+[{"label":null,"total":15,"modifier":2,"multiplier":1,"natural":null,"main":[{"sides":20,"original":1,"face":13,"final":13,"rerolled":true,"raised":false,"dropped":false}],"added":[],"subtracted":[]}]
 ```
 
 The output is always a list with one object for each result, even without `--times`. Every field is always
@@ -178,6 +186,7 @@ present.
 | `label` | The label, or `null` |
 | `total` | The result |
 | `modifier` | The modifier, or 0 |
+| `multiplier` | The multiplier, or 1. `total` already includes it. |
 | `natural` | `20`, `1`, or `null` if neither is flagged |
 | `main` | The main dice, including dropped dice |
 | `added`, `subtracted` | Bonus dice, as positive numbers, or empty lists |

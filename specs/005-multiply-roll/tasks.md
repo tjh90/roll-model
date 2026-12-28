@@ -31,7 +31,7 @@ No tasks. The projects exist, no packages are added, and the build and tests pas
 
 **Purpose**: The multiplier in the shared core, which every story needs
 
-- [ ] T001 Add the multiplier to the core in one step, because the new result field changes the JSON at once:
+- [X] T001 Add the multiplier to the core in one step, because the new result field changes the JSON at once:
   - Add the fields to `src/RollModel.Core/RollRequest.cs` and `src/RollModel.Core/RollResult.cs`, following
     data-model.md `RollRequest.Multiplier` and `RollResult.Multiplier`
   - Calculate the total in `src/RollModel.Core/DiceRoller.cs`, following data-model.md `RollResult.Total`. Update the
@@ -53,7 +53,7 @@ text and JSON.
 **Do not merge this story without User Story 2.** Until then, a roll with a modifier gives the plausible wrong total
 that the specification rules out.
 
-- [ ] T002 [P] [US1] Create `tests/RollModel.Tests/Core/MultiplierTests.cs`, using `ScriptedDice`. Cover:
+- [X] T002 [P] [US1] Create `tests/RollModel.Tests/Core/MultiplierTests.cs`, using `ScriptedDice`. Cover:
   - scenarios 1 to 3 of the story, with the exact dice and totals in spec.md
   - a subtotal of -4 that becomes -40
   - natural 20 and natural 1 still flagged, and advantage multiplying only the kept die
@@ -63,15 +63,15 @@ that the specification rules out.
   - the largest total in spec.md under "Edge Cases", with every die showing its highest face
 
   (depends on T001)
-- [ ] T003 [P] [US1] Add the `Multiplier` line to `src/RollModel.Core/TextOutput.cs`, as in contracts/multiplier.md
+- [X] T003 [P] [US1] Add the `Multiplier` line to `src/RollModel.Core/TextOutput.cs`, as in contracts/multiplier.md
   under "Text output" (depends on T001)
-- [ ] T004 [P] [US1] Add `--multiply` to `src/RollModel.Cli/DiceCommand.cs` with the `WholeNumber` helper, between
+- [X] T004 [P] [US1] Add `--multiply` to `src/RollModel.Cli/DiceCommand.cs` with the `WholeNumber` helper, between
   `--subtract` and `--times`, and pass it to the request. In its one-line description, give the accepted values and
   say that it needs dice without a modifier. T018 changes the rest of the help (depends on T001)
-- [ ] T005 [US1] Create `tests/RollModel.Tests/Cli/MultiplyOptionTests.cs`. Compare the exact text and JSON in
+- [X] T005 [US1] Create `tests/RollModel.Tests/Cli/MultiplyOptionTests.cs`. Compare the exact text and JSON in
   contracts/multiplier.md, and the text of a repeated and multiplied roll. Check that a missing, malformed, or
   repeated value gives the messages in that contract, including the same value given twice (depends on T003 and T004)
-- [ ] T006 [P] [US1] Describe the option, text line, and JSON field in
+- [X] T006 [P] [US1] Describe the option, text line, and JSON field in
   `specs/001-dice-roller-cli/contracts/cli.md`, including its JSON example and the sentence that says where options
   are listed. Add the new fields and the formula for the total to `specs/001-dice-roller-cli/data-model.md`
 
@@ -86,18 +86,18 @@ that the specification rules out.
 **Independent Test**: Run each invalid command in the story's scenarios. Check that no dice are rolled, and that the
 message explains the problem.
 
-- [ ] T007 [US2] Record whether a modifier was written in `src/RollModel.Core/DiceString.cs`, following
+- [X] T007 [US2] Record whether a modifier was written in `src/RollModel.Core/DiceString.cs`, following
   data-model.md `DiceString.HasModifier` and research.md section 1
-- [ ] T008 [US2] Reject invalid multipliers at the end of `Validate` in `src/RollModel.Core/RollValidator.cs`,
+- [X] T008 [US2] Reject invalid multipliers at the end of `Validate` in `src/RollModel.Core/RollValidator.cs`,
   following data-model.md `RollRequest.Multiplier`. Use the messages and order in contracts/multiplier.md under
   "Core" (depends on T001 and T007)
-- [ ] T009 [US2] Add validation tests, with no scripted faces so that any roll fails the test (depends on T005 and
+- [X] T009 [US2] Add validation tests, with no scripted faces so that any roll fails the test (depends on T005 and
   T008):
   - In `tests/RollModel.Tests/Core/MultiplierTests.cs`: 2 and 1000 accepted; -2, 0, 1, and 1001 rejected; `+500`,
     `-1`, `+0`, and `-0` rejected with a multiplier; and `6d6+0` accepted without one
   - In `tests/RollModel.Tests/Cli/MultiplyOptionTests.cs`: `1d10+500 --multiply 25` and a number too large to store,
     each with its exact message on standard error, nothing on standard output, and exit code 2
-- [ ] T010 [P] [US2] Add the two messages to the end of the table in
+- [X] T010 [P] [US2] Add the two messages to the end of the table in
   `specs/001-dice-roller-cli/contracts/core-api.md`
 
 **Checkpoint**: The CLI is safe to use. Stories 1 and 2 together are the smallest useful release.
@@ -111,29 +111,29 @@ message explains the problem.
 **Independent Test**: Make the rolls from Stories 1 and 2 in the app with the same dice values. Check that every total,
 message, and copied result matches the CLI.
 
-- [ ] T011 [US3] Add the rule to `src/RollModel.Desktop/ViewModels/RollForm.cs`, following data-model.md
+- [X] T011 [US3] Add the rule to `src/RollModel.Desktop/ViewModels/RollForm.cs`, following data-model.md
   `RollForm.HasMultiplier` and `RollForm.Multiplier`, and pass it to the request. Describe it in
   `src/RollModel.Desktop/ViewModels/RollDescription.cs`, as in contracts/multiplier.md under "Desktop app" (depends
   on T008)
-- [ ] T012 [P] [US3] Add the multiplier to `src/RollModel.Desktop/ViewModels/DisplayedRepetition.cs`, following
+- [X] T012 [P] [US3] Add the multiplier to `src/RollModel.Desktop/ViewModels/DisplayedRepetition.cs`, following
   data-model.md `DisplayedRepetition.Multiplier` (depends on T001)
-- [ ] T013 [US3] Add the `Multiply` button and the `Multiply by` field to
+- [X] T013 [US3] Add the `Multiply` button and the `Multiply by` field to
   `src/RollModel.Desktop/Views/RollFormView.axaml`, with the names, place, and explanation in contracts/multiplier.md.
   Follow the markup of `Repeat` (depends on T011)
-- [ ] T014 [US3] Show the multiplier after the modifier in both the latest and earlier results in
+- [X] T014 [US3] Show the multiplier after the modifier in both the latest and earlier results in
   `src/RollModel.Desktop/Views/ResultsView.axaml`, hidden when there is none (depends on T012)
-- [ ] T015 [US3] Add the rule to the existing tests that list every rule or message, all in
+- [X] T015 [US3] Add the rule to the existing tests that list every rule or message, all in
   `tests/RollModel.Tests/Desktop/` (depends on T013):
   - `RollFormTests.cs`: the test of every choice, the rules that are off with fields that are not valid, and the
     message for an empty field
   - `RollSessionTests.cs`: both new core messages
   - `RuleScreenTests.cs`: `ToggleEveryRule`, the number of fields, and the summary after a reset
   - `WindowTests.cs`: `FillWindow`
-- [ ] T016 [US3] Create `tests/RollModel.Tests/Desktop/MultiplierScreenTests.cs` with the story's five scenarios. For
+- [X] T016 [US3] Create `tests/RollModel.Tests/Desktop/MultiplierScreenTests.cs` with the story's five scenarios. For
   copying, compare with what `CliApp` prints for the same dice, as text and JSON, as `CopyTests.cs` does. Also check
   that `x10` appears in both the latest and an earlier result, that neither mentions a multiplier for a roll without
   one, and that a modifier of 0 can be multiplied (depends on T013 and T014)
-- [ ] T017 [P] [US3] Add the extra rule, its controls, and the multiplier in results to
+- [X] T017 [P] [US3] Add the extra rule, its controls, and the multiplier in results to
   `specs/003-desktop-ui/contracts/ui.md`. Add the form's fields to `specs/003-desktop-ui/data-model.md`
 
 **Checkpoint**: The app and the CLI accept, reject, and show the same multiplied rolls.
@@ -147,17 +147,17 @@ message, and copied result matches the CLI.
 **Independent Test**: Give an agent only the skill, then only the help. Ask each time for the rolls in the story's
 scenarios.
 
-- [ ] T018 [P] [US4] Complete the help text in `src/RollModel.Cli/DiceCommand.cs`, as in contracts/multiplier.md under
+- [X] T018 [P] [US4] Complete the help text in `src/RollModel.Cli/DiceCommand.cs`, as in contracts/multiplier.md under
   "Help". Leave the paragraph about reroll, minimum, and keep as it is (depends on T004)
-- [ ] T019 [US4] Add `dice 6d6 --multiply 10` to `tests/smoke/examples.txt`, the app's choices for it to
+- [X] T019 [US4] Add `dice 6d6 --multiply 10` to `tests/smoke/examples.txt`, the app's choices for it to
   `tests/RollModel.Tests/Desktop/ParityTests.cs`, and a row for it to "Validate the examples" in
   `specs/001-dice-roller-cli/quickstart.md` (depends on T011 and T018)
-- [ ] T020 [P] [US4] Update the guide, `src/RollModel.Cli/README.md`, as listed in plan.md under "Documents". Include
+- [X] T020 [P] [US4] Update the guide, `src/RollModel.Cli/README.md`, as listed in plan.md under "Documents". Include
   an example with possible output and a correct total, and a distance of 6d6 x 10 feet under "Common rolls". Say that
   the multiplier applies after reroll, minimum, keep, and bonus dice (depends on T008)
-- [ ] T021 [P] [US4] Update the skill, `skills/dice/SKILL.md`, as listed in plan.md under "Documents". Describe only
+- [X] T021 [P] [US4] Update the skill, `skills/dice/SKILL.md`, as listed in plan.md under "Documents". Describe only
   how the option works, not when an agent should roll (depends on T008)
-- [ ] T022 [US4] Run every `--multiply` command in the guide and the skill in Bash and PowerShell. Check that
+- [X] T022 [US4] Run every `--multiply` command in the guide and the skill in Bash and PowerShell. Check that
   `src/RollModel.Cli/README.md`, `skills/dice/SKILL.md`, and `dice --help` agree on the option, its accepted values, the
   reason for refusing a modifier, critical hits, and the JSON field (depends on T018, T020, and T021)
 - [ ] T023 [US4] With the maintainer, run the agent trial (SC-006) in quickstart.md under "Documents and agents". If
@@ -172,9 +172,9 @@ scenarios.
 
 **Purpose**: Prove the whole feature
 
-- [ ] T024 [P] Under `[Unreleased]` in `CHANGELOG.md`, add an `Added` section with the option in both programs and the
+- [X] T024 [P] Under `[Unreleased]` in `CHANGELOG.md`, add an `Added` section with the option in both programs and the
   new JSON field
-- [ ] T025 Run "Build and test" and "Command line" in quickstart.md with the published CLI, and every line of
+- [X] T025 Run "Build and test" and "Command line" in quickstart.md with the published CLI, and every line of
   `tests/smoke/examples.txt` (depends on T001 to T022 and T024)
 - [ ] T026 Follow "Desktop app" in quickstart.md with `src/RollModel.Desktop`, including once with the keyboard alone
   (depends on T025)

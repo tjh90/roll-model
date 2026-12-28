@@ -16,6 +16,7 @@
     <x:String x:Key="MinimumHelp">Raises any die that shows less than a chosen value.</x:String>
     <x:String x:Key="RepeatHelp">Makes the whole roll several times, with separate totals.</x:String>
     <x:String x:Key="LabelHelp">Shown with the result, to tell rolls apart.</x:String>
+    <x:String x:Key="MultiplyHelp">Multiplies the total of the dice. Cannot be used with a modifier.</x:String>
   </UserControl.Resources>
 
   <Grid RowDefinitions="*,Auto" Background="{DynamicResource PanelBrush}">
@@ -163,6 +164,8 @@
                             ToolTip.Tip="{StaticResource RerollHelp}" />
               <ToggleButton Content="Minimum value" IsChecked="{Binding Form.HasMinimum}"
                             ToolTip.Tip="{StaticResource MinimumHelp}" />
+              <ToggleButton Content="Multiply" IsChecked="{Binding Form.HasMultiplier}"
+                            ToolTip.Tip="{StaticResource MultiplyHelp}" />
               <ToggleButton Content="Repeat" IsChecked="{Binding Form.IsRepeating}"
                             ToolTip.Tip="{StaticResource RepeatHelp}" />
               <ToggleButton Content="Label" IsChecked="{Binding Form.HasLabel}"
@@ -256,6 +259,18 @@
                          AutomationProperties.LabeledBy="{Binding #MinimumLabel}" />
               </WrapPanel>
               <TextBlock Classes="note" Text="{StaticResource MinimumHelp}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="rule" IsVisible="{Binding Form.HasMultiplier}">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="Multiply" />
+              <WrapPanel ItemSpacing="8" LineSpacing="4">
+                <TextBlock x:Name="MultiplierLabel" Text="Multiply by" VerticalAlignment="Center" />
+                <TextBox Classes="number" Text="{Binding Form.Multiplier}"
+                         AutomationProperties.LabeledBy="{Binding #MultiplierLabel}" />
+              </WrapPanel>
+              <TextBlock Classes="note" Text="{StaticResource MultiplyHelp}" />
             </StackPanel>
           </Border>
 
