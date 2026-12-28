@@ -44,7 +44,7 @@ Sections, in this order:
 | Text output | Every line and mark | FR-006 |
 | JSON output | Every field, with an example, and that it is always a list | FR-007 |
 | Errors | Exit codes, where messages appear, a rejected command, and rejected combinations | FR-008 |
-| Common D&D rolls | Situation and command | FR-009 |
+| Common rolls | Situation and command, in terms that do not depend on one game | FR-023 of the [added dice specification](../../006-added-dice-rules/spec.md) |
 | Use with an AI agent | Steps for Claude Code, and a note about other agents | FR-012 |
 
 Each option's entry has these parts, in this order:

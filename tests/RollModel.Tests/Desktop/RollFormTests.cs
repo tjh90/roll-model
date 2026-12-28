@@ -122,7 +122,7 @@ public class RollFormTests
                 Keep = new Keep(KeepWhich.Lowest, 5),
                 Reroll = new Reroll(2, 3),
                 Minimum = 3,
-                Add = ["2d8"],
+                Added = new AddedDice(["2d8"]),
                 Subtract = ["1d4"],
                 Times = 4,
                 Label = "Goblin attack",
@@ -164,6 +164,47 @@ public class RollFormTests
     }
 
     [Fact]
+    public void Including_added_dice_is_requested_and_described()
+    {
+        RollForm form = new() { HasMinimum = true, Minimum = "3", IsRepeating = true, IncludeAdded = true };
+        AddRow(form, isSubtracted: false, "1", "8");
+
+        Assert.True(form.CreateRequest().Added.IncludeAdded);
+        Assert.Equal("1d20, add 1d8, minimum 3, include added dice, 6 times", form.Summary);
+    }
+
+    [Fact]
+    public void Added_dice_can_be_included_only_when_a_rule_could_cover_them()
+    {
+        RollForm form = new() { IncludeAdded = true };
+        int announced = 0;
+        form.PropertyChanged += (_, change) =>
+            announced += change.PropertyName == nameof(RollForm.CanIncludeAdded) ? 1 : 0;
+
+        AssertIncluded(false, () => form.HasBonusDice = true);
+        AssertIncluded(true, () => form.HasMinimum = true);
+        AssertIncluded(true, () => form.IsRerolling = true);
+        AssertIncluded(true, () => form.HasMinimum = false);
+        AssertIncluded(false, () => form.IsRerolling = false);
+        AssertIncluded(true, () => form.IsRerolling = true);
+        AssertIncluded(false, () => form.BonusDice[0].IsSubtracted = true);
+        AssertIncluded(true, () => AddRow(form, isSubtracted: false, "1", "6"));
+        AssertIncluded(false, () => form.BonusDice.RemoveAt(1));
+
+        // The choice itself is kept, for when it can apply again.
+        Assert.True(form.IncludeAdded);
+
+        void AssertIncluded(bool expected, Action change)
+        {
+            announced = 0;
+            change();
+            Assert.NotEqual(0, announced);
+            Assert.Equal(expected, form.CanIncludeAdded);
+            Assert.Equal(expected, form.CreateRequest().Added.IncludeAdded);
+        }
+    }
+
+    [Fact]
     public void Rules_that_are_turned_off_are_left_out_even_if_their_fields_are_not_valid()
     {
         RollForm form = new() { KeepCount = "", RerollValue = "", HasRerollLimit = true, RerollLimit = "", Minimum = "", Times = "", Label = "x" };
@@ -200,7 +241,7 @@ public class RollFormTests
         }
 
         Assert.False(form.AddBonusDiceCommand.CanExecute(null));
-        Assert.Equal(10, form.CreateRequest().Add.Count);
+        Assert.Equal(10, form.CreateRequest().Added.Add.Count);
 
         form.BonusDice.RemoveAt(3);
         Assert.True(form.AddBonusDiceCommand.CanExecute(null));

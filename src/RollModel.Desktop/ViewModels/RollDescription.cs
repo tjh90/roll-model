@@ -17,7 +17,7 @@ internal static class RollDescription
             yield return request.Mode == RollMode.Advantage ? "advantage" : "disadvantage";
         }
 
-        foreach (string dice in request.Add)
+        foreach (string dice in request.Added.Add)
         {
             yield return $"add {dice}";
         }
@@ -44,6 +44,11 @@ internal static class RollDescription
         if (request.Minimum is { } minimum)
         {
             yield return $"minimum {minimum}";
+        }
+
+        if (request.Added.IncludeAdded)
+        {
+            yield return "include added dice";
         }
 
         if (request.Times != 1)

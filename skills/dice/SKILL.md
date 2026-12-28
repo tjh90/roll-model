@@ -56,8 +56,9 @@ Dice of another size are added with `--add`.
 | `--keep-highest N` | Counts only the highest N dice | 1 to the number of dice |
 | `--keep-lowest N` | Counts only the lowest N dice | 1 to the number of dice |
 | `--reroll N` | Rerolls each die showing N or lower, once. The new value stands. | 1 to one less than the sides |
-| `--reroll-limit N` | Rerolls at most N dice, lowest first | 1 to 100. Needs `--reroll`. |
+| `--reroll-limit N` | Rerolls at most N dice, furthest below average first | 1 to 100. Needs `--reroll`. |
 | `--min N` | Counts each die below N as N | 1 to the number of sides |
+| `--include-added` | Applies `--reroll` and `--min` to `--add` dice as well | None. Needs `--add`, and `--reroll` or `--min`. |
 | `--add DICE` | Rolls bonus dice and adds them | Such as `1d4`, with no modifier |
 | `--subtract DICE` | Rolls bonus dice and subtracts them | Such as `1d4`, with no modifier |
 | `--times N` | Makes the whole roll N times, with separate results | 1 to 100 |
@@ -76,11 +77,20 @@ These combinations are rejected:
   `--reroll-limit` above 1.
 - `--keep-highest` with `--keep-lowest`.
 - `--reroll-limit` without `--reroll`.
+- `--include-added` without `--add`, without either `--reroll` or `--min`, or with `--advantage` or
+  `--disadvantage`.
 
 ## How rules combine
 
 - The order is always reroll, then minimum, then keep, whatever order the options are in.
-- These rules affect only the main dice, never dice from `--add` or `--subtract`.
+- These rules affect only the main dice, unless `--include-added` applies reroll and minimum to dice from `--add`
+  as well. Keep rules never affect bonus dice, and nothing affects dice from `--subtract`.
+- `--include-added` is for rules that cover every damage die, such as Great Weapon Fighting. Rules that cover only
+  the d20, such as Halfling Luck and Reliable Talent, do not use it, even with Bless or Guidance.
+- With `--include-added`, the smallest main or added die limits the values of `--reroll` and `--min`, and
+  `--reroll-limit` is one limit for all of those dice.
+- Of the dice showing N or lower, a limited reroll takes those with the most to gain: the die's average minus the
+  number it shows. For dice of one size, that is the lowest first. Ties go in the order rolled, main dice first.
 - With advantage or disadvantage, `--reroll` rerolls at most one of the two dice.
 - A natural 20 or natural 1 is flagged when exactly one main d20 is kept and it shows that number. A reroll
   changes what it shows, but `--min` does not.
@@ -100,9 +110,11 @@ These combinations are rejected:
 | Weapon damage | `dice 1d8+4` |
 | The same damage on a critical hit: twice the dice, same modifier | `dice 2d8+4` |
 | Damage with Great Weapon Fighting | `dice 2d6+3 --min 3` |
+| Great Weapon Fighting with an extra 1d8 of damage | `dice 2d6+3 --add 1d8 --min 3 --include-added` |
 | Damage with extra dice of another size | `dice 1d8+4 --add 2d6` |
 | Fireball | `dice 8d6` |
 | Fireball, rerolling up to three low dice with Empowered Spell | `dice 8d6 --reroll 2 --reroll-limit 3` |
+| Ice Storm, rerolling up to three dice with Empowered Spell | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` |
 | Six ability scores | `dice 4d6 --keep-highest 3 --times 6` |
 | Initiative for four goblins | `dice 1d20+2 --times 4 --label 'Goblins'` |
 

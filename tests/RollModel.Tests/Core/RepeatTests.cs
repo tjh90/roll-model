@@ -13,7 +13,7 @@ public class RepeatTests
             {
                 Dice = "2d6+1",
                 Keep = new Keep(KeepWhich.Highest, 1),
-                Add = ["1d4"],
+                Added = new AddedDice(["1d4"]),
                 Times = 3,
             },
             6, 5, 1,

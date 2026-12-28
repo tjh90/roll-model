@@ -11,7 +11,7 @@ public class RollRuleTests
     public void Advantage_and_disadvantage_keep_one_of_two_d20s(RollMode mode, int total)
     {
         RollResult result = RollOne(
-            new RollRequest { Dice = "1d20+5", Mode = mode, Add = ["1d4"] }, 8, 15, 1);
+            new RollRequest { Dice = "1d20+5", Mode = mode, Added = new AddedDice(["1d4"]) }, 8, 15, 1);
 
         Assert.Equal(total, result.Total);
         Assert.Equal([mode == RollMode.Advantage, mode == RollMode.Disadvantage], Dropped(result));
@@ -241,7 +241,7 @@ public class RollRuleTests
         string dice, int mainFace, int bonusFace, Natural? natural) =>
         Assert.Equal(
             natural,
-            RollOne(new RollRequest { Dice = dice, Add = ["1d20"] }, mainFace, bonusFace).Natural);
+            RollOne(new RollRequest { Dice = dice, Added = new AddedDice(["1d20"]) }, mainFace, bonusFace).Natural);
 
     [Fact]
     public void Main_dice_rules_do_not_affect_bonus_dice()
@@ -253,7 +253,7 @@ public class RollRuleTests
                 Keep = new Keep(KeepWhich.Highest, 1),
                 Reroll = new Reroll(1),
                 Minimum = 3,
-                Add = ["2d4", "1d8"],
+                Added = new AddedDice(["2d4", "1d8"]),
                 Subtract = ["1d4"],
             },
             5,

@@ -19,6 +19,7 @@
   <Style Selector="TextBlock.note">
     <Setter Property="FontSize" Value="12" />
     <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="TextBlock.summary">
     <Setter Property="FontSize" Value="16" />

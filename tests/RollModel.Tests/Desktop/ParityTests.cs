@@ -36,6 +36,12 @@ public class ParityTests
             (form.Count, form.Die, form.Modifier) = ("2", "6", "3");
             (form.HasMinimum, form.Minimum) = (true, "3");
         },
+        ["dice 2d6+3 --add 1d8 --min 3 --include-added"] = form =>
+        {
+            (form.Count, form.Die, form.Modifier) = ("2", "6", "3");
+            RollFormTests.AddRow(form, isSubtracted: false, "1", "8");
+            (form.HasMinimum, form.Minimum, form.IncludeAdded) = (true, "3", true);
+        },
         ["dice 1d20+2 --reroll 1"] = form => (form.Modifier, form.IsRerolling) = ("2", true),
         ["dice 3d10+2 --keep-highest 2 --min 2"] = form =>
         {
@@ -48,6 +54,13 @@ public class ParityTests
             (form.Count, form.Die) = ("8", "6");
             (form.IsRerolling, form.RerollValue) = (true, "2");
             (form.HasRerollLimit, form.RerollLimit) = (true, "3");
+        },
+        ["dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added"] = form =>
+        {
+            (form.Count, form.Die) = ("2", "10");
+            RollFormTests.AddRow(form, isSubtracted: false, "4", "6");
+            (form.IsRerolling, form.RerollValue) = (true, "2");
+            (form.HasRerollLimit, form.RerollLimit, form.IncludeAdded) = (true, "3", true);
         },
         ["dice 1d20+5 --json"] = form => form.Modifier = "5",
     };

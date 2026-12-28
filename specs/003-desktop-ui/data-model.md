@@ -21,6 +21,7 @@ What the user has chosen. A number is empty when its field is blank or does not 
 | `IsRerolling`, `RerollValue` | yes or no; whole number or empty | No; 1 |
 | `HasRerollLimit`, `RerollLimit` | yes or no; whole number or empty | No; 1 |
 | `HasMinimum`, `Minimum` | yes or no; whole number or empty | No; 2 |
+| `IncludeAdded` | yes or no | No |
 | `BonusDice` | list of `BonusDiceForm`, at most 10 | Empty |
 | `IsRepeating`, `Times` | yes or no; whole number or empty | No; 6 |
 | `HasLabel`, `Label` | yes or no; text | No; empty |
@@ -36,6 +37,8 @@ What the user has chosen. A number is empty when its field is blank or does not 
 - **Empty fields**: a needed field that is empty stops the roll, with a message naming it. This is the
   only validation in the UI. The core does the rest.
 - **Reroll limit**: can be set only while rerolling is on. Turning rerolling off leaves it out.
+- **Including added dice**: `CanIncludeAdded` is yes while a bonus dice row is set to Add and rerolling or the
+  minimum is on. Otherwise the choice is left out of the request, but kept in case it can apply again.
 - **Bonus dice**: the rule is on while the list has any. Turning it on adds one, and turning it off empties
   the list.
 - **Keep**: the rule is on unless `KeepRule` is All. Turning it on chooses Highest.

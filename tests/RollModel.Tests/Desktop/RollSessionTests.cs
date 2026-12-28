@@ -38,6 +38,38 @@ public class RollSessionTests
     }
 
     [Fact]
+    public void Roll_again_still_includes_added_dice_after_a_reset()
+    {
+        RollSession session = new(new ScriptedDice(5, 1, 6, 2).Roller, NoClipboard);
+        IncludeAddedDice(session.Form);
+        session.RollCommand.Execute(null);
+
+        session.ResetCommand.Execute(null);
+        Assert.False(session.Form.IncludeAdded);
+        session.RollAgainCommand.Execute(session.Latest);
+
+        // The added die counts as 3 both times.
+        Assert.Equal([(2, 9), (1, 8)], Summarize(session));
+        Assert.Equal("1d20, add 1d4, minimum 3, include added dice", session.Results[0].Description);
+    }
+
+    [Fact]
+    public void Including_added_dice_with_advantage_shows_the_shared_message()
+    {
+        RollSession session = new(new ScriptedDice().Roller, NoClipboard);
+        IncludeAddedDice(session.Form);
+        session.Form.Mode = RollMode.Advantage;
+
+        session.RollCommand.Execute(null);
+
+        Assert.Equal(
+            "Advantage and disadvantage cannot be used when the reroll or minimum includes added dice. "
+                + "Roll the added dice separately.",
+            session.Error);
+        Assert.Empty(session.Results);
+    }
+
+    [Fact]
     public void Only_the_newest_100_results_are_listed()
     {
         RollSession session = new(new DiceRoller(), NoClipboard);
@@ -177,6 +209,10 @@ public class RollSessionTests
             "The label must be 1 to 200 characters on one line, without control characters.",
             form => (form.HasLabel, form.Label) = (true, "Two\nlines"));
     }
+
+    /// <summary>Chooses 1d20 and an added 1d4, with a minimum of 3 on both.</summary>
+    private static void IncludeAddedDice(RollForm form) =>
+        (form.HasBonusDice, form.HasMinimum, form.Minimum, form.IncludeAdded) = (true, true, "3", true);
 
     private static void AssertRejected(string message, Action<RollForm> change)
     {

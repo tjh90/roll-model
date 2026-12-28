@@ -16,7 +16,7 @@ public class ValidationTests
         string message = $"'{bonus}' is not a valid bonus dice group. "
             + "Use a form such as 1d4, without a modifier.";
 
-        AssertRejected(message, new RollRequest { Dice = "1d20", Add = [bonus] });
+        AssertRejected(message, new RollRequest { Dice = "1d20", Added = new AddedDice([bonus]) });
         AssertRejected(message, new RollRequest { Dice = "1d20", Subtract = [bonus] });
     }
 
@@ -25,7 +25,7 @@ public class ValidationTests
     {
         AssertRejected(
             "The number of dice in '101d4' must be from 1 to 100.",
-            new RollRequest { Dice = "1d20", Add = ["101d4"] });
+            new RollRequest { Dice = "1d20", Added = new AddedDice(["101d4"]) });
         AssertRejected(
             "The number of sides in '1d101' must be from 2 to 100.",
             new RollRequest { Dice = "1d20", Subtract = ["1d101"] });
@@ -36,10 +36,10 @@ public class ValidationTests
     {
         string[] five = ["1d4", "1d4", "1d4", "1d4", "1d4"];
 
-        AssertAccepted(new RollRequest { Dice = "1d20", Add = five, Subtract = five });
+        AssertAccepted(new RollRequest { Dice = "1d20", Added = new AddedDice(five), Subtract = five });
         AssertRejected(
             "A roll can have at most 10 bonus dice groups, but 11 were given.",
-            new RollRequest { Dice = "1d20", Add = [.. five, "1d4"], Subtract = five });
+            new RollRequest { Dice = "1d20", Added = new AddedDice([.. five, "1d4"]), Subtract = five });
     }
 
     [Theory]

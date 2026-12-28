@@ -45,6 +45,7 @@ so a rule in use is never hidden.
 |------------|----------|------|
 | Bonus dice | A row each: Add or Subtract, number of dice, sides, and Remove. Starts with one row. | `Bonus dice 1`, and so on |
 | | Button, unavailable once there are 10 rows | `Add bonus dice` |
+| | Checkbox, shown only while a row is set to Add and `Reroll low dice` or `Minimum value` is on | `Apply reroll and minimum to added dice` |
 | Keep some dice | Radio buttons: Highest, Lowest | `Keep` |
 | | Number | `Dice to keep` |
 | Reroll low dice | Number | `Reroll this value or lower` |
@@ -56,7 +57,8 @@ so a rule in use is never hidden.
 - Focus starts on `Roll`, so Enter or Space rolls as soon as the app opens.
 - Every rule has one sentence of explanation, shown with its controls. For an extra rule, it is also the
   button's tooltip, so that it can be read before turning the rule on.
-- `Your roll` shows the notation, then each rule in use, such as `1d20+5, advantage, add 1d4`. While a number is
+- `Your roll` shows the notation, then each rule in use, such as `1d20+5, advantage, add 1d4`. It
+  ends the reroll and minimum with `include added dice` if they cover those. While a number is
   missing, it shows the message that rolling would give.
 - Removing a bonus dice row moves focus to the next row, or to `Add bonus dice` if there is none. Removing
   the only row turns the rule off and moves focus to its button.

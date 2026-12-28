@@ -39,16 +39,25 @@ public sealed class DiceRoller
 
     private RollResult RollOnce(ValidRoll roll)
     {
-        DieResult[] main = RollMain(roll);
-        DieResult[] added = RollBonus(roll.Added);
-        DieResult[] subtracted = RollBonus(roll.Subtracted);
+        RollRequest request = roll.Request;
+        int mainCount = request.Mode == RollMode.Normal ? roll.Main.Count : 2;
+        int[] mainSides = [.. Enumerable.Repeat(roll.Main.Sides, mainCount)];
+
+        bool includeAdded = request.Added.IncludeAdded;
+
+        // The reroll limit is shared by every die that the rules apply to, so those are rolled together.
+        DieResult[] pool = RollWithRules(
+            includeAdded ? [.. mainSides, .. GetSides(roll.Added)] : mainSides, request);
+        DieResult[] main = ApplyKeep(pool[..mainCount], request);
+        DieResult[] added = includeAdded ? pool[mainCount..] : RollPlain(roll.Added);
+        DieResult[] subtracted = RollPlain(roll.Subtracted);
         int total = main.Where(die => !die.Dropped).Sum(die => die.Final)
             + added.Sum(die => die.Final)
             - subtracted.Sum(die => die.Final)
             + roll.Main.Modifier;
 
         return new RollResult(
-            roll.Request.Label,
+            request.Label,
             total,
             roll.Main.Modifier,
             FindNatural(main),
@@ -57,61 +66,50 @@ public sealed class DiceRoller
             subtracted);
     }
 
-    private DieResult[] RollMain(ValidRoll roll)
+    /// <summary>Rolls one die for each number of sides, then applies the reroll and minimum.</summary>
+    private DieResult[] RollWithRules(int[] sides, RollRequest request)
     {
-        RollRequest request = roll.Request;
-        int sides = roll.Main.Sides;
-        int count = request.Mode == RollMode.Normal ? roll.Main.Count : 2;
-        Keep? keep = request.Mode switch
-        {
-            RollMode.Advantage => new Keep(KeepWhich.Highest, 1),
-            RollMode.Disadvantage => new Keep(KeepWhich.Lowest, 1),
-            _ => request.Keep,
-        };
-
-        int[] originals = RollFaces(count, sides);
+        int[] originals = [.. sides.Select(_rollDie)];
         int[] faces = [.. originals];
         HashSet<int> rerolled = [];
-        foreach (int index in FindRerolls(originals, request))
+        foreach (int index in FindRerolls(sides, originals, request))
         {
-            faces[index] = _rollDie(sides);
+            faces[index] = _rollDie(sides[index]);
             rerolled.Add(index);
         }
-
-        HashSet<int> kept = FindKept(faces, keep);
 
         return [.. faces.Select((face, index) =>
         {
             int final = Math.Max(face, request.Minimum ?? face);
             return new DieResult(
-                sides,
+                sides[index],
                 originals[index],
                 face,
                 final,
                 Rerolled: rerolled.Contains(index),
                 Raised: final > face,
-                Dropped: !kept.Contains(index));
+                Dropped: false);
         })];
     }
 
-    private DieResult[] RollBonus(IEnumerable<DiceString> groups) =>
-        [.. groups.SelectMany(group => RollFaces(group.Count, group.Sides)
-            .Select(face => new DieResult(
-                group.Sides, face, face, face, Rerolled: false, Raised: false, Dropped: false)))];
-
-    private int[] RollFaces(int count, int sides)
-    {
-        int[] faces = new int[count];
-        for (int index = 0; index < count; index++)
+    /// <summary>Rolls dice that no rule applies to.</summary>
+    private DieResult[] RollPlain(IEnumerable<DiceString> groups) =>
+        [.. GetSides(groups).Select(sides =>
         {
-            faces[index] = _rollDie(sides);
-        }
+            int face = _rollDie(sides);
+            return new DieResult(
+                sides, face, face, face, Rerolled: false, Raised: false, Dropped: false);
+        })];
 
-        return faces;
-    }
+    /// <summary>The number of sides of each die, in the order rolled.</summary>
+    private static IEnumerable<int> GetSides(IEnumerable<DiceString> groups) =>
+        groups.SelectMany(group => Enumerable.Repeat(group.Sides, group.Count));
 
-    /// <summary>Finds dice to reroll, lowest first. Equal dice stay in the order rolled.</summary>
-    private static int[] FindRerolls(int[] faces, RollRequest request)
+    /// <summary>
+    /// Finds dice to reroll, greatest expected gain first. The gain is a die's average, less the face
+    /// it shows. Equal gains stay in the order rolled.
+    /// </summary>
+    private static int[] FindRerolls(int[] sides, int[] faces, RollRequest request)
     {
         if (request.Reroll is not { } reroll)
         {
@@ -119,10 +117,25 @@ public sealed class DiceRoller
         }
 
         int limit = request.Mode == RollMode.Normal ? reroll.Limit ?? faces.Length : 1;
+
+        // Doubling the gain keeps it a whole number, because an average can end in a half.
         return [.. Enumerable.Range(0, faces.Length)
             .Where(index => faces[index] <= reroll.Value)
-            .OrderBy(index => faces[index])
+            .OrderByDescending(index => sides[index] + 1 - (2 * faces[index]))
             .Take(limit)];
+    }
+
+    private static DieResult[] ApplyKeep(DieResult[] dice, RollRequest request)
+    {
+        Keep? keep = request.Mode switch
+        {
+            RollMode.Advantage => new Keep(KeepWhich.Highest, 1),
+            RollMode.Disadvantage => new Keep(KeepWhich.Lowest, 1),
+            _ => request.Keep,
+        };
+
+        HashSet<int> kept = FindKept([.. dice.Select(die => die.Face)], keep);
+        return [.. dice.Select((die, index) => die with { Dropped = !kept.Contains(index) })];
     }
 
     /// <summary>

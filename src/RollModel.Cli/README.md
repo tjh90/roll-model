@@ -1,7 +1,7 @@
 # dice
 
-`dice` rolls dice for D&D 2024 from the command line. It applies rules such as advantage, Bless, and Great
-Weapon Fighting for you, and shows every die behind the total. It works offline on Windows and Linux.
+`dice` rolls dice for tabletop games from the command line. It applies rules such as advantage, bonus dice, and
+rerolls for you, and shows every die behind the total. It works offline on Windows and Linux.
 
 ## Contents
 
@@ -11,7 +11,8 @@ Weapon Fighting for you, and shows every die behind the total. It works offline 
 - [Options](#options)
   - Choose which dice count: [`--advantage`](#--advantage), [`--disadvantage`](#--disadvantage),
     [`--keep-highest`](#--keep-highest-n), [`--keep-lowest`](#--keep-lowest-n)
-  - Change low dice: [`--reroll`](#--reroll-n), [`--reroll-limit`](#--reroll-limit-n), [`--min`](#--min-n)
+  - Change low dice: [`--reroll`](#--reroll-n), [`--reroll-limit`](#--reroll-limit-n), [`--min`](#--min-n),
+    [`--include-added`](#--include-added)
   - Bonus dice: [`--add`](#--add-dice), [`--subtract`](#--subtract-dice)
   - Repeat and label: [`--times`](#--times-n), [`--label`](#--label-text)
   - Output and information: [`--json`](#--json), [`--help`](#--help), [`--version`](#--version)
@@ -19,7 +20,7 @@ Weapon Fighting for you, and shows every die behind the total. It works offline 
 - [Text output](#text-output)
 - [JSON output](#json-output)
 - [Errors](#errors)
-- [Common D&D rolls](#common-dd-rolls)
+- [Common rolls](#common-rolls)
 - [Use with an AI agent](#use-with-an-ai-agent)
 
 ## Install
@@ -138,8 +139,8 @@ Rolls two d20s and keeps the highest.
 
 - **Accepted values**: none.
 - **Needs**: a single d20, such as `1d20+5`. The second die is rolled for you.
-- **Cannot be used with**: `--disadvantage`, `--keep-highest`, or `--keep-lowest`. Advantage and disadvantage
-  cancel out, so if you have both, make a plain roll.
+- **Cannot be used with**: `--disadvantage`, `--keep-highest`, `--keep-lowest`, or `--include-added`. Advantage
+  and disadvantage cancel out, so if you have both, make a plain roll.
 
 ```text
 dice 1d20+5 --advantage
@@ -157,7 +158,7 @@ Rolls two d20s and keeps the lowest.
 
 - **Accepted values**: none.
 - **Needs**: a single d20, such as `1d20+2`. The second die is rolled for you.
-- **Cannot be used with**: `--advantage`, `--keep-highest`, or `--keep-lowest`.
+- **Cannot be used with**: `--advantage`, `--keep-highest`, `--keep-lowest`, or `--include-added`.
 
 ```text
 dice 1d20+2 --disadvantage
@@ -207,7 +208,8 @@ Total: 18
 
 Rerolls each die that shows N or lower, once. The new value stands, even if it is lower.
 
-- **Accepted values**: 1 to one less than the number of sides.
+- **Accepted values**: 1 to one less than the number of sides. With
+  [`--include-added`](#--include-added), the smallest die sets the limit.
 - **With advantage or disadvantage**: at most one of the two dice is rerolled.
 
 ```text
@@ -222,7 +224,8 @@ Total: 15
 
 ### `--reroll-limit N`
 
-Rerolls at most N dice. If more qualify, the lowest are rerolled first.
+Rerolls at most N dice. If more qualify, those furthest below their average are rerolled first. For dice of one
+size, those are the lowest.
 
 - **Accepted values**: 1 to 100, or only 1 with advantage or disadvantage.
 - **Needs**: `--reroll`.
@@ -243,7 +246,8 @@ Total: 33
 
 Counts each die that shows less than N as N.
 
-- **Accepted values**: 1 to the number of sides.
+- **Accepted values**: 1 to the number of sides. With [`--include-added`](#--include-added), the smallest die sets
+  the limit.
 
 ```text
 dice 2d6+3 --min 3
@@ -254,6 +258,45 @@ Total: 12
   Main: d6 [1, raised to 3] d6 [6]
   Modifier: +3
 ```
+
+### `--include-added`
+
+Applies `--reroll` and `--min` to the dice from `--add` as well. Use it for rules that cover every die in the roll,
+such as counting any 1 or 2 on a damage die as a 3. Leave it out for rules that cover only the main dice, such as
+rerolling a 1 on a d20, so that bonus dice are not changed.
+
+- **Accepted values**: none.
+- **Needs**: at least one `--add`, and `--reroll` or `--min` or both.
+- **Cannot be used with**: `--advantage` or `--disadvantage`.
+- **Does not change**: dice from `--subtract`, or how `--keep-highest` and `--keep-lowest` work.
+
+```text
+dice 2d6+3 --add 1d8 --min 3 --include-added
+```
+
+```text
+Total: 15
+  Main: d6 [5] d6 [4]
+  Added: d8 [2, raised to 3]
+  Modifier: +3
+```
+
+`--reroll-limit` is then one limit for all the dice. Those furthest below their average are rerolled first, because
+they have the most to gain. A d10 averages 5.5 and a d6 averages 3.5, so here the d10 showing 2 is rerolled before
+any d6:
+
+```text
+dice 2d10 --add 4d6 --reroll 2 --reroll-limit 2 --include-added
+```
+
+```text
+Total: 27
+  Main: d10 [2, rerolled to 7] d10 [6]
+  Added: d6 [5] d6 [2] d6 [1, rerolled to 6] d6 [1]
+  Modifier: +0
+```
+
+If dice are equally far below their average, they are rerolled in the order rolled, starting with the main dice.
 
 ### `--add DICE`
 
@@ -392,8 +435,9 @@ Rules apply in this order, whatever order you type them in:
 2. **Raise** dice to the minimum, with `--min`.
 3. **Keep** the highest or lowest dice, with a keep option, advantage, or disadvantage.
 
-They affect only the main dice, never the dice from `--add` or `--subtract`. The bonus dice and the modifier
-are then applied to the total.
+They affect only the main dice, unless [`--include-added`](#--include-added) applies the first two to the dice from
+`--add` as well. Nothing changes the dice from `--subtract`. The bonus dice and the modifier are then applied to the
+total.
 
 For example, this rerolls 1s, counts anything below 3 as 3, keeps the best three dice, and adds a d4:
 
@@ -574,27 +618,31 @@ These combinations are rejected:
 | `--advantage` or `--disadvantage` with a `--reroll-limit` above 1 | Leave out the limit, or use 1 |
 | `--keep-highest` with `--keep-lowest` | Choose one |
 | `--reroll-limit` without `--reroll` | Add `--reroll` |
+| `--include-added` without `--reroll` or `--min` | Add one of them, or leave out `--include-added` |
+| `--include-added` without `--add` | Leave out `--include-added` |
+| `--include-added` with `--advantage` or `--disadvantage` | Roll the added dice separately |
 
-## Common D&D rolls
+## Common rolls
 
-Change the modifiers and dice to match your character.
+Change the modifiers and dice to match your game.
 
 | Roll | Command |
 |------|---------|
-| Attack, saving throw, or ability check | `dice 1d20+5` |
+| A d20 with a modifier | `dice 1d20+5` |
 | With advantage | `dice 1d20+5 --advantage` |
 | With disadvantage | `dice 1d20+5 --disadvantage` |
-| Attack or saving throw with Bless | `dice 1d20+5 --add 1d4` |
-| Attack or saving throw under Bane | `dice 1d20+3 --subtract 1d4` |
-| Attack with advantage and Bless | `dice 1d20+5 --advantage --add 1d4` |
-| Halfling Luck | `dice 1d20+2 --reroll 1` |
+| With a bonus die | `dice 1d20+5 --add 1d4` |
+| With a penalty die | `dice 1d20+3 --subtract 1d4` |
+| With advantage and a bonus die | `dice 1d20+5 --advantage --add 1d4` |
+| Rerolling a 1 | `dice 1d20+2 --reroll 1` |
 | Weapon damage | `dice 1d8+4` |
-| The same damage on a critical hit | `dice 2d8+4` |
-| Damage with Great Weapon Fighting | `dice 2d6+3 --min 3` |
-| Longsword damage with an extra 2d6 of fire | `dice 1d8+4 --add 2d6` |
-| Fireball | `dice 8d6` |
-| Fireball, rerolling up to three low dice with Empowered Spell | `dice 8d6 --reroll 2 --reroll-limit 3` |
-| Six ability scores | `dice 4d6 --keep-highest 3 --times 6 --label 'Ability scores'` |
+| The same damage on a critical hit that doubles the dice | `dice 2d8+4` |
+| Damage with extra dice of another size | `dice 1d8+4 --add 2d6` |
+| Damage, counting any 1 or 2 as a 3 | `dice 2d6+3 --min 3` |
+| The same, with an extra 1d8 that follows the same rule | `dice 2d6+3 --add 1d8 --min 3 --include-added` |
+| Damage, rerolling up to three dice that show 1 or 2 | `dice 8d6 --reroll 2 --reroll-limit 3` |
+| The same, with dice of two sizes | `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` |
+| The best three of four dice, six times | `dice 4d6 --keep-highest 3 --times 6 --label 'Ability scores'` |
 
 There is no option for critical hits. Double the number of dice instead, and leave the modifier as it is.
 

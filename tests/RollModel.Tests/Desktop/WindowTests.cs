@@ -93,6 +93,22 @@ public class WindowTests
                 });
         });
 
+    [Theory]
+    [InlineData(400)]
+    [InlineData(1920)]
+    public Task Explanations_are_not_cut_off(int width) =>
+        HeadlessApp.Run(new DiceRoller(), window =>
+        {
+            window.Width = width;
+            FillWindow(window);
+            window.Find<CheckBox>("Apply reroll and minimum to added dice");
+
+            Assert.All(
+                window.Visible<TextBlock>().Where(text => text.Classes.Contains("note")),
+                text => Assert.True(
+                    text.TextLayout.Width <= text.Bounds.Width + 1, $"'{text.Text}' is cut off."));
+        });
+
     [Fact]
     public Task Roll_stays_in_view_in_a_wide_window_and_can_be_scrolled_to_in_a_narrow_one() =>
         HeadlessApp.Run(new DiceRoller(), window =>

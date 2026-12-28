@@ -10,6 +10,7 @@
   <!-- Each explanation appears with its rule's controls, and as a tooltip on the button that turns it on. -->
   <UserControl.Resources>
     <x:String x:Key="BonusDiceHelp">Adds or subtracts other dice, such as 1d4 for Bless or Bane.</x:String>
+    <x:String x:Key="IncludeAddedHelp">Use this for rules that cover every damage die, such as Great Weapon Fighting, but not with Bless or Guidance.</x:String>
     <x:String x:Key="KeepHelp">Counts only the highest or lowest dice.</x:String>
     <x:String x:Key="RerollHelp">Rolls low dice once more and uses the new value.</x:String>
     <x:String x:Key="MinimumHelp">Raises any die that shows less than a chosen value.</x:String>
@@ -199,6 +200,10 @@
               <Button x:Name="AddBonusDiceButton" Classes="link" Margin="-9,0,0,0" Content="Add bonus dice"
                       Command="{Binding Form.AddBonusDiceCommand}" Click="OnAddBonusDiceClick" />
               <TextBlock Classes="note" Text="{StaticResource BonusDiceHelp}" />
+              <StackPanel Spacing="6" IsVisible="{Binding Form.CanIncludeAdded}">
+                <CheckBox Content="Apply reroll and minimum to added dice" IsChecked="{Binding Form.IncludeAdded}" />
+                <TextBlock Classes="note" Text="{StaticResource IncludeAddedHelp}" />
+              </StackPanel>
             </StackPanel>
           </Border>
 

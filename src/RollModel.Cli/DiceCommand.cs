@@ -13,8 +13,8 @@ internal sealed class DiceCommand : RootCommand
         Rolls dice for D&D.
 
         Rules apply in this order: reroll, then minimum, then keep. They affect only
-        the main dice, never dice from --add or --subtract. A natural 20 or natural 1
-        is flagged when exactly one d20 is kept.
+        the main dice, unless --include-added applies reroll and minimum to --add dice
+        as well. A natural 20 or natural 1 is flagged when exactly one d20 is kept.
 
         Results show each die as [first face, changes]. With --json, the output is an
         array with one object per repetition, holding label, total, modifier, natural
@@ -32,12 +32,16 @@ internal sealed class DiceCommand : RootCommand
             dice 4d6 --keep-highest 3 --times 6 --label "Ability scores"
           Damage with Great Weapon Fighting:
             dice 2d6+3 --min 3
+          Great Weapon Fighting with extra damage dice:
+            dice 2d6+3 --add 1d8 --min 3 --include-added
           Ability check with Halfling Luck:
             dice 1d20+2 --reroll 1
           Best two of three dice, counting 1s as 2s:
             dice 3d10+2 --keep-highest 2 --min 2
           Fireball, rerolling up to three low dice with Empowered Spell:
             dice 8d6 --reroll 2 --reroll-limit 3
+          Ice Storm, rerolling up to three dice with Empowered Spell:
+            dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added
           Any roll as JSON:
             dice 1d20+5 --json
           For a critical hit, double the number of dice, such as 4d6+3 for 2d6+3.
@@ -64,10 +68,13 @@ internal sealed class DiceCommand : RootCommand
         WholeNumber("--reroll", "Reroll dice showing N or lower, once each.");
 
     private readonly Option<int?> _rerollLimit =
-        WholeNumber("--reroll-limit", "Reroll at most N dice, lowest first. Needs --reroll.");
+        WholeNumber("--reroll-limit", "Reroll at most N dice, furthest below average first. Needs --reroll.");
 
     private readonly Option<int?> _minimum =
         WholeNumber("--min", "Count dice below N as N.");
+
+    private readonly Option<bool> _includeAdded =
+        Flag("--include-added", "Apply the reroll and minimum to added dice as well.");
 
     private readonly Option<string[]> _add =
         BonusDice("--add", "Add bonus dice, such as 1d4. Can be repeated.");
@@ -98,6 +105,7 @@ internal sealed class DiceCommand : RootCommand
         Add(_reroll);
         Add(_rerollLimit);
         Add(_minimum);
+        Add(_includeAdded);
         Add(_add);
         Add(_subtract);
         Add(_times);
@@ -142,7 +150,7 @@ internal sealed class DiceCommand : RootCommand
             ? new Reroll(value, parsed.GetValue(_rerollLimit))
             : null,
         Minimum = parsed.GetValue(_minimum),
-        Add = parsed.GetValue(_add) ?? [],
+        Added = new AddedDice(parsed.GetValue(_add) ?? [], parsed.GetValue(_includeAdded)),
         Subtract = parsed.GetValue(_subtract) ?? [],
         Times = parsed.GetValue(_times) ?? 1,
         Label = parsed.GetValue(_label),

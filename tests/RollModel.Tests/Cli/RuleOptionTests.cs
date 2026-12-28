@@ -55,6 +55,24 @@ public class RuleOptionTests
         [2, 1, 6],
         "2d6", "--reroll", "2", "--reroll-limit", "1");
 
+    [Fact]
+    public void Minimum_that_includes_added_dice() => AssertPrints(
+        "Total: 14\n"
+            + "  Main: d6 [1, raised to 3] d6 [5]\n"
+            + "  Added: d8 [2, raised to 3]\n"
+            + "  Modifier: +3\n",
+        [1, 5, 2],
+        "2d6+3", "--add", "1d8", "--min", "3", "--include-added");
+
+    [Fact]
+    public void Limited_reroll_that_includes_added_dice() => AssertPrints(
+        "Total: 27\n"
+            + "  Main: d10 [2, rerolled to 8] d10 [9]\n"
+            + "  Added: d6 [1] d6 [2] d6 [2] d6 [5]\n"
+            + "  Modifier: +0\n",
+        [2, 9, 1, 2, 2, 5, 8],
+        "2d10", "--add", "4d6", "--reroll", "2", "--reroll-limit", "1", "--include-added");
+
     [Theory]
     [InlineData(
         "Advantage and disadvantage cancel out. Roll a plain 1d20 instead.",
@@ -63,6 +81,12 @@ public class RuleOptionTests
         "Use either --keep-highest or --keep-lowest, not both.",
         "--keep-highest", "1", "--keep-lowest", "1")]
     [InlineData("--reroll-limit needs --reroll.", "--reroll-limit", "1")]
+    [InlineData(
+        "The minimum for a d4 must be from 1 to 4.",
+        "--add", "1d4", "--min", "5", "--include-added")]
+    [InlineData(
+        "This roll has no added dice to include in the reroll or minimum.",
+        "--min", "5", "--include-added")]
     public void Conflicting_options_are_rejected(string message, params string[] options) =>
         AssertRejected(message, options);
 
@@ -70,6 +94,7 @@ public class RuleOptionTests
     [InlineData("--advantage", "--advantage", "--advantage")]
     [InlineData("--disadvantage", "--disadvantage", "--disadvantage")]
     [InlineData("--min", "--min", "1", "--min", "2")]
+    [InlineData("--include-added", "--include-added", "--include-added")]
     [InlineData("--keep-highest", "--keep-highest", "1", "--keep-highest", "1")]
     public void Repeated_options_are_rejected(string name, params string[] options) =>
         AssertRejected($"{name} can be given only once.", options);
@@ -98,6 +123,10 @@ public class RuleOptionTests
     [Fact]
     public void Flags_do_not_take_a_value() =>
         AssertRejected("Unrecognized command or argument 'false'.", "--advantage", "false");
+
+    [Fact]
+    public void Include_added_does_not_take_a_value() =>
+        AssertRejected("Unrecognized command or argument 'false'.", "--include-added", "false");
 
     [Fact]
     public void Each_bonus_option_takes_one_group() =>

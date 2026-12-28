@@ -138,6 +138,39 @@ public class RuleScreenTests
         });
 
     [Fact]
+    public Task A_minimum_can_include_added_dice() =>
+        HeadlessApp.Run(new ScriptedDice(1, 5, 2).Roller, window =>
+        {
+            const string name = "Apply reroll and minimum to added dice";
+            window.Type("Number of dice", "2");
+            window.Choose(window.Find<RadioButton>("d6"));
+            window.Type("Modifier", "3");
+            window.Choose(window.Find<ToggleButton>("Bonus dice"));
+            window.Type("Bonus dice 1, sides", "8");
+            Assert.Empty(window.FindAll<CheckBox>(name));
+
+            window.Choose(window.Find<ToggleButton>("Minimum value"));
+            window.Type("Count lower dice as", "3");
+            window.Find<TextBlock>("2d6+3, add 1d8, minimum 3");
+            window.Choose(window.Find<CheckBox>(name));
+            window.Find<TextBlock>("2d6+3, add 1d8, minimum 3, include added dice");
+
+            window.Choose(window.Find<Button>("Roll"));
+            Assert.Equal(["1 raised to 3", "5", "2 raised to 3"], window.LatestDice());
+            Assert.Equal(["14"], window.Totals());
+
+            // A value that is too high for the smallest die is explained, and nothing is rolled.
+            window.Type("Bonus dice 1, sides", "4");
+            window.Type("Count lower dice as", "5");
+            window.Choose(window.Find<Button>("Roll"));
+            window.Find<TextBlock>("The minimum for a d4 must be from 1 to 4.");
+            Assert.Equal(["14"], window.Totals());
+
+            window.Choose(window.Find<RadioButton>("Subtract bonus dice 1"));
+            Assert.Empty(window.FindAll<CheckBox>(name));
+        });
+
+    [Fact]
     public Task Resetting_restores_every_control() =>
         HeadlessApp.Run(new ScriptedDice().Roller, window =>
         {

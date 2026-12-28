@@ -1,6 +1,6 @@
 # Roll Model
 
-A dice roller for D&D 2024. It has a desktop app, and a command-line tool, `dice`, that is easy for both
+A dice roller for tabletop games. It has a desktop app, and a command-line tool, `dice`, that is easy for both
 people and AI agents to use. They share the same rolling rules.
 
 ## Example
