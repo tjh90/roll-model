@@ -12,7 +12,7 @@ internal static class RollValidator
     public static ValidRoll Validate(RollRequest request)
     {
         DiceString main = DiceString.ParseRoll(request.Dice);
-        DiceString[] added = [.. request.Add.Select(DiceString.ParseBonus)];
+        DiceString[] added = [.. request.Added.Add.Select(DiceString.ParseBonus)];
         DiceString[] subtracted = [.. request.Subtract.Select(DiceString.ParseBonus)];
 
         int bonusGroups = added.Length + subtracted.Length;
@@ -22,10 +22,16 @@ internal static class RollValidator
 
         ValidateMode(request, main);
         ValidateKeep(request.Keep, main);
-        ValidateReroll(request, main);
+        ValidateIncludeAdded(request);
+
+        // A value that suits the smallest die suits every larger one.
+        int sides = request.Added.IncludeAdded
+            ? Math.Min(main.Sides, added.Min(group => group.Sides))
+            : main.Sides;
+        ValidateReroll(request, sides);
         Require(
-            request.Minimum is null || IsBetween(request.Minimum.Value, 1, main.Sides),
-            $"The minimum for a d{main.Sides} must be from 1 to {main.Sides}.");
+            request.Minimum is null || IsBetween(request.Minimum.Value, 1, sides),
+            $"The minimum for a d{sides} must be from 1 to {sides}.");
         Require(
             IsBetween(request.Times, 1, MaxTimes),
             $"The number of repetitions must be from 1 to {MaxTimes}.");
@@ -59,7 +65,26 @@ internal static class RollValidator
             keep is null || IsBetween(keep.Count, 1, main.Count),
             $"The number of dice to keep must be from 1 to {main.Count}, the number of dice rolled.");
 
-    private static void ValidateReroll(RollRequest request, DiceString main)
+    private static void ValidateIncludeAdded(RollRequest request)
+    {
+        if (!request.Added.IncludeAdded)
+        {
+            return;
+        }
+
+        Require(
+            request.Reroll is not null || request.Minimum is not null,
+            "Added dice can be included only in a reroll or a minimum, and this roll has neither.");
+        Require(
+            request.Added.Add.Count > 0,
+            "This roll has no added dice to include in the reroll or minimum.");
+        Require(
+            request.Mode == RollMode.Normal,
+            "Advantage and disadvantage cannot be used when the reroll or minimum includes added "
+                + "dice. Roll the added dice separately.");
+    }
+
+    private static void ValidateReroll(RollRequest request, int sides)
     {
         if (request.Reroll is not { } reroll)
         {
@@ -67,8 +92,8 @@ internal static class RollValidator
         }
 
         Require(
-            IsBetween(reroll.Value, 1, main.Sides - 1),
-            $"The reroll value for a d{main.Sides} must be from 1 to {main.Sides - 1}.");
+            IsBetween(reroll.Value, 1, sides - 1),
+            $"The reroll value for a d{sides} must be from 1 to {sides - 1}.");
         Require(
             reroll.Limit is null || IsBetween(reroll.Limit.Value, 1, MaxRerollLimit),
             $"The reroll limit must be from 1 to {MaxRerollLimit}.");

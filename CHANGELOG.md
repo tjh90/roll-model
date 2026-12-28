@@ -7,6 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Apply a reroll or minimum to added dice as well as the main dice, such as counting every 1 or 2 as a 3 when the
+  dice have different sizes. Use `--include-added` in `dice`, or **Apply reroll and minimum to added dice** in the
+  desktop app. It is off unless you choose it, so existing rolls do not change.
+
 ### Changed
 
 - Building from source now uses the Release configuration by default. To use Debug instead, add `-c Debug`.
@@ -36,7 +42,7 @@ changed in a breaking way.
 
 - Roll dice from the command line on Windows and Linux, such as `dice 1d20+5`.
 - Roll a d20 with `--advantage` or `--disadvantage`.
-- Add or subtract bonus dice, such as Bless or Bane, with `--add` and `--subtract`.
+- Add or subtract bonus dice with `--add` and `--subtract`.
 - Keep only some of the dice with `--keep-highest` or `--keep-lowest`.
 - Reroll low dice once with `--reroll`, and limit how many with `--reroll-limit`.
 - Raise low dice to a minimum with `--min`.

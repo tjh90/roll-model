@@ -46,9 +46,11 @@ Output formats are defined in [contracts/cli.md](./contracts/cli.md).
 | `dice 1d20+3 --subtract 1d4` | One d20, and a d4 taken from the total |
 | `dice 4d6 --keep-highest 3 --times 6 --label "Ability scores"` | Six results, each with one of four dice dropped |
 | `dice 2d6+3 --min 3` | No die counts as less than 3 |
+| `dice 2d6+3 --add 1d8 --min 3 --include-added` | No die counts as less than 3, including the d8 |
 | `dice 1d20+2 --reroll 1` | Any 1 is rerolled once |
 | `dice 3d10+2 --keep-highest 2 --min 2` | Three dice with one dropped, and none counting as less than 2 |
 | `dice 8d6 --reroll 2 --reroll-limit 3` | At most three dice rerolled |
+| `dice 2d10 --add 4d6 --reroll 2 --reroll-limit 3 --include-added` | At most three dice rerolled, counting both sizes |
 | `dice 1d20+5 --json` | One line holding an array of one object |
 
 ## Validate errors

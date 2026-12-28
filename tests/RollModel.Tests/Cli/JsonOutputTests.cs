@@ -41,6 +41,17 @@ public class JsonOutputTests
         "--add", "1d4", "--subtract", "1d6", "--label", "Goblin attack");
 
     [Fact]
+    public void Added_dice_show_their_changes() => AssertPrints(
+        """[{"label":null,"total":7,"modifier":0,"natural":null,"main":["""
+            + PlainD6
+            + """],"added":["""
+            + """{"sides":8,"original":1,"face":2,"final":3"""
+            + ""","rerolled":true,"raised":true,"dropped":false}"""
+            + """],"subtracted":[]}]""",
+        [4, 1, 2],
+        "1d6", "--add", "1d8", "--reroll", "1", "--min", "3", "--include-added");
+
+    [Fact]
     public void Repeated_rolls_have_the_same_structure()
     {
         string result =

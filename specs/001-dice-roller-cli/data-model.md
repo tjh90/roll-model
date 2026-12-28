@@ -17,8 +17,8 @@ everything else that is invalid.
 | `Keep` | Keep? | null | See below |
 | `Reroll` | Reroll? | null | See below |
 | `Minimum` | int? | null | 1 to sides |
-| `Add` | list of strings | Empty | Dice strings without a modifier |
-| `Subtract` | list of strings | Empty | Dice strings without a modifier; at most 10 groups with `Add` |
+| `Added` | AddedDice | No dice | See below |
+| `Subtract` | list of strings | Empty | Dice strings without a modifier; at most 10 groups with `Added.Add` |
 | `Times` | int | 1 | 1 to 100 |
 | `Label` | string? | null | 1 to 200 characters, with no control characters or line breaks |
 
@@ -30,6 +30,7 @@ everything else that is invalid.
 | `KeepWhich` | Enum: `Highest`, `Lowest` | |
 | `Keep` | `Which` (KeepWhich), `Count` (int) | `Count` is 1 to the number of main dice |
 | `Reroll` | `Value` (int), `Limit` (int?, default null) | `Value` is 1 to sides - 1; `Limit` is 1 to 100, and at most 1 with advantage or disadvantage |
+| `AddedDice` | `Add` (list of strings), `IncludeAdded` (bool, default false) | `Add` holds dice strings without a modifier. When `IncludeAdded` is true, `Reroll` and `Minimum` also apply to these dice. That needs either of them, a group in `Add`, and a `Mode` of `Normal`. Their values are then limited by the smallest main or added die. |
 
 A null `Limit` means no cap, except that advantage and disadvantage always reroll at most one die.
 
@@ -71,7 +72,8 @@ number itself.
 | `Raised` | bool | `Final` is higher than `Face` |
 | `Dropped` | bool | The die does not count towards the total |
 
-For bonus dice, `Original`, `Face`, and `Final` are equal, and the three flags are false.
+For bonus dice, `Original`, `Face`, and `Final` are equal, and the three flags are false. The exception is added
+dice in a request where `Added.IncludeAdded` is true, which can be rerolled and raised like main dice, but never dropped.
 
 ## Differences from the specification's entities
 

@@ -49,7 +49,7 @@ internal sealed partial class RollForm : ObservableObject
     public partial string? KeepCount { get; set; } = "1";
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Summary))]
+    [NotifyPropertyChangedFor(nameof(CanIncludeAdded), nameof(Summary))]
     public partial bool IsRerolling { get; set; }
 
     [ObservableProperty]
@@ -65,12 +65,17 @@ internal sealed partial class RollForm : ObservableObject
     public partial string? RerollLimit { get; set; } = "1";
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Summary))]
+    [NotifyPropertyChangedFor(nameof(CanIncludeAdded), nameof(Summary))]
     public partial bool HasMinimum { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Summary))]
     public partial string? Minimum { get; set; } = "2";
+
+    /// <summary>Whether reroll and minimum cover added dice. Has an effect only while it can be chosen.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    public partial bool IncludeAdded { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Summary))]
@@ -132,6 +137,9 @@ internal sealed partial class RollForm : ObservableObject
         }
     }
 
+    /// <summary>Whether there are added dice, and a reroll or minimum that could cover them.</summary>
+    public bool CanIncludeAdded => (IsRerolling || HasMinimum) && BonusDice.Any(row => !row.IsSubtracted);
+
     /// <summary>The roll in words, or what is stopping it.</summary>
     public string Summary
     {
@@ -162,7 +170,7 @@ internal sealed partial class RollForm : ObservableObject
         {
             Dice = FormatDice(count, sides) + suffix,
             Mode = Mode,
-            Add = ReadBonusDice(isSubtracted: false),
+            Added = new AddedDice(ReadBonusDice(isSubtracted: false), CanIncludeAdded && IncludeAdded),
             Subtract = ReadBonusDice(isSubtracted: true),
             Keep = KeepRule switch
             {
@@ -199,7 +207,11 @@ internal sealed partial class RollForm : ObservableObject
     private void AddBonusDice()
     {
         BonusDiceForm row = new();
-        row.PropertyChanged += (_, _) => OnPropertyChanged(nameof(Summary));
+        row.PropertyChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(CanIncludeAdded));
+            OnPropertyChanged(nameof(Summary));
+        };
         BonusDice.Add(row);
     }
 
@@ -214,6 +226,7 @@ internal sealed partial class RollForm : ObservableObject
 
         AddBonusDiceCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(HasBonusDice));
+        OnPropertyChanged(nameof(CanIncludeAdded));
         OnPropertyChanged(nameof(Summary));
     }
 

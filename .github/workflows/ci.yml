@@ -16,7 +16,7 @@ permissions:
 
 env:
   # The next version to release. Increase it after each release.
-  VERSION: "2.0.1"
+  VERSION: "2.1.0"
   # Stops Avalonia's packages reporting details of each build. The README explains more.
   AVALONIA_TELEMETRY_OPTOUT: "1"
 

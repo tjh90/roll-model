@@ -28,7 +28,9 @@ defined in the [CLI contract](cli.md), so that every front end can offer the sam
 ## Order of random values
 
 For each repetition, `rollDie` is called for the main dice in order, then rerolls from the lowest
-die upwards, then added groups, then subtracted groups. Tests may rely on this order.
+die upwards, then added groups, then subtracted groups. If the request includes added dice in its
+rules, the added groups come before the rerolls, which go from the greatest expected gain down.
+Tests may rely on this order.
 
 ## Validation messages
 
@@ -50,9 +52,15 @@ subtracted groups.
 | Advantage or disadvantage with keep | `Advantage and disadvantage already choose which die to keep, so they cannot be combined with a keep rule.` |
 | Advantage or disadvantage without a single d20 | `Advantage and disadvantage need a single d20. Use 1d20; the second die is rolled automatically.` |
 | Keep count | `The number of dice to keep must be from 1 to {count}, the number of dice rolled.` |
+| Added dice included without a reroll or minimum | `Added dice can be included only in a reroll or a minimum, and this roll has neither.` |
+| Added dice included when there are none | `This roll has no added dice to include in the reroll or minimum.` |
+| Added dice included with advantage or disadvantage | `Advantage and disadvantage cannot be used when the reroll or minimum includes added dice. Roll the added dice separately.` |
 | Reroll value | `The reroll value for a d{sides} must be from 1 to {sides - 1}.` |
 | Reroll cap | `The reroll limit must be from 1 to 100.` |
 | Reroll cap with advantage or disadvantage | `Only one die can be rerolled with advantage or disadvantage, so the reroll limit must be 1.` |
 | Minimum | `The minimum for a d{sides} must be from 1 to {sides}.` |
 | Repetitions | `The number of repetitions must be from 1 to 100.` |
 | Label | `The label must be 1 to 200 characters on one line, without control characters.` |
+
+For the reroll value and minimum, `{sides}` is the smallest die that the rules apply to: the main die, or the
+smallest main or added die if added dice are included.

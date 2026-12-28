@@ -4,7 +4,8 @@
 dice <dice> [options]
 ```
 
-Options are listed in FR-025 of the [specification](../spec.md). `--version`, `-h`, and `-?` also
+Options are listed in FR-025 of the [specification](../spec.md), except `--include-added`, which is defined in the
+[added dice specification](../../006-added-dice-rules/spec.md). `--version`, `-h`, and `-?` also
 work, as the parser provides them.
 
 ## Exit codes and streams
@@ -76,6 +77,7 @@ Total: 18
 - `Roll X of N` and the blank line between results appear only when there is more than one result.
 - Each die shows its original value, then whichever apply, in this order: `rerolled to {face}`,
   `raised to {final}`, `dropped`.
+- Added dice show `rerolled to` and `raised to` only with `--include-added`. They are never dropped.
 - `Added` and `Subtracted` appear only when there are such dice. `Modifier` always appears with its
   sign, including `+0`.
 
