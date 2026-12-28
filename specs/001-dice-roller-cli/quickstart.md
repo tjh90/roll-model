@@ -16,8 +16,8 @@ These are the checks that CI runs:
 ```text
 dotnet restore
 dotnet format --no-restore --verify-no-changes
-dotnet build --no-restore -c Release
-dotnet test --project tests/RollModel.Tests --no-build -c Release
+dotnet build --no-restore
+dotnet test --project tests/RollModel.Tests --no-build
 ```
 
 Expected: every command exits with code 0 and no warnings.
@@ -27,8 +27,8 @@ Expected: every command exits with code 0 and no warnings.
 After restoring, use the line for your platform.
 
 ```text
-dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish/cli
-dotnet publish src/RollModel.Cli --no-restore -c Release -r linux-x64 -o publish/cli
+dotnet publish src/RollModel.Cli --no-restore -r win-x64 -o publish/cli
+dotnet publish src/RollModel.Cli --no-restore -r linux-x64 -o publish/cli
 ```
 
 Expected: `publish/cli` holds a single executable, `dice.exe` or `dice`, with `README.md` and
@@ -71,7 +71,7 @@ with code 2. Check the code with `$LASTEXITCODE` in PowerShell or `$?` in Bash.
 - **Fairness (SC-004)**: run the explicit fairness test, which CI covers with a looser limit:
 
   ```text
-  dotnet test --project tests/RollModel.Tests -c Release -- --explicit only
+  dotnet test --project tests/RollModel.Tests -- --explicit only
   ```
 
   Fair dice fail this about once in 140 runs, so repeat a failure before investigating it.

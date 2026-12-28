@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Building from source now uses the Release configuration by default. To use Debug instead, add `-c Debug`.
+
 ## [2.0.0] - 2026-12-25
 
 This is a major version because the desktop app is a large addition. Nothing in the `dice` command has

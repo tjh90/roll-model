@@ -1,6 +1,8 @@
 <Project>
 
   <PropertyGroup>
+    <!-- Directory.Solution.props sets the same default for commands that build the whole solution. -->
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
