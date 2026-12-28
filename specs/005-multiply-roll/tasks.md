@@ -160,7 +160,7 @@ scenarios.
 - [X] T022 [US4] Run every `--multiply` command in the guide and the skill in Bash and PowerShell. Check that
   `src/RollModel.Cli/README.md`, `skills/dice/SKILL.md`, and `dice --help` agree on the option, its accepted values, the
   reason for refusing a modifier, critical hits, and the JSON field (depends on T018, T020, and T021)
-- [ ] T023 [US4] With the maintainer, run the agent trial (SC-006) in quickstart.md under "Documents and agents". If
+- [X] T023 [US4] With the maintainer, run the agent trial (SC-006) in quickstart.md under "Documents and agents". If
   either agent chooses a wrong command, improve `skills/dice/SKILL.md` or `src/RollModel.Cli/DiceCommand.cs` and repeat
   with a fresh agent (depends on T022)
 
