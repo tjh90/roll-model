@@ -24,12 +24,12 @@ public class ParityTests
             form.Modifier = "3";
             RollFormTests.AddRow(form, isSubtracted: true, "1", "4");
         },
-        ["dice 4d6 --keep-highest 3 --times 6 --label \"Ability scores\""] = form =>
+        ["dice 4d6 --keep-highest 3 --times 6 --label \"Scores\""] = form =>
         {
             (form.Count, form.Die) = ("4", "6");
             (form.IsKeeping, form.KeepCount) = (true, "3");
             (form.IsRepeating, form.Times) = (true, "6");
-            (form.HasLabel, form.Label) = (true, "Ability scores");
+            (form.HasLabel, form.Label) = (true, "Scores");
         },
         ["dice 2d6+3 --min 3"] = form =>
         {

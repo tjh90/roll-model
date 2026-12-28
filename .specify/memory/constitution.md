@@ -105,6 +105,10 @@ neither.
 - User-visible changes MUST update the relevant documentation in the same pull request.
 - A change to the options, accepted values, output, or exit codes of `dice` MUST update its `--help`
   text, README, and agent skill in the same pull request, wherever they describe what changed.
+- `CHANGELOG.md`, every README, the agent skill, the `dice` help text, and the text in the desktop app
+  MUST describe rolls in general tabletop terms, by what a rule does. They MUST NOT name individual
+  games, or the spells, features, or mechanics of one game, and the skill MUST NOT rely on the reader
+  knowing any game's rules.
 - Every release MUST have a [semantic version](https://semver.org/spec/v2.0.0.html) and an entry in
   `CHANGELOG.md` describing its user-visible changes. The changelog MUST follow
   [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/).
@@ -121,4 +125,4 @@ neither.
 - **Compliance**: Every plan and pull request MUST be checked against this constitution. An
   exception MUST be documented in the plan with its justification and approved by the maintainer.
 
-**Version**: 2.1.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-26
+**Version**: 2.2.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-28

@@ -236,7 +236,7 @@ holds the same kinds of information as the readable text.
   rolled, and so MUST hold exactly one object when `--times` is not given. Every object MUST have
   the same structure and contain all the information required by FR-016 to FR-018, plus the label if
   given.
-- **FR-029**: `--help` MUST describe every option and include worked D&D examples, so that an agent
+- **FR-029**: `--help` MUST describe every option and include worked examples, so that an agent
   can use the tool without other documentation.
 - **FR-030**: The CLI MUST behave identically on Windows and Linux, and every documented example
   MUST work unchanged in PowerShell and Bash.
@@ -260,7 +260,7 @@ holds the same kinds of information as the readable text.
 - **SC-001**: Each roll in the acceptance scenarios is made with one command and needs no manual
   arithmetic afterwards.
 - **SC-002**: Given only the `--help` text, an AI agent produces the correct command on its first
-  attempt for at least 9 of 10 common D&D rolls described in plain language.
+  attempt for at least 9 of 10 common rolls, described by what their rules do to the dice.
 - **SC-003**: Results appear within half a second for any single roll, on both Windows and Linux.
 - **SC-004**: Over at least 100,000 rolls of each standard die (d4, d6, d8, d10, d12, d20, and
   d100), the spread of faces is consistent with a fair die at the 99.9% confidence level.

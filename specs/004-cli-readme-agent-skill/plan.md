@@ -110,7 +110,7 @@ Commands and their output are in separate code blocks, so that a command can be 
 
 ### Skill
 
-It is written for quick reading by an agent: tables for options, limits, and D&D situations, with one
+It is written for quick reading by an agent: tables for options, limits, and common rolls, with one
 example of each output format. It states facts about `dice`, and gives no advice on when to roll or what to
 do with a result.
 
