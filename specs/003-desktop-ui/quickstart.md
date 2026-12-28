@@ -15,8 +15,8 @@ repository root, in PowerShell or Bash.
 ```text
 dotnet restore
 dotnet format --no-restore --verify-no-changes
-dotnet build --no-restore -c Release
-dotnet test --project tests/RollModel.Tests --no-build -c Release
+dotnet build --no-restore
+dotnet test --project tests/RollModel.Tests --no-build
 dotnet run --project src/RollModel.Desktop
 ```
 
@@ -27,10 +27,10 @@ Expected: no warnings or failures, then a window ready to roll 1d20.
 Use the lines for your platform.
 
 ```text
-dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish/cli
-dotnet publish src/RollModel.Desktop --no-restore -c Release -r win-x64 -o publish/desktop
-dotnet publish src/RollModel.Cli --no-restore -c Release -r linux-x64 -o publish/cli
-dotnet publish src/RollModel.Desktop --no-restore -c Release -r linux-x64 -o publish/desktop
+dotnet publish src/RollModel.Cli --no-restore -r win-x64 -o publish/cli
+dotnet publish src/RollModel.Desktop --no-restore -r win-x64 -o publish/desktop
+dotnet publish src/RollModel.Cli --no-restore -r linux-x64 -o publish/cli
+dotnet publish src/RollModel.Desktop --no-restore -r linux-x64 -o publish/desktop
 ```
 
 Expected: `publish/cli` holds the CLI. `publish/desktop` holds `roll-model.exe` or `roll-model`, a few native
@@ -42,7 +42,7 @@ These run in CI after publishing.
 
 | Platform | Command | Checks |
 |----------|---------|--------|
-| Windows | `dotnet test --project tests/RollModel.Desktop.Tests -c Release` | Opens the app, rolls, and copies |
+| Windows | `dotnet test --project tests/RollModel.Desktop.Tests` | Opens the app, rolls, and copies |
 | Linux | `bash tests/smoke/desktop.sh` | Opens the app on a virtual display, rolls by keyboard, and checks the copied text |
 
 The Linux script needs `xvfb`, `xdotool`, and `xclip`. The Windows tests also need the published CLI, and

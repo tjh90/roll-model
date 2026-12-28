@@ -1,0 +1,8 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- Without this, solution builds use Debug and pass it to every project. -->
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+  </PropertyGroup>
+
+</Project>

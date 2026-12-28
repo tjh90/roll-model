@@ -70,15 +70,19 @@ as described in the [quickstart](specs/001-dice-roller-cli/quickstart.md).
 
 ```text
 dotnet restore
-dotnet build --no-restore -c Release
-dotnet test --project tests/RollModel.Tests --no-build -c Release
+dotnet build --no-restore
+dotnet test --project tests/RollModel.Tests --no-build
 ```
+
+These commands use the Release configuration by default. To use the Debug configuration instead, which is easier
+to step through in a debugger, add `-c Debug` to both the build and test commands. An IDE may choose its own
+configuration, so check which one is selected there.
 
 To create programs that run without .NET installed, use `win-x64` or `linux-x64` to match your platform:
 
 ```text
-dotnet publish src/RollModel.Cli --no-restore -c Release -r win-x64 -o publish/cli
-dotnet publish src/RollModel.Desktop --no-restore -c Release -r win-x64 -o publish/desktop
+dotnet publish src/RollModel.Cli --no-restore -r win-x64 -o publish/cli
+dotnet publish src/RollModel.Desktop --no-restore -r win-x64 -o publish/desktop
 ```
 
 The remaining checks are in the quickstarts for the [command line](specs/001-dice-roller-cli/quickstart.md)
