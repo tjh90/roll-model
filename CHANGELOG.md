@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- The agent skill says where to download `dice` and where to put it, so you can add the skill by itself, without the
+  `dice` download. Your agent's own settings decide whether it asks you before installing `dice`.
+
 ### Changed
 
 - The agent skill for `dice` says that it needs a shell and `dice` 2.1.0 or later, and that macOS is not supported.

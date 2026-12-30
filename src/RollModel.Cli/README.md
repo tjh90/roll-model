@@ -681,14 +681,24 @@ use `--multiply`, which doubles what the dice show rather than rolling more of t
 
 ## Use with an AI agent
 
-The `skills/dice` folder in the download is an agent skill: instructions that teach an AI agent how to run
-`dice`. It works in any folder, such as the one that holds your campaign.
+The `dice` agent skill is a set of instructions that teach an AI agent how to run `dice`. It works in any folder,
+such as the one that holds your campaign.
 
-First put `dice` on your `PATH`, as described under [Install](#install).
+### Add the skill by itself
 
-### Claude Code
+The skill is the [`skills/dice`](https://github.com/tjh90/roll-model/tree/main/skills/dice) folder of the
+repository. Add it with any skill installer, or copy the folder to the place where your agent looks for skills. You
+need only `dice`: the repository's other skills are for developing this project.
 
-In the `dice-<version>` folder, copy the skill to your personal skills. In PowerShell:
+You do not need to install `dice` first. If the agent cannot find it, the skill tells it to download `dice` to
+`~/.local/bin`. Your agent's own settings decide whether it asks you first.
+
+### Add the skill from a download
+
+The `dice` download has the same skill in its `skills/dice` folder. First put `dice` on your `PATH`, as described
+under [Install](#install).
+
+For Claude Code, copy the skill from the `dice-<version>` folder to your personal skills. In PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force ~/.claude/skills

@@ -6,7 +6,9 @@ description: >-
   rerolls, minimums, keeping the highest or lowest dice, and multiplied rolls such as 6d6 x 10. Useful when a dice
   roll is needed, whether it is described in words or written in dice notation such as 2d6+3.
 license: GPL-3.0
-compatibility: Needs a shell and the dice program, for Windows x64 or Linux x64. macOS is not supported. Works offline.
+compatibility: >-
+  Needs a shell and the dice program, for Windows x64 or Linux x64. macOS is not supported. Installing dice needs
+  network access, but using it does not.
 ---
 
 # dice
@@ -19,22 +21,29 @@ only the dice to roll, the modifier, and what the rules do to the dice, such as 
 
 ## Check that `dice` is available
 
+Try these in order:
+
 ```text
 dice --version
+~/.local/bin/dice --version
 ```
 
-This prints a version number, such as `2.1.0`. If the command is not found, `dice` is either not installed or
-not on the `PATH`:
+Each prints a version number, such as `2.1.0`. Use the first one that works and is 2.1.0 or later. If that is the
+second, start every command with `~/.local/bin/dice` instead of `dice`. If you know that `dice` is somewhere else, run
+it by its full path. In PowerShell, put `&` before a path in quotes.
 
-- If you know where it is, run it by its full path. In PowerShell, put `&` before a path in quotes.
-- To install it, download the `dice` file for the platform from
-  <https://github.com/tjh90/roll-model/releases/latest>. It is one program that needs nothing else.
-  macOS is not supported.
+If `dice --help` differs from this skill, the help is right for the installed version.
 
-If `dice` still cannot be run, such as on macOS or without a shell, tell the user why. Do not make up a result in
-its place.
+### Install `dice`
 
-This skill needs `dice` 2.1.0 or later. If `dice --help` differs, the help is right for the installed version.
+If neither command works, or the version is too old, `dice` can be installed on Windows x64 and Linux x64. macOS is not
+supported.
+
+To install it, download the `dice` file for the platform from <https://github.com/tjh90/roll-model/releases/latest>. Its
+name is `dice-<version>-win-x64.zip` or `dice-<version>-linux-x64.tar.gz`. Extract it, and put the program, `dice.exe` or
+`dice`, in `~/.local/bin`. It needs nothing else.
+
+If `dice` still cannot be run, tell the user why. Do not make up a result in its place.
 
 ## Command
 

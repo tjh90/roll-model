@@ -23,7 +23,7 @@ The [release contract](../../002-versioned-releases/contracts/release.md) is upd
 ## Rules for both documents
 
 - Links lead only to a heading in the same document or to a full web address.
-- A command that can be copied is on one line, starts with `dice`, and has no prompt before it. Its output
+- A `dice` command that can be copied is on one line, starts with `dice`, and has no prompt before it. Its output
   goes in a separate code block.
 - Example output is copied from a real run.
 - Labels in examples use single quotes.
@@ -46,7 +46,7 @@ Sections, in this order:
 | JSON output | Every field, with an example, and that it is always a list | FR-007 |
 | Errors | Exit codes, where messages appear, a rejected command, and rejected combinations | FR-008 |
 | Common rolls | Roll and command | FR-009 |
-| Use with an AI agent | Steps for Claude Code, and a note about other agents | FR-012 |
+| Use with an AI agent | Adding the skill by itself or from a download, with steps for Claude Code, and a note about other agents | FR-012 |
 
 Each option's entry has these parts, in this order:
 
@@ -74,7 +74,9 @@ description: >-
   rerolls, minimums, and keeping the highest or lowest dice. Useful when a dice roll is needed, whether it is
   described in words or written in dice notation such as 2d6+3.
 license: GPL-3.0
-compatibility: Needs a shell and the dice program, for Windows x64 or Linux x64. macOS is not supported. Works offline.
+compatibility: >-
+  Needs a shell and the dice program, for Windows x64 or Linux x64. macOS is not supported. Installing dice needs
+  network access, but using it does not.
 ---
 ```
 
@@ -83,7 +85,7 @@ agents miss it.
 
 | Section | Contents | Requirements |
 |---------|----------|--------------|
-| Check that `dice` is available | How to check, how to run it by its full path, where to get it, what to do if it cannot be run, and the oldest version that the skill works with | FR-014, FR-018, FR-019 |
+| Check that `dice` is available | The section in the [standalone skill contract](../../007-standalone-skill/contracts/standalone-skill.md): how to find `dice`, the oldest version that works, how to install it, and what to do if it cannot be run | FR-014, FR-018, FR-019 |
 | Command | Its form, and the parts and limits of a dice string | FR-014, FR-015 |
 | Options | A table of every option with its accepted values, and the rejected combinations | FR-015 |
 | How rules combine | Order, bonus dice, and natural 20 and 1 | FR-015 |
