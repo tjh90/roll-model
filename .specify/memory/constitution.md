@@ -109,6 +109,9 @@ neither.
   MUST describe rolls in general tabletop terms, by what a rule does. They MUST NOT name individual
   games, or the spells, features, or mechanics of one game, and the skill MUST NOT rely on the reader
   knowing any game's rules.
+- The agent skill MUST be usable when installed on its own, without the repository or the rest of the
+  `dice` download. It MUST state what it needs to run, and MUST give steps for getting `dice` from an
+  official release on each supported platform.
 - Every release MUST have a [semantic version](https://semver.org/spec/v2.0.0.html) and an entry in
   `CHANGELOG.md` describing its user-visible changes. The changelog MUST follow
   [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/).
@@ -125,4 +128,4 @@ neither.
 - **Compliance**: Every plan and pull request MUST be checked against this constitution. An
   exception MUST be documented in the plan with its justification and approved by the maintainer.
 
-**Version**: 2.2.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-28
+**Version**: 2.3.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-30
