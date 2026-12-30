@@ -6,7 +6,7 @@ description: >-
   rerolls, minimums, keeping the highest or lowest dice, and multiplied rolls such as 6d6 x 10. Useful when a dice
   roll is needed, whether it is described in words or written in dice notation such as 2d6+3.
 license: GPL-3.0
-compatibility: Needs the dice program, for Windows x64 or Linux x64. Works offline.
+compatibility: Needs a shell and the dice program, for Windows x64 or Linux x64. macOS is not supported. Works offline.
 ---
 
 # dice
@@ -23,16 +23,18 @@ only the dice to roll, the modifier, and what the rules do to the dice, such as 
 dice --version
 ```
 
-This prints a version number, such as `2.0.0`. If the command is not found, `dice` is either not installed or
+This prints a version number, such as `2.1.0`. If the command is not found, `dice` is either not installed or
 not on the `PATH`:
 
 - If you know where it is, run it by its full path. In PowerShell, put `&` before a path in quotes.
 - To install it, download the `dice` file for the platform from
-  <https://github.com/tjh90/roll-model/releases/latest>, which may need a GitHub account with access. It is one
-  program that needs nothing else.
+  <https://github.com/tjh90/roll-model/releases/latest>. It is one program that needs nothing else.
+  macOS is not supported.
 
-This skill describes the version it came with. If `dice --help` differs, the help is right for the installed
-version.
+If `dice` still cannot be run, such as on macOS or without a shell, tell the user why. Do not make up a result in
+its place.
+
+This skill needs `dice` 2.1.0 or later. If `dice --help` differs, the help is right for the installed version.
 
 ## Command
 

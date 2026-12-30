@@ -74,7 +74,7 @@ description: >-
   rerolls, minimums, and keeping the highest or lowest dice. Useful when a dice roll is needed, whether it is
   described in words or written in dice notation such as 2d6+3.
 license: GPL-3.0
-compatibility: Needs the dice program, for Windows x64 or Linux x64. Works offline.
+compatibility: Needs a shell and the dice program, for Windows x64 or Linux x64. macOS is not supported. Works offline.
 ---
 ```
 
@@ -83,7 +83,7 @@ agents miss it.
 
 | Section | Contents | Requirements |
 |---------|----------|--------------|
-| Check that `dice` is available | How to check, how to run it by its full path, and where to get it | FR-014, FR-019 |
+| Check that `dice` is available | How to check, how to run it by its full path, where to get it, what to do if it cannot be run, and the oldest version that the skill works with | FR-014, FR-018, FR-019 |
 | Command | Its form, and the parts and limits of a dice string | FR-014, FR-015 |
 | Options | A table of every option with its accepted values, and the rejected combinations | FR-015 |
 | How rules combine | Order, bonus dice, and natural 20 and 1 | FR-015 |
@@ -98,7 +98,8 @@ The skill also:
 - has fewer than 500 lines and 5,000 tokens;
 - says that `dice --help` is correct for the installed version if the two differ;
 - says that it needs the dice and what the rules do to them, not the names of a game's rules;
-- does not say when to roll, whether to accept, change, or repeat a result, or what to tell players;
+- does not say when to roll, whether to accept, change, or repeat a result, or what to tell players, except when
+  `dice` cannot be run;
 - contains none of the text that Claude Code replaces or runs: `$ARGUMENTS`, `$` followed by a digit, or an
   exclamation mark followed by a backtick.
 

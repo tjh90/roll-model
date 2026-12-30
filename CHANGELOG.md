@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The agent skill for `dice` says that it needs a shell and `dice` 2.1.0 or later, and that macOS is not supported.
+- The agent skill tells agents not to make up a result when `dice` cannot be run.
+
+### Fixed
+
+- The agent skill no longer says that downloading `dice` may need a GitHub account.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added
@@ -56,6 +67,7 @@ changed in a breaking way.
 - See every die behind a total, and whether a d20 was a natural 20 or natural 1.
 - Get results as JSON with `--json`, for scripts and AI agents.
 
-[Unreleased]: https://github.com/tjh90/roll-model/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/tjh90/roll-model/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/tjh90/roll-model/releases/tag/v2.1.0
 [2.0.0]: https://github.com/tjh90/roll-model/releases/tag/v2.0.0
 [1.0.0]: https://github.com/tjh90/roll-model/releases/tag/v1.0.0

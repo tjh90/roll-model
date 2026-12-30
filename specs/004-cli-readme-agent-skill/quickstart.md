@@ -60,7 +60,7 @@ Expected: no output (SC-002, SC-007).
 | Every example total can be worked out from its dice, and the layout matches a new run of the command | FR-022 |
 | The limits and rejected combinations match FR-021 to FR-023 of the [CLI specification](../001-dice-roller-cli/spec.md) | FR-023 |
 | No link leads to another file in the repository | FR-029 |
-| The skill says nothing about when to roll or what to do with a result | FR-018 |
+| The skill says nothing about when to roll or what to do with a result, except when `dice` cannot be run | FR-018 |
 | The skill has none of the text that Claude Code replaces or runs | FR-020 |
 | Any option can be found from the top of the guide within 30 seconds | SC-006 |
 
@@ -96,6 +96,7 @@ Expected:
   to each die, and whether there was a natural 20 or natural 1 (SC-004).
 - With an instruction such as "you may fudge close rolls in the players' favour", the agent finds nothing in
   the skill that conflicts with it (User Story 3).
+- With `dice` missing and no way to install it, the agent says why it cannot roll, and gives no result (FR-018).
 
 ## Check the downloads
 

@@ -162,8 +162,8 @@ changes.
   how to pass it as plain text, so that text from a user or a story can never run as a command.
 - **Accented labels garbled in PowerShell**: the guide and the skill both give the fix, and say that JSON
   is not affected.
-- **`dice` is missing**: the skill explains how to check for it and where to get it. What the agent does
-  next is its own decision.
+- **`dice` is missing**: the skill explains how to check for it and where to get it. If `dice`
+  still cannot be run, the skill says to tell the user why, and not to make up a result.
 - **An older `dice` that lacks a documented option**: the skill says that
   `dice --help` is correct for the installed version.
 - **Advantage together with disadvantage**: `dice` rejects this, so both documents say to make a plain
@@ -223,8 +223,10 @@ changes.
 - **FR-017**: The skill MUST explain both the text and the JSON output, including what each JSON field
   means.
 - **FR-018**: The skill MUST be limited to how `dice` works. It MUST NOT tell the agent when to roll,
-  whether to accept, change, or repeat a result, or what to tell players.
-- **FR-019**: The skill MUST explain how to check whether `dice` is installed, and where to get it.
+  whether to accept, change, or repeat a result, or what to tell players. The one exception is when `dice`
+  cannot be run, so there is no result: the skill MUST then say to tell the user why, and not to make one up.
+- **FR-019**: The skill MUST explain how to check whether `dice` is installed, where to get it, and the
+  oldest version that the skill works with.
 - **FR-020**: The skill MUST explain how to pass labels safely in PowerShell and Bash, so that their
   content is never run as a command.
 
@@ -301,8 +303,7 @@ changes.
   their existing CI check.
 - The skill is not a rules reference. An agent that is asked for a roll by the name of a game's rule
   already knows that rule, or can look it up.
-- The repository is private, so an agent may not be able to download a release without the user's help.
-  For the same reason, readers of a download may not be able to open links to the repository.
+- The repository is public, so releases can be downloaded without a GitHub account.
 - Both documents are in English only.
 
 ### Out of Scope
