@@ -162,8 +162,8 @@ changes.
   how to pass it as plain text, so that text from a user or a story can never run as a command.
 - **Accented labels garbled in PowerShell**: the guide and the skill both give the fix, and say that JSON
   is not affected.
-- **`dice` is missing**: the skill explains how to check for it and where to get it. If `dice`
-  still cannot be run, the skill says to tell the user why, and not to make up a result.
+- **`dice` is missing**: the skill explains how to check for it, and says how to install it. If `dice` still cannot be run, the skill says to tell the user why, and not to make up a
+  result.
 - **An older `dice` that lacks a documented option**: the skill says that
   `dice --help` is correct for the installed version.
 - **Advantage together with disadvantage**: `dice` rejects this, so both documents say to make a plain
@@ -225,8 +225,9 @@ changes.
 - **FR-018**: The skill MUST be limited to how `dice` works. It MUST NOT tell the agent when to roll,
   whether to accept, change, or repeat a result, or what to tell players. The one exception is when `dice`
   cannot be run, so there is no result: the skill MUST then say to tell the user why, and not to make one up.
-- **FR-019**: The skill MUST explain how to check whether `dice` is installed, where to get it, and the
-  oldest version that the skill works with.
+- **FR-019**: The skill MUST explain how to check whether `dice` is installed and recent enough, and
+  MUST say how to install it, as the [standalone skill specification](../007-standalone-skill/spec.md)
+  requires.
 - **FR-020**: The skill MUST explain how to pass labels safely in PowerShell and Bash, so that their
   content is never run as a command.
 

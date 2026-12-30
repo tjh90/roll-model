@@ -137,7 +137,9 @@ makes them. Leave out internal changes and routine dependency updates.
 To make a release:
 
 1. In a pull request, check that `VERSION` in [ci.yml](.github/workflows/ci.yml) suits the changes, and
-   move the `[Unreleased]` changes in the changelog under that version and today's date.
+   move the `[Unreleased]` changes in the changelog under that version and today's date. If the agent skill
+   describes something that the oldest version it accepts does not have, raise that version, in its "Check that `dice`
+   is available" section, to the one being released.
 2. Merge it, then run the CI workflow on `main` with the **release** option turned on.
 3. In a new pull request, increase `VERSION`. Every other build fails until this is merged.
 

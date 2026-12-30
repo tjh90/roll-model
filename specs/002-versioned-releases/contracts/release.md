@@ -84,7 +84,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 1. In a pull request, check that `VERSION` in `.github/workflows/ci.yml` suits the changes. In
    `CHANGELOG.md`, rename `[Unreleased]` to that version with the date, add a new empty `[Unreleased]`
-   section above it, and update the links at the bottom.
+   section above it, and update the links at the bottom. If the agent skill describes something that the oldest
+   version it accepts does not have, raise that version, in its "Check that `dice` is available" section, to the
+   one being released.
 2. Merge it, then run the CI workflow on `main` with the **release** option turned on.
 3. In a new pull request, increase `VERSION`. Every other CI run fails until this is merged.
 
